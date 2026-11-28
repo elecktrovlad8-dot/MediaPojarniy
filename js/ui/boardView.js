@@ -248,7 +248,6 @@ export function renderBoardView(root, actions) {
 
         <!-- Верхний ярус: Карта 6 локаций + Правая колонка (Улики и Вбросы) -->
         <div class="board-main-grid">
-          <!-- КАРТА КАМПУСА (2 среды × 3 локации) -->
           <!-- ИНТЕРАКТИВНАЯ 3D-КАРТА КАМПУСА И МЕДИАПОЛЯ -->
           ${renderTacticalMapHtml(ep, game, editMode, false)}
 
@@ -500,90 +499,166 @@ function renderPhaseActionButtons(game, ep, roundRumors, dilemmaPending, activeD
   return '';
 }
 
-function renderLocationCard(ep, game, loc, editMode) {
-  const ls = game.locations[loc.id];
-  const tokens = ls?.tokens || 0;
-  const shielded = Boolean(ls?.shielded);
+export function renderTacticalMapHtml(ep, game, editMode = false, isAudience = false) {
+  const defaultPositions = {
+    'loc-tg': { x: 18, y: 27 },
+    'loc-chat': { x: 50, y: 25 },
+    'loc-partner': { x: 82, y: 27 },
+    'loc-coworking': { x: 18, y: 74 },
+    'loc-council': { x: 50, y: 76 },
+    'loc-dean': { x: 82, y: 74 }
+  };
 
-  let stateClass = 'state-calm';
-  let statusBadge = '<span class="badge badge-success">✓ Чисто</span>';
+  const posOf = (loc) => loc.mapPos || defaultPositions[loc.id] || { x: 50, y: 50 };
+  const links = ep.mapLinks || [
+    ['loc-tg', 'loc-chat'],
+    ['loc-chat', 'loc-partner'],
+    ['loc-tg', 'loc-coworking'],
+    ['loc-chat', 'loc-council'],
+    ['loc-partner', 'loc-dean'],
+    ['loc-coworking', 'loc-council'],
+    ['loc-council', 'loc-dean']
+  ];
 
-  if (shielded) {
-    stateClass = 'state-shielded';
-    statusBadge = '<span class="badge badge-success">🛡️ Щит до конца раунда</span>';
-  } else if (tokens >= 4) {
-    stateClass = 'state-overflow';
-    statusBadge = '<span class="badge badge-danger">💥 УГРОЗА ВЗРЫВА 4+ (-2 Доверие)</span>';
-  } else if (tokens === 3) {
-    stateClass = 'state-risk';
-    statusBadge = '<span class="badge badge-brand">⚠️ Риск взрыва + Эффект молчания</span>';
-  } else if (tokens === 2) {
-    stateClass = 'state-silence';
-    statusBadge = '<span class="badge badge-brand">⚠️ Угроза Эффекта молчания (+1)</span>';
-  } else if (tokens === 1) {
-    statusBadge = '<span class="badge">1 искра (безопасно в Ф3)</span>';
-  }
+  const onlineSum = ep.locations
+    .filter((l) => l.env === 'online')
+    .reduce((s, l) => s + (game.locations[l.id]?.tokens || 0), 0);
+  const offlineSum = ep.locations
+    .filter((l) => l.env === 'offline')
+    .reduce((s, l) => s + (game.locations[l.id]?.tokens || 0), 0);
 
-  const pulseClass =
-    ls?.lastPulse === 'explosion'
-      ? 'anim-explosion'
-      : store.ui.refutationAnim
-      ? 'anim-refutation-clear'
-      : '';
+  const linesSvg = links
+    .map(([aId, bId]) => {
+      const locA = ep.locations.find((l) => l.id === aId);
+      const locB = ep.locations.find((l) => l.id === bId);
+      if (!locA || !locB) return '';
+      const pA = posOf(locA);
+      const pB = posOf(locB);
+      const hot =
+        (game.locations[aId]?.tokens || 0) >= 3 ||
+        (game.locations[bId]?.tokens || 0) >= 3;
+      return `
+        <line
+          x1="${pA.x}%" y1="${pA.y}%" x2="${pB.x}%" y2="${pB.y}%"
+          stroke="${hot ? 'rgba(239, 68, 68, 0.72)' : 'rgba(148, 163, 184, 0.36)'}"
+          stroke-width="${hot ? '3' : '2'}"
+          stroke-dasharray="${hot ? '8 5' : '5 6'}"
+        />
+      `;
+    })
+    .join('');
+
+  const nodesHtml = ep.locations
+    .map((loc) => {
+      const ls = game.locations[loc.id] || { tokens: 0, shielded: false };
+      const tokens = ls.tokens || 0;
+      const shielded = Boolean(ls.shielded);
+      const pos = posOf(loc);
+
+      let stateClass = 'state-calm';
+      let statusText = '<span style="color:#34D399;">✓ Чисто</span>';
+
+      if (shielded) {
+        stateClass = 'state-shielded';
+        statusText = '<span style="color:#34D399;">🛡️ Щит до конца раунда</span>';
+      } else if (tokens >= 4) {
+        stateClass = 'state-overflow';
+        statusText = '<span style="color:#F87171;">💥 ВЗРЫВ 4+ (-2 Доверие)</span>';
+      } else if (tokens === 3) {
+        stateClass = 'state-risk';
+        statusText = '<span style="color:#FBBF24;">⚠️ Риск взрыва + молчание</span>';
+      } else if (tokens === 2) {
+        stateClass = 'state-silence';
+        statusText = '<span style="color:#FBBF24;">⚠️ Эффект молчания (+1)</span>';
+      } else if (tokens === 1) {
+        statusText = '<span style="color:#CBD5E1;">1 искра (безопасно)</span>';
+      }
+
+      const pulseClass =
+        ls.lastPulse === 'explosion'
+          ? 'anim-explosion'
+          : store.ui.refutationAnim
+          ? 'anim-refutation-clear'
+          : '';
+
+      return `
+        <article
+          class="map-node ${stateClass} ${pulseClass}"
+          style="--x:${pos.x}%; --y:${pos.y}%;"
+          data-location-id="${escapeHtml(loc.id)}"
+        >
+          <div class="map-node-counter" title="Красных жетонов «Искры слуха»">
+            ${tokens} 🔥
+          </div>
+
+          <div class="map-node-diorama">
+            ${renderMediaSlotHtml({
+              episode: ep,
+              assetKey: loc.assetKey,
+              alt: loc.name,
+              fallbackType: 'location',
+              fallbackData: loc
+            })}
+            ${
+              shielded
+                ? `<div class="location-shield-overlay">🛡️ ЩИТ</div>`
+                : ''
+            }
+          </div>
+
+          <div class="map-node-plate">
+            <div class="map-node-title">${escapeHtml(loc.name)}</div>
+
+            <div class="map-node-sparks" aria-label="Красные жетоны: ${tokens}">
+              ${
+                tokens > 0
+                  ? Array.from({ length: Math.min(tokens, 8) }, () => `<span class="spark-token">!</span>`).join('') +
+                    (tokens > 8 ? `<span class="badge badge-danger mono">+${tokens - 8}</span>` : '')
+                  : `<span style="font-size:0.68rem; color:#34D399; font-weight:700;">Очагов нет</span>`
+              }
+            </div>
+
+            <div class="map-node-status">${statusText}</div>
+
+            ${
+              editMode && !isAudience
+                ? `
+                  <div class="map-node-controls">
+                    <button type="button" class="btn btn-xs btn-outline-success" data-action="loc-delta" data-loc-id="${escapeHtml(loc.id)}" data-delta="-1" ${tokens <= 0 ? 'disabled' : ''}>-1</button>
+                    <button type="button" class="btn btn-xs btn-outline-danger" data-action="loc-delta" data-loc-id="${escapeHtml(loc.id)}" data-delta="1">+1</button>
+                    <button type="button" class="btn btn-xs ${shielded ? 'btn-success' : ''}" data-action="loc-shield" data-loc-id="${escapeHtml(loc.id)}">${shielded ? '✕ 🛡️' : '+ 🛡️'}</button>
+                  </div>
+                `
+                : ''
+            }
+          </div>
+        </article>
+      `;
+    })
+    .join('');
 
   return `
-    <article class="location-card ${stateClass} ${pulseClass}" data-location-id="${escapeHtml(loc.id)}">
-      <div class="location-media">
+    <section class="tactical-map-stage" aria-label="Интерактивная 3D-карта 6 локаций кампуса">
+      <div class="tactical-map-bg">
         ${renderMediaSlotHtml({
           episode: ep,
-          assetKey: loc.assetKey,
-          alt: loc.name,
-          fallbackType: 'location',
-          fallbackData: loc
+          assetKey: ep.mapAsset || 'campus-map',
+          alt: 'Общая 3D-карта кампуса и онлайн-среды',
+          fallbackType: 'campus-map',
+          fallbackData: {}
         })}
-        ${
-          shielded
-            ? `<div class="location-shield-overlay" aria-label="Защищено Щитом модерации">
-                 🛡️ ЩИТ МОДЕРАЦИИ
-               </div>`
-            : ''
-        }
       </div>
 
-      <div class="location-head">
-        <h3 class="location-name">${escapeHtml(loc.name)}</h3>
-        <span class="location-count-pill" title="Красных жетонов «Искры слуха»">${tokens} 🔥</span>
-      </div>
+      <div class="map-horizon-line" aria-hidden="true"></div>
+      <div class="map-zone-tag is-online">🌐 Онлайн-среда • Искр: ${onlineSum}</div>
+      <div class="map-zone-tag is-offline">🏛️ Офлайн-среда • Искр: ${offlineSum}</div>
 
-      <div class="tokens-tray" aria-label="Красные жетоны: ${tokens}">
-        ${
-          tokens > 0
-            ? Array.from({ length: Math.min(tokens, 10) }, () => `<span class="spark-token" aria-hidden="true">!</span>`).join('') +
-              (tokens > 10 ? `<span class="badge badge-danger mono">+${tokens - 10}</span>` : '')
-            : `<span class="tokens-empty">Очагов слуха нет</span>`
-        }
-      </div>
+      <svg class="map-links-svg" aria-hidden="true">
+        ${linesSvg}
+      </svg>
 
-      <div class="location-status-row">
-        ${statusBadge}
-      </div>
-
-      ${
-        editMode
-          ? `
-            <div class="location-edit-row">
-              <div style="display:flex; gap:4px;">
-                <button type="button" class="btn btn-xs btn-outline-success" data-action="loc-delta" data-loc-id="${escapeHtml(loc.id)}" data-delta="-1" ${tokens <= 0 ? 'disabled' : ''}>-1 🔥</button>
-                <button type="button" class="btn btn-xs btn-outline-danger" data-action="loc-delta" data-loc-id="${escapeHtml(loc.id)}" data-delta="1">+1 🔥</button>
-              </div>
-              <button type="button" class="btn btn-xs ${shielded ? 'btn-success' : ''}" data-action="loc-shield" data-loc-id="${escapeHtml(loc.id)}">
-                ${shielded ? 'Снять щит' : '+ Щит'}
-              </button>
-            </div>
-          `
-          : ''
-      }
-    </article>
+      ${nodesHtml}
+    </section>
   `;
 }
 
