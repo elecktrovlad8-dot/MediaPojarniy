@@ -11,6 +11,8 @@ import { getTotalRedTokens } from '../engine.js';
 import { renderMediaSlotHtml, hydrateMediaSlots, escapeHtml } from '../media.js';
 import { formatMMSS, formatSS } from '../timer.js';
 import { renderBrandSvg } from './hubView.js';
+import { renderTacticalMapHtml } from './boardView.js';
+
 
 const AUDIENCE_PHASE_TITLES = {
   phase1: 'ФАЗА 1 • НОВАЯ ВОЛНА',
