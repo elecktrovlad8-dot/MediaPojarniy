@@ -273,71 +273,7 @@ function renderAudienceBoard(root, ep, game) {
 
       <!-- Основная зона проектора: 6 локаций + Правая панель улик и вбросов -->
       <main class="audience-main">
-        <section class="campus-map">
-          <div class="env-zone">
-            <div class="env-zone-header">
-              <span class="badge badge-info">🌐 ОНЛАЙН-СРЕДА</span>
-              <span class="mono" style="font-size:0.84rem; color:var(--text-muted);">
-                Очагов онлайн: <strong>${onlineLocations.reduce((s, l) => s + game.locations[l.id].tokens, 0)}</strong>
-              </span>
-            </div>
-            <div class="locations-row">
-              ${onlineLocations.map((loc) => renderAudienceLocationCard(ep, game, loc)).join('')}
-            </div>
-          </div>
-
-          <div class="env-zone">
-            <div class="env-zone-header">
-              <span class="badge badge-success">🏛️ ОФЛАЙН-СРЕДА</span>
-              <span class="mono" style="font-size:0.84rem; color:var(--text-muted);">
-                Очагов офлайн: <strong>${offlineLocations.reduce((s, l) => s + game.locations[l.id].tokens, 0)}</strong>
-              </span>
-            </div>
-            <div class="locations-row">
-              ${offlineLocations.map((loc) => renderAudienceLocationCard(ep, game, loc)).join('')}
-            </div>
-          </div>
-        </section>
-
-        <aside class="intel-sidebar">
-          <!-- Доска подтверждённых улик (без спойлеров закрытых конвертов) -->
-          <section class="panel">
-            <div class="panel-header" style="margin-bottom:10px;">
-              <h2 class="panel-title">🔍 Доказательная база</h2>
-              <span class="badge ${game.clues.trueIds.length >= 3 ? 'badge-success' : 'badge-info'} mono">
-                ${game.clues.trueIds.length} / 3
-              </span>
-            </div>
-            <div class="evidence-slots">
-              ${[1, 2, 3, 4]
-                .map((n) => `<div class="evidence-slot ${game.clues.trueIds.length >= n ? 'is-filled' : ''}" style="height:12px;"></div>`)
-                .join('')}
-            </div>
-            <div style="display:flex; flex-direction:column; gap:8px; margin-top:12px;">
-              ${
-                game.clues.trueIds.length > 0
-                  ? game.clues.trueIds
-                      .map((id) => {
-                        const c = ep.clueDeck.find((x) => x.id === id);
-                        if (!c) return '';
-                        return `
-                          <div style="padding:10px 12px; border-radius:var(--radius-sm); background:var(--accent-success-soft); border:1px solid var(--accent-success-border); font-size:0.84rem; font-weight:700;">
-                            ✓ № ${c.number}. ${escapeHtml(c.coverTitle)}
-                          </div>
-                        `;
-                      })
-                      .join('')
-                  : `<div style="font-size:0.84rem; color:var(--text-muted); padding:10px; border-radius:var(--radius-sm); border:1px dashed var(--border-subtle);">
-                       Истинных улик пока нет. Цель: собрать минимум 3 до 18:00.
-                     </div>`
-              }
-            </div>
-            ${
-              game.draftPrepared
-                ? `<div style="margin-top:10px;" class="badge badge-success">✓ Драфт «Сэндвича правды» готов (1 ОД в Р4)</div>`
-                : ''
-            }
-          </section>
+        ${renderTacticalMapHtml(ep, game, false, true)}
 
           <!-- Открытые вбросы текущего раунда -->
           <section class="panel">
