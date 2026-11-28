@@ -227,6 +227,9 @@ export function getEpisodeMediaManifest(episode) {
   };
 
   add('Обложка', `Обложка «${episode.title}»`, episode.coverAsset || 'cover');
+  if (episode.mapAsset) {
+    add('Карта кампуса', 'Общая 3D-карта игрового поля (фон)', episode.mapAsset);
+   }
 
   for (const slide of episode.storySlides || []) {
     add('Сюжетный пролог', slide.title, slide.assetKey);
