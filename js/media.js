@@ -589,6 +589,29 @@ export function renderBuiltInFallback(type, data = {}) {
     case 'ending-lose':
       return renderEndingPoster('КРИЗИС ПРОИГРАН', 'Информационный пожар не остановлен до дедлайна', '#EF4444');
 
+    case 'campus-map':
+      return `
+        <svg viewBox="0 0 1280 720" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <radialGradient id="cmOnline" cx="50%" cy="22%" r="55%">
+              <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#070B14" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="cmOffline" cx="50%" cy="78%" r="55%">
+              <stop offset="0%" stop-color="#10B981" stop-opacity="0.24" />
+              <stop offset="100%" stop-color="#070B14" stop-opacity="0" />
+            </radialGradient>
+            <pattern id="cmGrid" width="48" height="48" patternUnits="userSpaceOnUse">
+              <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(148,163,184,0.12)" stroke-width="1" />
+            </pattern>
+          </defs>
+          <rect width="1280" height="720" fill="#080D18" />
+          <rect width="1280" height="720" fill="url(#cmGrid)" />
+          <rect width="1280" height="360" fill="url(#cmOnline)" />
+          <rect y="360" width="1280" height="360" fill="url(#cmOffline)" />
+        </svg>
+      `;
+        
     default:
       return `
         <div class="media-fallback-card" style="align-items:center;justify-content:center;text-align:center;">
