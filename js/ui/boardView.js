@@ -249,39 +249,8 @@ export function renderBoardView(root, actions) {
         <!-- Верхний ярус: Карта 6 локаций + Правая колонка (Улики и Вбросы) -->
         <div class="board-main-grid">
           <!-- КАРТА КАМПУСА (2 среды × 3 локации) -->
-          <section class="campus-map" aria-label="Карта 6 локаций кампуса">
-            <!-- Онлайн-среда -->
-            <div class="env-zone">
-              <div class="env-zone-header">
-                <div style="display:flex; align-items:center; gap:8px;">
-                  <span class="badge badge-info">🌐 ОНЛАЙН-СРЕДА</span>
-                  <span style="font-size:0.8rem; color:var(--text-muted);">Профильная зона Стола № 2 (SMM) • также доступны OSINT и PR</span>
-                </div>
-                <span class="mono" style="font-size:0.78rem; color:var(--text-muted);">
-                  Искр онлайн: <strong>${onlineLocations.reduce((s, l) => s + game.locations[l.id].tokens, 0)}</strong>
-                </span>
-              </div>
-              <div class="locations-row">
-                ${onlineLocations.map((loc) => renderLocationCard(ep, game, loc, editMode)).join('')}
-              </div>
-            </div>
-
-            <!-- Офлайн-среда -->
-            <div class="env-zone">
-              <div class="env-zone-header">
-                <div style="display:flex; align-items:center; gap:8px;">
-                  <span class="badge badge-success">🏛️ ОФЛАЙН-СРЕДА</span>
-                  <span style="font-size:0.8rem; color:var(--text-muted);">Профильная зона Стола № 3 (Медиация) • также доступны OSINT, PR и Психологи</span>
-                </div>
-                <span class="mono" style="font-size:0.78rem; color:var(--text-muted);">
-                  Искр офлайн: <strong>${offlineLocations.reduce((s, l) => s + game.locations[l.id].tokens, 0)}</strong>
-                </span>
-              </div>
-              <div class="locations-row">
-                ${offlineLocations.map((loc) => renderLocationCard(ep, game, loc, editMode)).join('')}
-              </div>
-            </div>
-          </section>
+          <!-- ИНТЕРАКТИВНАЯ 3D-КАРТА КАМПУСА И МЕДИАПОЛЯ -->
+          ${renderTacticalMapHtml(ep, game, editMode, false)}
 
           <!-- ПРАВАЯ КОЛОНКА: Доска доказательств + Вбросы раунда -->
           <aside class="intel-sidebar">
