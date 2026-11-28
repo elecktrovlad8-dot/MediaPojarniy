@@ -25,6 +25,18 @@ export const part1VirusSluha = {
   assetsBase: './assets/images/episodes/part1/',
   coverAsset: 'cover',
 
+  mapAsset: 'campus-map',
+  mapLinks: [
+    ['loc-tg', 'loc-chat'],
+    ['loc-chat', 'loc-partner'],
+    ['loc-tg', 'loc-coworking'],
+    ['loc-chat', 'loc-council'],
+    ['loc-partner', 'loc-dean'],
+    ['loc-coworking', 'loc-council'],
+    ['loc-council', 'loc-dean']
+  ],
+
+
   initialState: {
     trust: 7,
     maxTrust: 10,
