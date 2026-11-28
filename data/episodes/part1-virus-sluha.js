@@ -175,6 +175,7 @@ export const part1VirusSluha = {
   ],
 
   /** Игровое поле: 6 локаций в 2 средах и точная стартовая расстановка */
+    /** Игровое поле: 6 локаций в 2 средах и точная стартовая расстановка */
   locations: [
     {
       id: 'loc-tg',
@@ -185,6 +186,7 @@ export const part1VirusSluha = {
       startTokens: 3,
       assetKey: 'locations/loc-tg',
       icon: 'tg',
+      mapPos: { x: 18, y: 27 }, // <--- добавлено
       description: 'Анонимный агрегатор слухов университета (4 200 подписчиков). Первоисточник вброса.'
     },
     {
@@ -196,6 +198,7 @@ export const part1VirusSluha = {
       startTokens: 2,
       assetKey: 'locations/loc-chat',
       icon: 'chat',
+      mapPos: { x: 50, y: 25 }, // <--- добавлено
       description: 'Неофициальные студенческие чаты потока. Максимальная скорость эмоционального заражения.'
     },
     {
@@ -207,6 +210,7 @@ export const part1VirusSluha = {
       startTokens: 0,
       assetKey: 'locations/loc-partner',
       icon: 'partner',
+      mapPos: { x: 82, y: 27 }, // <--- добавлено
       description: 'Официальные страницы креативного агентства-грантодателя. Уязвимы к рейдам отмены.'
     },
     {
@@ -218,6 +222,7 @@ export const part1VirusSluha = {
       startTokens: 1,
       assetKey: 'locations/loc-coworking',
       icon: 'coworking',
+      mapPos: { x: 18, y: 74 }, // <--- добавлено
       description: 'Главный хаб неформального общения студентов. Здесь сейчас находится растерянная Марина.'
     },
     {
@@ -229,6 +234,7 @@ export const part1VirusSluha = {
       startTokens: 0,
       assetKey: 'locations/loc-council',
       icon: 'council',
+      mapPos: { x: 50, y: 76 }, // <--- добавлено
       description: 'Студенческие активисты и редакция вузовских СМИ. Могут стать союзниками или разнести миф.'
     },
     {
@@ -240,6 +246,7 @@ export const part1VirusSluha = {
       startTokens: 0,
       assetKey: 'locations/loc-dean',
       icon: 'dean',
+      mapPos: { x: 82, y: 74 }, // <--- добавлено
       description: 'Руководство факультета и координаторы чемпионата. При панике могут заморозить грант.'
     }
   ],
