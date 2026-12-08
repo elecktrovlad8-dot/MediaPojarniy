@@ -1,77 +1,2277 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="dark">
+<html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Медиапожарный — интерактивный цифровой ситуационный центр ведущего для очных настольных антикризисных PR-игр и практикумов по медиапсихологии." />
-  <meta name="theme-color" content="#0B0F17" />
-  <title>Медиапожарный — Ситуационный центр ведущего</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#050811" />
+  <title>МЕДИАПОЖАРНЫЙ — Пролог | Дело о конверте перед олимпиадой</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='f' x1='15%25' y1='90%25' x2='85%25' y2='10%25'%3E%3Cstop offset='0%25' stop-color='%23f43f5e'/%3E%3Cstop offset='48%25' stop-color='%23ff6b2b'/%3E%3Cstop offset='100%25' stop-color='%23ffd166'/%3E%3C/linearGradient%3E%3ClinearGradient id='s' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23090f1d'/%3E%3Cpath d='M32 6 L53 14 V31.5 C53 44.8 44 54.4 32 58.5 C20 54.4 11 44.8 11 31.5 V14 L32 6 Z' fill='%230e172a' stroke='url(%23s)' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M32.4 25 C32.4 25 41.6 31.8 41.6 39.8 C41.6 45.6 37.3 49.8 32 49.8 C26.7 49.8 22.4 45.6 22.4 39.8 C22.4 36.1 24.4 33 26.9 30.8 C26.7 33.9 28.4 35.6 29.7 35.8 C28.6 31.9 30.1 27.9 32.4 25 Z' fill='url(%23f)'/%3E%3Cpath d='M32 37 C34.7 39.6 35.6 41.8 35.6 43.9 C35.6 46.1 34 47.8 32 47.8 C30 47.8 28.4 46.1 28.4 43.9 C28.4 41.7 29.6 39.5 32 37 Z' fill='%23fff7ed'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg-void: #050811;
+      --bg-surface: rgba(13, 21, 37, 0.88);
+      --bg-card-soft: rgba(255, 255, 255, 0.05);
+      --bg-card-hover: rgba(255, 255, 255, 0.1);
+      --border-hairline: rgba(255, 255, 255, 0.1);
+      --border-subtle: rgba(255, 255, 255, 0.18);
+      --border-bright: rgba(255, 255, 255, 0.34);
 
-  <!-- Встроенный SVG-фавикон (не требует внешних файлов) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0F17'/%3E%3Cpath d='M32 10c2 9-6 13-6 21 0 5 4 9 9 9 2 0 4-1 6-2-2 9-9 16-18 16-10 0-17-7-17-17 0-11 9-17 15-24 2-2 4-4 11-3z' fill='%23F59E0B'/%3E%3Cpath d='M38 20c5 5 11 11 11 20 0 8-6 14-14 14 5-3 7-7 7-12 0-6-4-11-4-22z' fill='%23EF4444'/%3E%3C/svg%3E" />
+      --text-primary: #f4f7fc;
+      --text-secondary: #b0bfd8;
+      --text-muted: #7687a6;
 
-  <!-- Шрифты для чёткой проекторной читаемости с мгновенным фоллбэком на системные -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+      --accent-flame: #ff6b2b;
+      --accent-crimson: #f43f5e;
+      --accent-cyan: #38bdf8;
+      --accent-emerald: #10b981;
+      --accent-gold: #f5b942;
 
-  <!-- Строго относительные пути для GitHub Pages -->
-  <link rel="stylesheet" href="./css/variables.css" />
-  <link rel="stylesheet" href="./css/layout.css" />
-  <link rel="stylesheet" href="./css/components.css" />
-  <link rel="stylesheet" href="./css/animations.css" />
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Arial, sans-serif;
+      --font-display: "SF Pro Display", "Inter", "Segoe UI", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+      --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.projector-mode {
+      --bg-void: #ebf0f8;
+      --bg-surface: rgba(255, 255, 255, 0.96);
+      --bg-card-soft: rgba(15, 23, 42, 0.055);
+      --bg-card-hover: rgba(15, 23, 42, 0.1);
+      --border-hairline: rgba(15, 23, 42, 0.13);
+      --border-subtle: rgba(15, 23, 42, 0.24);
+      --border-bright: rgba(15, 23, 42, 0.42);
+      --text-primary: #0b1324;
+      --text-secondary: #2c3a4f;
+      --text-muted: #52627a;
+      --accent-flame: #ea580c;
+      --accent-cyan: #0284c7;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-void);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      transition: background-color 0.4s ease, color 0.3s ease;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translate3d(0, 22px, 0) scale(0.985); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    @keyframes beaconBlink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+
+    /* Общие экраны */
+    .screen {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.014);
+      transition: opacity 0.55s var(--ease-cinema), transform 0.55s var(--ease-cinema);
+    }
+
+    .screen.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    /* Кнопки */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 22px;
+      border-radius: 13px;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      transition: all 0.22s var(--ease-cinema);
+      white-space: nowrap;
+    }
+
+    .btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff7a2f 0%, #e11d48 100%);
+      color: #ffffff;
+      box-shadow: 0 12px 32px rgba(225, 29, 72, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.015);
+      box-shadow: 0 18px 42px rgba(225, 29, 72, 0.52);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0) scale(0.99);
+    }
+
+    .btn-start-hero {
+      padding: 18px 38px;
+      font-size: 18px;
+      border-radius: 18px;
+      letter-spacing: 0.02em;
+    }
+
+    .btn-start-hero svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .btn-secondary {
+      background: var(--bg-card-soft);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-bright);
+      transform: translateY(-1px);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+
+    .btn-icon {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border-radius: 12px;
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      backdrop-filter: blur(12px);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s var(--ease-cinema);
+    }
+
+    .btn-icon:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-bright);
+      color: var(--text-primary);
+      transform: translateY(-1px);
+    }
+
+    .btn-icon.active {
+      background: rgba(255, 107, 43, 0.18);
+      border-color: rgba(255, 107, 43, 0.55);
+      color: var(--accent-flame);
+    }
+
+    /* =========================================================================
+       ЭКРАН 1: СТАРТОВЫЙ ЭКРАН (ТОЛЬКО ЗАПУСК ПРОЛОГА)
+       ========================================================================= */
+    #screen-start {
+      background: radial-gradient(circle at 50% 24%, rgba(255, 107, 43, 0.14) 0%, transparent 48%),
+                  radial-gradient(circle at 20% 82%, rgba(56, 189, 248, 0.1) 0%, transparent 46%),
+                  radial-gradient(circle at 82% 78%, rgba(244, 63, 94, 0.1) 0%, transparent 44%),
+                  linear-gradient(160deg, #050811 0%, #0b1325 54%, #060a14 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 26px 36px 34px;
+    }
+
+    body.projector-mode #screen-start {
+      background: radial-gradient(circle at 50% 24%, rgba(234, 88, 12, 0.13) 0%, transparent 50%),
+                  radial-gradient(circle at 20% 82%, rgba(2, 132, 199, 0.11) 0%, transparent 50%),
+                  linear-gradient(160deg, #eef3fa 0%, #f8fafd 55%, #e5ecf7 100%);
+    }
+
+    #start-ambient-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .start-topbar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .brand-emblem {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(255, 107, 43, 0.18), rgba(13, 21, 37, 0.92));
+      border: 1.5px solid rgba(56, 189, 248, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    body.projector-mode .brand-emblem {
+      background: linear-gradient(145deg, rgba(234, 88, 12, 0.12), #ffffff);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+    }
+
+    .brand-emblem svg { width: 30px; height: 30px; }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .start-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .start-center {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      margin: auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      animation: fadeUp 0.7s var(--ease-cinema) both;
+    }
+
+    .start-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 16px 7px 11px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid rgba(255, 107, 43, 0.42);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-flame);
+    }
+
+    .start-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-crimson);
+      box-shadow: 0 0 12px var(--accent-crimson);
+      animation: beaconBlink 1.8s infinite;
+    }
+
+    .start-title {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 5vw, 60px);
+      font-weight: 900;
+      line-height: 1.07;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+    }
+
+    .start-title span {
+      background: linear-gradient(110deg, #ff7a2f 0%, #f43f5e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .start-teaser {
+      font-size: clamp(16px, 1.55vw, 19.5px);
+      line-height: 1.58;
+      color: var(--text-secondary);
+      max-width: 650px;
+    }
+
+    .start-meta-pills {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .meta-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border-hairline);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .start-footer-hint {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+    }
+
+    /* =========================================================================
+       ЭКРАН 2: КИНОПРОЛОГ (1280×720 + СУБТИТРЫ + ПАНЕЛЬ УПРАВЛЕНИЯ)
+       ========================================================================= */
+    #screen-prologue {
+      z-index: 20;
+      background: #03050b;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    body.projector-mode #screen-prologue {
+      background: #0c1322;
+    }
+
+    #prologue-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .cinema-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background: radial-gradient(ellipse at center, transparent 54%, rgba(2, 4, 10, 0.54) 100%);
+    }
+
+    .cinema-subtitle-stage {
+      position: relative;
+      z-index: 4;
+      padding: 0 36px 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .cinema-subtitle-box {
+      max-width: 920px;
+      width: fit-content;
+      text-align: center;
+      padding: 16px 28px;
+      border-radius: 16px;
+      background: rgba(5, 9, 18, 0.86);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: clamp(16px, 1.9vw, 23px);
+      line-height: 1.46;
+      font-weight: 500;
+      color: #f8fafc;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.58);
+      transition: opacity 0.25s ease;
+    }
+
+    body.projector-mode .cinema-subtitle-box {
+      background: rgba(255, 255, 255, 0.96);
+      color: #0b1324;
+      text-shadow: none;
+      border-color: rgba(15, 23, 42, 0.22);
+      font-weight: 600;
+    }
+
+    .cinema-bar-bottom {
+      position: relative;
+      z-index: 5;
+      min-height: 70px;
+      padding: 12px 28px;
+      background: linear-gradient(0deg, rgba(3, 6, 13, 0.96) 0%, rgba(3, 6, 13, 0.82) 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    body.projector-mode .cinema-bar-bottom {
+      background: rgba(255, 255, 255, 0.96);
+      border-top-color: rgba(15, 23, 42, 0.14);
+    }
+
+    .cinema-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cinema-progress-track {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cinema-segment {
+      flex: 1;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+      cursor: pointer;
+      transition: height 0.2s ease;
+    }
+
+    body.projector-mode .cinema-segment {
+      background: rgba(15, 23, 42, 0.18);
+    }
+
+    .cinema-segment:hover { height: 8px; }
+
+    .cinema-segment-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #ff8f4c, #e11d48);
+      transition: width 0.1s linear;
+    }
+
+    .cinema-segment.done .cinema-segment-fill { width: 100%; }
+
+    /* Тосты */
+    #toast-box {
+      position: fixed;
+      top: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast {
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(12, 20, 36, 0.94);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      color: #f8fafc;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      animation: fadeUp 0.25s var(--ease-cinema) both;
+    }
+
+    @media (max-width: 720px) {
+      #screen-start { padding: 18px 18px 24px; }
+      .cinema-bar-bottom { padding: 10px 14px; gap: 10px; flex-wrap: wrap; }
+      .cinema-subtitle-stage { padding: 0 16px 16px; }
+    }
+  </style>
 </head>
 <body>
-  <!-- Атмосферный фон для главного экрана и пролога -->
-  <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+  <!-- Векторные иконки -->
+  <svg class="sr-only" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="mp-flame" x1="15%" y1="90%" x2="85%" y2="10%">
+        <stop offset="0%" stop-color="#f43f5e" />
+        <stop offset="50%" stop-color="#ff6b2b" />
+        <stop offset="100%" stop-color="#ffd166" />
+      </linearGradient>
+      <linearGradient id="mp-shield" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#38bdf8" />
+        <stop offset="100%" stop-color="#0284c7" />
+      </linearGradient>
+    </defs>
 
-  <!-- Основной контейнер приложения (переключается между режимом ведущего и 2-м экраном аудитории) -->
-  <div id="app-root" class="app-root" role="application" aria-label="Медиапожарный — Ситуационный центр">
-    <div class="boot-screen">
-      <div class="boot-emblem" aria-hidden="true">
-        <svg viewBox="0 0 64 64" width="56" height="56">
-          <path d="M32 8c3 11-7 16-7 25 0 6 4 10 10 10 3 0 5-1 7-3-2 10-10 17-20 17-11 0-19-8-19-19 0-12 10-19 17-27 3-3 6-4 12-3z" fill="#F59E0B"/>
-          <path d="M39 18c6 6 13 13 13 23 0 9-7 16-16 16 5-3 8-8 8-14 0-6-5-12-5-25z" fill="#EF4444"/>
-        </svg>
+    <symbol id="icon-logo" viewBox="0 0 64 64">
+      <path d="M32 5 L54 13.5 V31.5 C54 45.2 44.5 55.2 32 59.5 C19.5 55.2 10 45.2 10 31.5 V13.5 L32 5 Z"
+            fill="rgba(14,22,39,0.9)" stroke="url(#mp-shield)" stroke-width="2.6" stroke-linejoin="round" />
+      <path d="M21 20.5 C24.2 17.5 28 16 32 16 C36 16 39.8 17.5 43 20.5"
+            fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" opacity="0.82" />
+      <path d="M32.4 25.5 C32.4 25.5 41.8 32.2 41.8 40.3 C41.8 46.1 37.4 50.4 32 50.4 C26.6 50.4 22.2 46.1 22.2 40.3 C22.2 36.5 24.2 33.4 26.8 31.2 C26.6 34.4 28.4 36.1 29.7 36.3 C28.5 32.4 30.1 28.3 32.4 25.5 Z"
+            fill="url(#mp-flame)" />
+      <path d="M32 37.5 C34.8 40.2 35.8 42.4 35.8 44.5 C35.8 46.8 34.1 48.5 32 48.5 C29.9 48.5 28.2 46.8 28.2 44.5 C28.2 42.3 29.5 40.1 32 37.5 Z"
+            fill="#fff7ed" opacity="0.94" />
+    </symbol>
+
+    <symbol id="icon-play" viewBox="0 0 24 24">
+      <path d="M6.5 4.8 C6.5 4 7.4 3.5 8.1 3.9 L19.2 10.9 C19.9 11.3 19.9 12.3 19.2 12.7 L8.1 19.7 C7.4 20.1 6.5 19.6 6.5 18.8 Z" fill="currentColor" />
+    </symbol>
+
+    <symbol id="icon-pause" viewBox="0 0 24 24">
+      <rect x="6" y="4.5" width="4.2" height="15" rx="1.4" fill="currentColor" />
+      <rect x="13.8" y="4.5" width="4.2" height="15" rx="1.4" fill="currentColor" />
+    </symbol>
+
+    <symbol id="icon-vol-on" viewBox="0 0 24 24">
+      <path d="M11 5 L6.2 9 H3.5 C2.7 9 2 9.7 2 10.5 V13.5 C2 14.3 2.7 15 3.5 15 H6.2 L11 19 V5 Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" />
+      <path d="M15.2 8.8 C16.6 10.2 16.6 13.8 15.2 15.2 M18.3 6 C21.2 9 21.2 15 18.3 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+    </symbol>
+
+    <symbol id="icon-vol-off" viewBox="0 0 24 24">
+      <path d="M11 5 L6.2 9 H3.5 C2.7 9 2 9.7 2 10.5 V13.5 C2 14.3 2.7 15 3.5 15 H6.2 L11 19 V5 Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" />
+      <path d="M16 9.5 L21 14.5 M21 9.5 L16 14.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+    </symbol>
+
+    <symbol id="icon-projector" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.9" />
+      <path d="M12 2.5 V5 M12 19 V21.5 M2.5 12 H5 M19 12 H21.5 M5.3 5.3 L7.1 7.1 M16.9 16.9 L18.7 18.7 M18.7 5.3 L16.9 7.1 M7.1 16.9 L5.3 18.7"
+            stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+    </symbol>
+
+    <symbol id="icon-upload" viewBox="0 0 24 24">
+      <path d="M12 16 V5 M7.5 9.5 L12 5 L16.5 9.5 M4 16.5 V18.5 C4 19.6 4.9 20.5 6 20.5 H18 C19.1 20.5 20 19.6 20 18.5 V16.5"
+            fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+
+    <symbol id="icon-fullscreen" viewBox="0 0 24 24">
+      <path d="M4 9 V5 C4 4.4 4.4 4 5 4 H9 M15 4 H19 C19.6 4 20 4.4 20 5 V9 M20 15 V19 C20 19.6 19.6 20 19 20 H15 M9 20 H5 C4.4 20 4 19.6 4 19 V15"
+            fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+  </svg>
+
+  <input type="file" id="audio-file-input" accept="audio/*" class="sr-only" />
+  <div id="toast-box" aria-live="polite"></div>
+
+  <!-- =========================================================================
+       ЭКРАН 1: СТАРТОВЫЙ ЭКРАН (КНОПКА «НАЧАТЬ»)
+       ========================================================================= -->
+  <section id="screen-start" class="screen active" aria-label="Стартовый экран пролога">
+    <canvas id="start-ambient-canvas"></canvas>
+
+    <header class="start-topbar">
+      <div class="brand-lockup">
+        <div class="brand-emblem">
+          <svg><use href="#icon-logo" /></svg>
+        </div>
+        <div>
+          <span class="brand-name">Медиапожарный</span>
+          <span class="brand-sub">Антикризисный практикум · Пролог</span>
+        </div>
       </div>
-      <div class="boot-title">МЕДИАПОЖАРНЫЙ</div>
-      <div class="boot-subtitle">Инициализация ситуационного центра…</div>
+
+      <div class="start-tools">
+        <button class="btn btn-secondary btn-sm" data-action="upload-audio" title="Прикрепить MP3-озвучку пролога">
+          <svg><use href="#icon-upload" /></svg>
+          <span data-role="audio-label">Озвучка MP3</span>
+        </button>
+        <button class="btn-icon active" data-action="toggle-sound" title="Звук">
+          <svg width="18" height="18"><use href="#icon-vol-on" /></svg>
+        </button>
+        <button class="btn-icon" data-action="toggle-projector" title="Режим проектора (Тёмный / Светлый)">
+          <svg width="18" height="18"><use href="#icon-projector" /></svg>
+        </button>
+        <button class="btn-icon" data-action="toggle-fullscreen" title="На весь экран">
+          <svg width="18" height="18"><use href="#icon-fullscreen" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="start-center">
+      <div class="start-badge">
+        <span class="start-badge-dot"></span>
+        <span>Пятница · 13:15 · Перемена после 5-го урока</span>
+      </div>
+
+      <h1 class="start-title">
+        Конверт у кабинета <span>директора</span>
+      </h1>
+
+      <p class="start-teaser">
+        В школьном анонимном сообществе «Подслушано» появляется фотография восьмиклассника Артёма с пухлым конвертом денег прямо накануне городской олимпиады по физике.
+      </p>
+
+      <div class="start-meta-pills">
+        <span class="meta-pill">5 отделов штаба</span>
+        <span class="meta-pill">4 раунда · 2 ОД на стол</span>
+        <span class="meta-pill">8 конвертов · ≥ 3 истинных улик</span>
+        <span class="meta-pill">Доверие 7/10 · порог ≥ 5</span>
+      </div>
+
+      <button class="btn btn-primary btn-start-hero" id="btn-start-prologue">
+        <svg><use href="#icon-play" /></svg>
+        <span>Начать</span>
+      </button>
+    </main>
+
+    <div class="start-footer-hint">
+      Пробел — пауза · Стрелки ← / → — переключение сцен · Esc — вернуться в начало
     </div>
-  </div>
+  </section>
 
-  <!-- Шторка подсказок ведущего (клавиша H) -->
-  <aside id="gm-drawer-root" class="gm-drawer-root" aria-label="Шторка ведущего" aria-hidden="true"></aside>
+  <!-- =========================================================================
+       ЭКРАН 2: НОВЫЙ КИНОПРОЛОГ (6 СЦЕН)
+       ========================================================================= -->
+  <section id="screen-prologue" class="screen" aria-label="Пролог истории про Артёма">
+    <canvas id="prologue-canvas"></canvas>
+    <div class="cinema-vignette"></div>
 
-  <!-- Полноэкранные и интерактивные модальные сцены (вбросы, конверты, дилемма, опровержение, правила) -->
-  <div id="modal-root" class="modal-root" aria-live="polite"></div>
+    <div class="cinema-subtitle-stage">
+      <div class="cinema-subtitle-box" id="prologue-subtitle"></div>
+    </div>
 
-  <!-- Стек системных уведомлений и оповещений о синергии -->
-  <div id="toast-root" class="toast-root" role="status" aria-live="polite"></div>
+    <div class="cinema-bar-bottom">
+      <div class="cinema-controls">
+        <button class="btn-icon" id="btn-pause" title="Пауза / Продолжить (Пробел)">
+          <svg width="18" height="18" id="icon-pause-svg"><use href="#icon-pause" /></svg>
+        </button>
+        <button class="btn-icon active" data-action="toggle-sound" title="Звук">
+          <svg width="18" height="18"><use href="#icon-vol-on" /></svg>
+        </button>
+        <button class="btn btn-secondary btn-sm" data-action="upload-audio" title="Подгрузить MP3-файл озвучки">
+          <svg><use href="#icon-upload" /></svg>
+          <span data-role="audio-label">Озвучка MP3</span>
+        </button>
+      </div>
 
-  <!-- Область для печати комплекта раздаточных материалов и отчёта партии (@media print) -->
-  <section id="print-root" class="print-root" aria-hidden="true"></section>
+      <div class="cinema-progress-track" id="prologue-timeline">
+        <div class="cinema-segment" data-scene="0"><div class="cinema-segment-fill"></div></div>
+        <div class="cinema-segment" data-scene="1"><div class="cinema-segment-fill"></div></div>
+        <div class="cinema-segment" data-scene="2"><div class="cinema-segment-fill"></div></div>
+        <div class="cinema-segment" data-scene="3"><div class="cinema-segment-fill"></div></div>
+        <div class="cinema-segment" data-scene="4"><div class="cinema-segment-fill"></div></div>
+        <div class="cinema-segment" data-scene="5"><div class="cinema-segment-fill"></div></div>
+      </div>
 
-  <!-- Безопасная заглушка при критической ошибке (исключает «белый экран» на живой паре) -->
-  <div id="error-fallback" class="error-fallback" hidden role="alert">
-    <div class="error-card">
-      <h2>Сбой интерфейса ситуационного центра</h2>
-      <p id="error-fallback-message">Произошла непредвиденная ошибка. Сохранение партии в локальном хранилище не пострадало.</p>
-      <div class="error-actions">
-        <button type="button" id="error-reload-btn" class="btn btn-primary">Восстановить сессию</button>
-        <button type="button" id="error-reset-btn" class="btn btn-danger">Сбросить повреждённые данные</button>
+      <div class="cinema-controls">
+        <button class="btn-icon" data-action="toggle-projector" title="Режим проектора">
+          <svg width="18" height="18"><use href="#icon-projector" /></svg>
+        </button>
+        <button class="btn btn-secondary btn-sm" id="btn-prev">←</button>
+        <button class="btn btn-secondary btn-sm" id="btn-next">Далее →</button>
+        <button class="btn btn-primary btn-sm" id="btn-back-start">В начало</button>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- Защита при отсутствии поддержки модулей или открытии через file:// без локального сервера -->
-  <noscript>
-    <div style="padding:32px;font-family:sans-serif;background:#0B0F17;color:#F8FAFC;min-height:100vh;">
-      <h1>Медиапожарный требует включённый JavaScript</h1>
-      <p>Включите JavaScript в настройках браузера и обновите страницу.</p>
-    </div>
-  </noscript>
+  <script>
+    'use strict';
 
-  <!-- Главный ES6-модуль приложения -->
-  <script type="module" src="./js/app.js"></script>
+    /* =========================================================================
+       ДАННЫЕ НОВОГО ПРОЛОГА (ИСТОРИЯ ПРО АРТЁМА + ИЗНАЧАЛЬНЫЕ ПРАВИЛА ШТАБА)
+       ========================================================================= */
+    const PROLOGUE_SCENES = Object.freeze([
+      {
+        id: 'friday_break',
+        durationMs: 12000,
+        subtitle: 'Обычная пятница, 13:15 — шумная перемена после пятого урока. Уже завтра городская олимпиада по физике, на которой школу должен представлять ученик параллельного восьмого класса Артём.'
+      },
+      {
+        id: 'podslushano_photo',
+        durationMs: 17000,
+        subtitle: 'Вы открываете телефон и видите в школьном анонимном сообществе «Подслушано» фотографию: Артём стоит возле двери кабинета директора и держит в руках пухлый конверт с пятитысячными и тысячными купюрами.'
+      },
+      {
+        id: 'viral_caption',
+        durationMs: 15000,
+        subtitle: 'А внизу подпись: «Кажется, кто-то решил заранее прикупить себе первое место на завтрашней городской олимпиаде по физике…». За считаные минуты репосты разлетаются по чатам классов, родительским беседам и школьной столовой.'
+      },
+      {
+        id: 'school_corridor',
+        durationMs: 13000,
+        subtitle: 'Школьные коридоры мгновенно наполняются шёпотом. За каждым экраном — чужие догадки и насмешки. Онлайн-скандал выходит в офлайн: одноклассники отворачиваются, а слух доходит до учительской.'
+      },
+      {
+        id: 'olympiad_deadline',
+        durationMs: 13000,
+        subtitle: 'До 17:00 школа должна утвердить финальный протокол допуска на завтрашнюю олимпиаду. Без проверенных фактов оргкомитет снимет Артёма с участия, а доверие к школе и ученику окажется разрушено.'
+      },
+      {
+        id: 'hq_rules',
+        durationMs: 19000,
+        subtitle: 'Пять отделов Антикризисного штаба приступают к работе. У вас 4 раунда (по 2 очка действий на стол), чтобы среди 8 конвертов найти не менее 3 истинных улик, удержать Шкалу Доверия не ниже 5 из 10 и выпустить Официальное опровержение.'
+      }
+    ]);
+
+    const ORIGINAL_DEPARTMENTS = Object.freeze([
+      { name: 'СТОЛ 1 · OSINT', color: '#38bdf8' },
+      { name: 'СТОЛ 2 · SMM', color: '#a855f7' },
+      { name: 'СТОЛ 3 · ВНУТРКОМ', color: '#f59e0b' },
+      { name: 'СТОЛ 4 · PR-РЕДАКЦИЯ', color: '#f43f5e' },
+      { name: 'СТОЛ 5 · ПСИХОЛОГИ', color: '#10b981' }
+    ]);
+
+    const $ = id => document.getElementById(id);
+    const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+    function showToast(text) {
+      const box = $('toast-box');
+      if (!box) return;
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = text;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.transition = 'opacity 0.3s ease';
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 320);
+      }, 2800);
+    }
+
+    /* =========================================================================
+       ЗВУКОВОЙ ДВИЖОК (ЧИСТЫЕ АКЦЕНТЫ + ПОДДЕРЖКА MP3 ОЗВУЧКИ)
+       ========================================================================= */
+    const SoundFX = (() => {
+      let ctx = null;
+      let masterGain = null;
+      let enabled = true;
+
+      let voiceAudio = null;
+      let customUrl = null;
+
+      function ensureCtx() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          ctx = new AC();
+          masterGain = ctx.createGain();
+          masterGain.gain.value = enabled ? 0.72 : 0.0001;
+          masterGain.connect(ctx.destination);
+        }
+        if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+        return ctx;
+      }
+
+      function playTone(freq, dur, type = 'sine', vol = 0.1, delay = 0, endFreq = null) {
+        if (!enabled) return;
+        const ac = ensureCtx();
+        if (!ac) return;
+        const t0 = ac.currentTime + delay;
+        const osc = ac.createOscillator();
+        const g = ac.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, t0);
+        if (endFreq !== null) osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), t0 + dur);
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.linearRampToValueAtTime(vol, t0 + Math.min(0.018, dur * 0.2));
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        osc.connect(g);
+        g.connect(masterGain);
+        osc.start(t0);
+        osc.stop(t0 + dur + 0.03);
+      }
+
+      function playClick() { playTone(660, 0.05, 'sine', 0.075, 0, 440); }
+
+      function playSchoolBell() {
+        // Короткий звонкий перелив школьного звонка
+        for (let i = 0; i < 6; i++) {
+          playTone(1320, 0.09, 'triangle', 0.055, i * 0.085, 1280);
+          playTone(1760, 0.08, 'sine', 0.04, i * 0.085 + 0.02, 1710);
+        }
+      }
+
+      function playPhonePing() {
+        playTone(170, 0.14, 'triangle', 0.09, 0, 155);
+        playTone(170, 0.14, 'triangle', 0.09, 0.22, 155);
+        playTone(987.77, 0.13, 'sine', 0.09, 0.44, 1318.5);
+      }
+
+      function playViralPulse() {
+        playTone(261.63, 0.26, 'triangle', 0.09, 0, 220);
+        playTone(392.0, 0.3, 'sine', 0.085, 0.12, 349.23);
+      }
+
+      function playStampDrop() {
+        playTone(140, 0.28, 'triangle', 0.14, 0, 56);
+        playTone(220, 0.2, 'sawtooth', 0.05, 0.03, 110);
+      }
+
+      function playHqReady() {
+        playTone(440, 0.28, 'sine', 0.08, 0);
+        playTone(554.37, 0.34, 'sine', 0.085, 0.1);
+        playTone(659.25, 0.44, 'sine', 0.09, 0.2);
+      }
+
+      function syncIcons() {
+        const href = enabled ? '#icon-vol-on' : '#icon-vol-off';
+        document.querySelectorAll('[data-action="toggle-sound"]').forEach(btn => {
+          btn.classList.toggle('active', enabled);
+          const u = btn.querySelector('use');
+          if (u) u.setAttribute('href', href);
+        });
+      }
+
+      function toggle() {
+        ensureCtx();
+        enabled = !enabled;
+        if (masterGain && ctx) masterGain.gain.setTargetAtTime(enabled ? 0.72 : 0.0001, ctx.currentTime, 0.05);
+        if (voiceAudio) voiceAudio.muted = !enabled;
+        syncIcons();
+        if (enabled) playClick();
+      }
+
+      function loadVoiceFile(file) {
+        if (!file) return;
+        if (customUrl) { try { URL.revokeObjectURL(customUrl); } catch (_) {} }
+        customUrl = URL.createObjectURL(file);
+        if (!voiceAudio) {
+          voiceAudio = new Audio();
+          voiceAudio.preload = 'auto';
+          voiceAudio.volume = 0.96;
+        }
+        voiceAudio.pause();
+        voiceAudio.src = customUrl;
+        voiceAudio.muted = !enabled;
+        voiceAudio.load();
+
+        const shortName = file.name.length > 15 ? `${file.name.slice(0, 13)}…` : file.name;
+        document.querySelectorAll('[data-role="audio-label"]').forEach(el => { el.textContent = shortName; });
+        showToast(`Озвучка «${file.name}» подключена`);
+      }
+
+      function startVoice(offsetSec = 0) {
+        if (!voiceAudio || !customUrl) return;
+        voiceAudio.muted = !enabled;
+        try {
+          voiceAudio.currentTime = Math.max(0, offsetSec);
+          const p = voiceAudio.play();
+          if (p && p.catch) p.catch(() => {});
+        } catch (_) {}
+      }
+
+      function seekVoice(offsetSec) {
+        if (!voiceAudio || !customUrl) return;
+        try {
+          if (Number.isFinite(voiceAudio.duration) && voiceAudio.duration > 0) {
+            voiceAudio.currentTime = clamp(offsetSec, 0, Math.max(0, voiceAudio.duration - 0.05));
+          } else {
+            voiceAudio.currentTime = Math.max(0, offsetSec);
+          }
+        } catch (_) {}
+      }
+
+      function pauseVoice() { if (voiceAudio && !voiceAudio.paused) { try { voiceAudio.pause(); } catch (_) {} } }
+      function resumeVoice() {
+        if (!voiceAudio || !customUrl) return;
+        voiceAudio.muted = !enabled;
+        if (voiceAudio.paused) { const p = voiceAudio.play(); if (p && p.catch) p.catch(() => {}); }
+      }
+      function stopVoice() {
+        if (voiceAudio) { try { voiceAudio.pause(); voiceAudio.currentTime = 0; } catch (_) {} }
+      }
+
+      return {
+        ensureCtx, toggle, syncIcons, loadVoiceFile,
+        startVoice, seekVoice, pauseVoice, resumeVoice, stopVoice,
+        playClick, playSchoolBell, playPhonePing, playViralPulse, playStampDrop, playHqReady
+      };
+    })();
+
+    /* =========================================================================
+       ФОНОВЫЕ ЧАСТИЦЫ СТАРТОВОГО ЭКРАНА
+       ========================================================================= */
+    const StartAmbient = (() => {
+      let canvas, ctx, w = 0, h = 0, running = false, rafId = null;
+      const particles = Array.from({ length: 38 }, () => ({
+        x: Math.random(), y: Math.random(),
+        r: 1.2 + Math.random() * 2.2,
+        vy: 0.007 + Math.random() * 0.015,
+        phase: Math.random() * Math.PI * 2,
+        alpha: 0.14 + Math.random() * 0.3,
+        warm: Math.random() > 0.36
+      }));
+
+      function resize() {
+        if (!canvas) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function loop(now) {
+        if (!running) return;
+        const t = now * 0.001;
+        const light = document.body.classList.contains('projector-mode');
+        ctx.clearRect(0, 0, w, h);
+
+        for (const p of particles) {
+          p.y -= p.vy * 0.016;
+          p.x += Math.sin(t * 0.45 + p.phase) * 0.00018;
+          if (p.y < -0.04) { p.y = 1.04; p.x = Math.random(); }
+          const rgb = light
+            ? (p.warm ? '234, 88, 12' : '2, 132, 199')
+            : (p.warm ? '255, 134, 72' : '56, 189, 248');
+          const pulse = 0.72 + 0.28 * Math.sin(t * 1.9 + p.phase);
+          ctx.beginPath();
+          ctx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${rgb}, ${(p.alpha * pulse).toFixed(3)})`;
+          ctx.fill();
+        }
+        rafId = requestAnimationFrame(loop);
+      }
+
+      function start() {
+        canvas = $('start-ambient-canvas');
+        if (!canvas) return;
+        ctx = canvas.getContext('2d');
+        resize();
+        if (!running) { running = true; rafId = requestAnimationFrame(loop); }
+      }
+
+      function stop() {
+        running = false;
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      }
+
+      window.addEventListener('resize', () => { if (running) resize(); });
+      return { start, stop };
+    })();
+
+    /* =========================================================================
+       НОВЫЙ КИНОПРОЛОГ НА ФИКСИРОВАННОЙ СЕТКЕ 1280×720 (6 ПОЛНОСТЬЮ НОВЫХ СЦЕН)
+       ========================================================================= */
+    const NewPrologueCinema = (() => {
+      const VW = 1280;
+      const VH = 720;
+
+      let canvas = null;
+      let ctx = null;
+      let width = 0;
+      let height = 0;
+      let rafId = null;
+
+      let active = false;
+      let paused = false;
+      let sceneIdx = 0;
+      let sceneElapsedMs = 0;
+      let lastFrameTime = 0;
+      let globalTime = 0;
+      let fadeCover = 0;
+      let onComplete = null;
+      let sceneFxTimers = [];
+
+      const sceneStartSec = PROLOGUE_SCENES.reduce((acc, sc, i) => {
+        acc.push(i === 0 ? 0 : acc[i - 1] + PROLOGUE_SCENES[i - 1].durationMs / 1000);
+        return acc;
+      }, []);
+
+      const dustMotes = Array.from({ length: 68 }, () => ({
+        x: Math.random() * VW,
+        y: Math.random() * VH,
+        z: 0.35 + Math.random() * 0.85,
+        r: 1.0 + Math.random() * 2.1,
+        phase: Math.random() * Math.PI * 2,
+        speed: 12 + Math.random() * 22
+      }));
+
+      const schoolViralNodes = [
+        { x: 640, y: 315, label: 'ПОДСЛУШАНО', primary: true, delay: 0.0 },
+        { x: 350, y: 225, label: 'ЧАТ 8-Х КЛАССОВ', delay: 0.14 },
+        { x: 930, y: 225, label: 'РОДИТЕЛЬСКИЙ ЧАТ', delay: 0.25 },
+        { x: 300, y: 415, label: 'ШКОЛЬНАЯ СТОЛОВАЯ', delay: 0.38 },
+        { x: 640, y: 472, label: 'СОВЕТ СТАРШЕКЛАССНИКОВ', delay: 0.5 },
+        { x: 970, y: 415, label: 'УЧИТЕЛЬСКАЯ И ДИРЕКТОР', delay: 0.62 },
+        { x: 470, y: 132, label: '«КУПИЛ 1-Е МЕСТО?!»', delay: 0.2 },
+        { x: 820, y: 132, label: 'ОЛИМПИАДА ПО ФИЗИКЕ', delay: 0.34 }
+      ];
+
+      function clearSceneTimers() {
+        sceneFxTimers.forEach(id => clearTimeout(id));
+        sceneFxTimers = [];
+      }
+
+      function scheduleFx(fn, ms) {
+        const id = setTimeout(() => { if (active) fn(); }, ms);
+        sceneFxTimers.push(id);
+      }
+
+      function resize() {
+        if (!canvas) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function rRect(c, x, y, w, h, r) {
+        const rad = Math.min(r, w * 0.5, h * 0.5);
+        c.beginPath();
+        c.moveTo(x + rad, y);
+        c.arcTo(x + w, y, x + w, y + h, rad);
+        c.arcTo(x + w, y + h, x, y + h, rad);
+        c.arcTo(x, y + h, x, y, rad);
+        c.arcTo(x, y, x + w, y, rad);
+        c.closePath();
+      }
+
+      function drawWrappedText(c, text, x, y, maxW, lineHeight) {
+        const words = String(text).split(' ');
+        let line = '';
+        let curY = y;
+        for (let i = 0; i < words.length; i++) {
+          const test = line ? `${line} ${words[i]}` : words[i];
+          if (c.measureText(test).width > maxW && line) {
+            c.fillText(line, x, curY);
+            line = words[i];
+            curY += lineHeight;
+          } else {
+            line = test;
+          }
+        }
+        if (line) c.fillText(line, x, curY);
+        return curY;
+      }
+
+      function drawDust(c, t, rgb, maxAlpha) {
+        for (const d of dustMotes) {
+          const x = (d.x + Math.sin(t * 0.3 + d.phase) * 26 + VW) % VW;
+          const y = (d.y - t * d.speed + VH * 10) % VH;
+          const a = (0.35 + 0.65 * Math.sin(t * 2 + d.phase)) * maxAlpha * d.z;
+          c.fillStyle = `rgba(${rgb}, ${a.toFixed(3)})`;
+          c.beginPath(); c.arc(x, y, d.r * d.z, 0, Math.PI * 2); c.fill();
+        }
+      }
+
+      function updateTimelineUI(idx) {
+        const sub = $('prologue-subtitle');
+        if (sub && PROLOGUE_SCENES[idx]) sub.textContent = PROLOGUE_SCENES[idx].subtitle;
+        document.querySelectorAll('#prologue-timeline .cinema-segment').forEach((seg, i) => {
+          seg.classList.toggle('done', i < idx);
+          const fill = seg.querySelector('.cinema-segment-fill');
+          if (fill) fill.style.width = i < idx ? '100%' : '0%';
+        });
+      }
+
+      function enterScene(idx, seekVoice = false) {
+        clearSceneTimers();
+        if (idx >= PROLOGUE_SCENES.length) {
+          finish();
+          return;
+        }
+        sceneIdx = idx;
+        sceneElapsedMs = 0;
+        fadeCover = 0.86;
+        updateTimelineUI(idx);
+
+        if (seekVoice) SoundFX.seekVoice(sceneStartSec[idx] || 0);
+
+        if (idx === 0) scheduleFx(() => SoundFX.playSchoolBell(), 450);
+        else if (idx === 1) scheduleFx(() => SoundFX.playPhonePing(), 550);
+        else if (idx === 2) scheduleFx(() => SoundFX.playViralPulse(), 300);
+        else if (idx === 4) scheduleFx(() => SoundFX.playStampDrop(), 950);
+        else if (idx === 5) scheduleFx(() => SoundFX.playHqReady(), 400);
+      }
+
+      /* -----------------------------------------------------------------------
+         СЦЕНА 1: ОБЫЧНАЯ ПЯТНИЦА, 13:15 — ПЕРЕМЕНА ПОСЛЕ 5-ГО УРОКА И ФИЗИКА
+         ----------------------------------------------------------------------- */
+      function drawSceneFridayBreak(c, p, t) {
+        const bg = c.createLinearGradient(0, 0, 0, VH);
+        bg.addColorStop(0, '#101d36');
+        bg.addColorStop(0.58, '#1a2742');
+        bg.addColorStop(1, '#0b101d');
+        c.fillStyle = bg;
+        c.fillRect(0, 0, VW, VH);
+
+        const zoom = 1 + p * 0.045;
+        c.save();
+        c.translate(640, 320);
+        c.scale(zoom, zoom);
+        c.translate(-640, -320);
+
+        // Тёплые косые лучи пятничного солнца из высоких школьных окон
+        for (let i = 0; i < 4; i++) {
+          const wx = 110 + i * 290;
+          const beam = c.createLinearGradient(wx, 0, wx + 220, VH);
+          beam.addColorStop(0, 'rgba(255, 220, 148, 0.2)');
+          beam.addColorStop(0.55, 'rgba(255, 196, 118, 0.07)');
+          beam.addColorStop(1, 'rgba(255, 196, 118, 0)');
+          c.fillStyle = beam;
+          c.beginPath();
+          c.moveTo(wx, 0);
+          c.lineTo(wx + 140, 0);
+          c.lineTo(wx + 340, VH);
+          c.lineTo(wx + 120, VH);
+          c.closePath();
+          c.fill();
+        }
+
+        // Слева — школьная доска кабинета физики с формулами
+        const bx = 98, by = 110, bw = 470, bh = 310;
+        c.fillStyle = '#0d221c';
+        rRect(c, bx, by, bw, bh, 12);
+        c.fill();
+        c.strokeStyle = '#9a6b42';
+        c.lineWidth = 8;
+        c.stroke();
+
+        // Меловые формулы и схема олимпиады на доске
+        c.save();
+        c.fillStyle = 'rgba(240, 253, 244, 0.86)';
+        c.textAlign = 'left';
+        c.font = '700 13px JetBrains Mono, monospace';
+        c.fillText('КАБИНЕТ ФИЗИКИ · ПОДГОТОВКА К ОЛИМПИАДЕ', bx + 24, by + 38);
+
+        c.strokeStyle = 'rgba(240, 253, 244, 0.25)';
+        c.lineWidth = 1.5;
+        c.beginPath(); c.moveTo(bx + 24, by + 50); c.lineTo(bx + bw - 24, by + 50); c.stroke();
+
+        c.font = '600 22px Georgia, serif';
+        c.fillStyle = 'rgba(255, 255, 255, 0.85)';
+        c.fillText('F = m · a', bx + 32, by + 102);
+        c.fillText('E = m·v² / 2 + m·g·h', bx + 32, by + 150);
+        c.fillText('I = U / R     Q = c·m·Δt', bx + 32, by + 198);
+
+        // Меловая траектория параболы и атом
+        c.strokeStyle = 'rgba(125, 211, 252, 0.72)';
+        c.lineWidth = 2;
+        c.beginPath();
+        c.moveTo(bx + 280, by + 148);
+        c.quadraticCurveTo(bx + 356, by + 62, bx + 432, by + 148);
+        c.stroke();
+
+        // Подпись олимпиады внизу доски
+        c.fillStyle = 'rgba(253, 224, 71, 0.92)';
+        c.font = '800 15px Inter, sans-serif';
+        c.fillText('ЗАВТРА: ГОРОДСКАЯ ОЛИМПИАДА ПО ФИЗИКЕ', bx + 28, by + 266);
+        c.fillStyle = 'rgba(186, 230, 253, 0.85)';
+        c.font = '600 13px Inter, sans-serif';
+        c.fillText('Участник от 8-х классов: Артём', bx + 28, by + 288);
+        c.restore();
+
+        // Справа — электронное школьное табло времени «13:15 · ПЯТНИЦА» и звенящий школьный звонок
+        const tx = 656, ty = 112, tw = 526, th = 224;
+        c.fillStyle = 'rgba(7, 12, 24, 0.92)';
+        rRect(c, tx, ty, tw, th, 20);
+        c.fill();
+        c.strokeStyle = 'rgba(56, 189, 248, 0.48)';
+        c.lineWidth = 2;
+        c.stroke();
+
+        c.textAlign = 'center';
+        c.fillStyle = '#7dd3fc';
+        c.font = '800 14px JetBrains Mono, monospace';
+        c.fillText('ПЯТНИЦА · ПЕРЕМЕНА ПОСЛЕ 5-ГО УРОКА', tx + tw * 0.5, ty + 46);
+
+        const blink = Math.floor(t * 2) % 2 === 0 ? ':' : ' ';
+        c.fillStyle = '#ffffff';
+        c.font = '900 84px JetBrains Mono, monospace';
+        c.fillText(`13${blink}15`, tx + tw * 0.5, ty + 144);
+
+        c.fillStyle = '#fbbf24';
+        c.font = '700 15px Inter, sans-serif';
+        c.fillText('ШКОЛЬНЫЙ КОРИДОР · ОБЫЧНЫЙ УЧЕБНЫЙ ДЕНЬ', tx + tw * 0.5, ty + 190);
+
+        // Звенящий школьный звонок под табло
+        const bellX = tx + tw * 0.5;
+        const bellY = 442;
+        const ringVib = p < 0.38 ? Math.sin(t * 64) * 4.5 : 0;
+
+        for (let k = 0; k < 3; k++) {
+          const rp = (t * 0.9 + k * 0.33) % 1;
+          c.beginPath();
+          c.arc(bellX, bellY, 44 + rp * 86, 0, Math.PI * 2);
+          c.strokeStyle = `rgba(251, 191, 36, ${(1 - rp) * 0.42})`;
+          c.lineWidth = 2.2;
+          c.stroke();
+        }
+
+        c.save();
+        c.translate(bellX + ringVib, bellY);
+        const bellGrad = c.createRadialGradient(-10, -10, 4, 0, 0, 42);
+        bellGrad.addColorStop(0, '#fef08a');
+        bellGrad.addColorStop(0.55, '#d97706');
+        bellGrad.addColorStop(1, '#78350f');
+        c.fillStyle = bellGrad;
+        c.beginPath(); c.arc(0, 0, 38, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = '#fef9c3';
+        c.lineWidth = 2;
+        c.stroke();
+
+        // Молоточек звонка
+        c.fillStyle = '#e2e8f0';
+        c.beginPath(); c.arc(0, 0, 8, 0, Math.PI * 2); c.fill();
+        c.fillStyle = '#94a3b8';
+        c.fillRect(-3.5, 36, 7, 16);
+        c.fillStyle = '#fbbf24';
+        c.beginPath(); c.arc(0, 52, 8.5, 0, Math.PI * 2); c.fill();
+        c.restore();
+
+        c.restore();
+        drawDust(c, t, '255, 224, 152', 0.45);
+      }
+
+      /* -----------------------------------------------------------------------
+         СЦЕНА 2: ТЕЛЕФОН С ПОСТОМ «ПОДСЛУШАНО» — АРТЁМ У ДВЕРИ ДИРЕКТОРА С КОНВЕРТОМ ДЕНЕГ
+         ----------------------------------------------------------------------- */
+      function drawScenePodslushano(c, p, t) {
+        const bg = c.createRadialGradient(640, 310, 50, 640, 360, 780);
+        bg.addColorStop(0, p > 0.08 ? 'rgba(159, 18, 57, 0.4)' : 'rgba(20, 36, 68, 0.45)');
+        bg.addColorStop(0.55, '#090e1c');
+        bg.addColorStop(1, '#04060d');
+        c.fillStyle = bg;
+        c.fillRect(0, 0, VW, VH);
+
+        const vib = (p > 0.04 && p < 0.16) ? Math.sin(t * 74) * 6 : 0;
+        const swayX = Math.sin(t * 0.9) * 3.2 + vib;
+        const swayY = Math.cos(t * 0.8) * 2.2;
+
+        c.save();
+        c.translate(640 + swayX, 312 + swayY);
+
+        // Силуэты рук, держащих смартфон
+        c.fillStyle = '#111827';
+        c.beginPath();
+        c.moveTo(-370, 360); c.quadraticCurveTo(-245, 130, -206, 12);
+        c.quadraticCurveTo(-182, -45, -168, 18); c.lineTo(-172, 220); c.lineTo(-300, 400);
+        c.closePath(); c.fill();
+
+        c.beginPath();
+        c.moveTo(370, 360); c.quadraticCurveTo(245, 130, 206, 12);
+        c.quadraticCurveTo(182, -45, 168, 18); c.lineTo(172, 220); c.lineTo(300, 400);
+        c.closePath(); c.fill();
+
+        // Корпус смартфона
+        const pw = 368, ph = 548;
+        c.fillStyle = '#050811';
+        rRect(c, -pw / 2 - 9, -ph / 2 - 9, pw + 18, ph + 18, 40);
+        c.fill();
+        c.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+        c.lineWidth = 2.2;
+        c.stroke();
+
+        c.save();
+        rRect(c, -pw / 2, -ph / 2, pw, ph, 32);
+        c.clip();
+
+        c.fillStyle = '#0e1628';
+        c.fillRect(-pw / 2, -ph / 2, pw, ph);
+
+        // Шапка анонимного сообщества «Подслушано»
+        c.fillStyle = '#17233c';
+        c.fillRect(-pw / 2, -ph / 2, pw, 68);
+
+        c.fillStyle = '#e11d48';
+        c.beginPath(); c.arc(-pw / 2 + 38, -ph / 2 + 35, 18, 0, Math.PI * 2); c.fill();
+        c.fillStyle = '#ffffff';
+        c.font = '900 16px Inter, sans-serif';
+        c.textAlign = 'center';
+        c.fillText('?', -pw / 2 + 38, -ph / 2 + 41);
+
+        c.textAlign = 'left';
+        c.fillStyle = '#ffffff';
+        c.font = '800 15.5px Inter, sans-serif';
+        c.fillText('Подслушано · Школа', -pw / 2 + 66, -ph / 2 + 31);
+        c.fillStyle = '#94a3b8';
+        c.font = '500 11.5px Inter, sans-serif';
+        c.fillText('Анонимное сообщество · 13:15', -pw / 2 + 66, -ph / 2 + 49);
+
+        // Карточка поста
+        const postX = -pw / 2 + 14;
+        const postY = -ph / 2 + 80;
+        const postW = pw - 28;
+        const postH = ph - 94;
+
+        c.fillStyle = '#152036';
+        rRect(c, postX, postY, postW, postH, 16);
+        c.fill();
+        c.strokeStyle = 'rgba(244, 63, 94, 0.58)';
+        c.lineWidth = 1.6;
+        c.stroke();
+
+        // ФОТОГРАФИЯ ВНУТРИ ПОСТА: дверь кабинета директора + Артём с пухлым конвертом денег!
+        const imgX = postX + 12;
+        const imgY = postY + 12;
+        const imgW = postW - 24;
+        const imgH = 266;
+
+        c.save();
+        rRect(c, imgX, imgY, imgW, imgH, 12);
+        c.clip();
+
+        // Стена школьного коридора на фото
+        const wallG = c.createLinearGradient(imgX, imgY, imgX, imgY + imgH);
+        wallG.addColorStop(0, '#2c364c');
+        wallG.addColorStop(1, '#1b2232');
+        c.fillStyle = wallG;
+        c.fillRect(imgX, imgY, imgW, imgH);
+
+        // Массивная деревянная дверь кабинета директора справа на фото
+        const doorX = imgX + 146;
+        const doorY = imgY + 24;
+        const doorW = 148;
+        const doorH = 242;
+        const doorG = c.createLinearGradient(doorX, doorY, doorX + doorW, doorY);
+        doorG.addColorStop(0, '#5a3622');
+        doorG.addColorStop(0.5, '#73452c');
+        doorG.addColorStop(1, '#442718');
+        c.fillStyle = doorG;
+        c.fillRect(doorX, doorY, doorW, doorH);
+        c.strokeStyle = '#2d180e';
+        c.lineWidth = 3;
+        c.strokeRect(doorX, doorY, doorW, doorH);
+
+        // Дверная ручка
+        c.fillStyle = '#fbbf24';
+        c.beginPath(); c.arc(doorX + 18, doorY + 136, 5.5, 0, Math.PI * 2); c.fill();
+
+        // Золотая табличка «КАБИНЕТ ДИРЕКТОРА» на двери
+        c.fillStyle = '#f5b942';
+        rRect(c, doorX + 18, doorY + 38, 112, 34, 4);
+        c.fill();
+        c.strokeStyle = '#78350f';
+        c.lineWidth = 1.4;
+        c.stroke();
+
+        c.fillStyle = '#1e1b18';
+        c.textAlign = 'center';
+        c.font = '900 9.5px Inter, sans-serif';
+        c.fillText('КАБИНЕТ', doorX + 74, doorY + 52);
+        c.fillText('ДИРЕКТОРА', doorX + 74, doorY + 64);
+
+        // Силуэт восьмиклассника Артёма слева у двери
+        const ax = imgX + 94;
+        const ay = imgY + 266;
+        c.fillStyle = '#0f172a';
+        // Голова
+        c.beginPath(); c.ellipse(ax, ay - 178, 22, 26, 0, 0, Math.PI * 2); c.fill();
+        // Плечи / толстовка школьника
+        c.beginPath();
+        c.moveTo(ax - 44, ay - 140);
+        c.quadraticCurveTo(ax, ay - 152, ax + 48, ay - 134);
+        c.lineTo(ax + 54, ay);
+        c.lineTo(ax - 52, ay);
+        c.closePath();
+        c.fill();
+
+        // Рука, держащая ПУХЛЫЙ КОНВЕРТ С 5000 ₽ И 1000 ₽ КУПЮРАМИ (главный акцент кадра!)
+        const envX = ax + 48;
+        const envY = ay - 92;
+
+        // Красный фокус-круг / рамка выделения «подозрительного» конверта
+        if (p > 0.25) {
+          const pulse = 1 + 0.06 * Math.sin(t * 7);
+          c.strokeStyle = '#f43f5e';
+          c.lineWidth = 2.6;
+          c.beginPath();
+          c.arc(envX + 26, envY - 4, 52 * pulse, 0, Math.PI * 2);
+          c.stroke();
+        }
+
+        c.save();
+        c.translate(envX + 24, envY + 6);
+        c.rotate(-0.14);
+
+        // Купюры, торчащие веером из пухлого конверта:
+        // 1) 1000 ₽ (бирюзово-зелёная)
+        c.save();
+        c.translate(-8, -22);
+        c.rotate(-0.22);
+        c.fillStyle = '#0f766e';
+        rRect(c, -26, -15, 52, 30, 3); c.fill();
+        c.strokeStyle = '#99f6e4'; c.lineWidth = 1; c.stroke();
+        c.fillStyle = '#ccfbf1';
+        c.font = '800 10px JetBrains Mono, monospace';
+        c.textAlign = 'center';
+        c.fillText('1000 ₽', 0, -2);
+        c.restore();
+
+        // 2) 5000 ₽ (оранжево-красная, крупно видна)
+        c.save();
+        c.translate(6, -26);
+        c.rotate(0.14);
+        c.fillStyle = '#c2410c';
+        rRect(c, -28, -16, 56, 32, 3); c.fill();
+        c.strokeStyle = '#fed7aa'; c.lineWidth = 1.2; c.stroke();
+        c.fillStyle = '#fff7ed';
+        c.font = '900 11px JetBrains Mono, monospace';
+        c.textAlign = 'center';
+        c.fillText('5000 ₽', 0, -2);
+        c.restore();
+
+        // 3) Вторая 5000 ₽ чуть правее (показываем, что конверт именно пухлый!)
+        c.save();
+        c.translate(16, -18);
+        c.rotate(0.32);
+        c.fillStyle = '#b91c1c';
+        rRect(c, -24, -14, 48, 28, 3); c.fill();
+        c.strokeStyle = '#fecaca'; c.lineWidth = 1; c.stroke();
+        c.fillStyle = '#ffffff';
+        c.font = '800 9.5px JetBrains Mono, monospace';
+        c.textAlign = 'center';
+        c.fillText('5000', 0, -1);
+        c.restore();
+
+        // Сам пухлый крафтовый бумажный конверт
+        const envG = c.createLinearGradient(-38, -12, 38, 28);
+        envG.addColorStop(0, '#e5c9a3');
+        envG.addColorStop(1, '#c59d6d');
+        c.fillStyle = envG;
+        rRect(c, -38, -10, 76, 44, 5);
+        c.fill();
+        c.strokeStyle = '#78350f';
+        c.lineWidth = 1.4;
+        c.stroke();
+
+        // Тень толщины конверта
+        c.fillStyle = 'rgba(0,0,0,0.16)';
+        c.fillRect(-34, 24, 68, 5);
+        c.restore();
+
+        // Плашка «ФОТО С ПЕРЕМЕНЫ · 13:12» в углу снимка
+        c.fillStyle = 'rgba(0, 0, 0, 0.72)';
+        rRect(c, imgX + 10, imgY + 10, 118, 22, 6);
+        c.fill();
+        c.fillStyle = '#fb7185';
+        c.font = '800 9.5px JetBrains Mono, monospace';
+        c.textAlign = 'left';
+        c.fillText('● СНЯТО В 13:12', imgX + 18, imgY + 24.5);
+
+        c.restore(); // конец клипа фото
+
+        // Подпись под фото (дословная цитата из истории пользователя!)
+        const capY = imgY + imgH + 26;
+        c.textAlign = 'left';
+        c.fillStyle = '#f8fafc';
+        c.font = '600 13px Inter, sans-serif';
+        drawWrappedText(
+          c,
+          '«Кажется, кто-то решил заранее прикупить себе первое место на завтрашней городской олимпиаде по физике…»',
+          postX + 14, capY, postW - 28, 19
+        );
+
+        // Счётчики реакций и просмотров
+        const views = Math.floor(85 + Math.pow(p, 1.65) * 940);
+        const reacts = Math.floor(14 + Math.pow(p, 1.5) * 196);
+        const footY = postY + postH - 18;
+
+        c.fillStyle = 'rgba(244, 63, 94, 0.25)';
+        rRect(c, postX + 14, footY - 17, 94, 26, 13); c.fill();
+        c.fillStyle = '#fda4af';
+        c.font = '700 12px JetBrains Mono, monospace';
+        c.fillText(`🔥 ${reacts}`, postX + 26, footY);
+
+        c.fillStyle = 'rgba(56, 189, 248, 0.2)';
+        rRect(c, postX + 116, footY - 17, 74, 26, 13); c.fill();
+        c.fillStyle = '#7dd3fc';
+        c.fillText(`😱 ${Math.floor(reacts * 0.6)}`, postX + 126, footY);
+
+        c.fillStyle = '#94a3b8';
+        c.textAlign = 'right';
+        c.fillText(`👁 ${views} · 13:15`, postX + postW - 14, footY);
+
+        c.restore(); // конец клипа экрана телефона
+
+        // Всплывающие уведомления школьных чатов по бокам смартфона
+        const popups = [
+          { x: -378, y: -115, txt: 'Чат 8-Б: «Артём?! Серьёзно?!»', d: 0.34 },
+          { x: 378, y: -35, txt: 'Переслано в Родительский чат ×14', d: 0.5 },
+          { x: -368, y: 65, txt: '«Снимайте его с олимпиады!»', d: 0.68 }
+        ];
+        popups.forEach(a => {
+          const ap = clamp((p - a.d) * 3.8, 0, 1);
+          if (ap <= 0) return;
+          c.save();
+          c.globalAlpha = ap;
+          const bw = 286, bh = 44, yShift = (1 - ap) * 14;
+          c.fillStyle = 'rgba(38, 12, 24, 0.94)';
+          rRect(c, a.x - bw / 2, a.y - bh / 2 + yShift, bw, bh, 13); c.fill();
+          c.strokeStyle = 'rgba(244, 63, 94, 0.72)'; c.lineWidth = 1.5; c.stroke();
+          c.fillStyle = '#ffe4e6';
+          c.font = '600 13px Inter, sans-serif';
+          c.textAlign = 'center';
+          c.fillText(a.txt, a.x, a.y + 5 + yShift);
+          c.restore();
+        });
+
+        c.restore();
+      }
+
+      /* -----------------------------------------------------------------------
+         СЦЕНА 3: ВИРУСНАЯ СЕТЬ — СЛУХ ЗАХВАТЫВАЕТ ШКОЛУ ЗА МИНУТЫ
+         ----------------------------------------------------------------------- */
+      function drawSceneViralSchool(c, p, t) {
+        const bg = c.createRadialGradient(640, 315, 40, 640, 360, 820);
+        bg.addColorStop(0, '#221226');
+        bg.addColorStop(0.55, '#090e1c');
+        bg.addColorStop(1, '#04060d');
+        c.fillStyle = bg;
+        c.fillRect(0, 0, VW, VH);
+
+        // Расходящиеся ударные волны
+        for (let k = 0; k < 3; k++) {
+          const rp = (p * 1.4 + k * 0.33) % 1;
+          const rad = 40 + rp * 490;
+          c.beginPath();
+          c.ellipse(640, 315, rad, rad * 0.56, 0, 0, Math.PI * 2);
+          c.strokeStyle = `rgba(255, 107, 43, ${(1 - rp) * 0.44})`;
+          c.lineWidth = 2.5;
+          c.stroke();
+        }
+
+        const root = schoolViralNodes[0];
+
+        // Дуги заражения от «Подслушано» к школьным точкам
+        for (let i = 1; i < schoolViralNodes.length; i++) {
+          const n = schoolViralNodes[i];
+          const prog = clamp((p - n.delay) * 2.8, 0, 1);
+          if (prog <= 0) continue;
+
+          const midX = (root.x + n.x) * 0.5;
+          const midY = (root.y + n.y) * 0.5 - 44;
+
+          c.beginPath();
+          c.moveTo(root.x, root.y);
+          c.quadraticCurveTo(midX, midY, n.x, n.y);
+          c.strokeStyle = `rgba(255, 107, 43, ${0.24 + prog * 0.52})`;
+          c.lineWidth = 2.5;
+          c.stroke();
+
+          const u = (t * 0.88 + i * 0.21) % 1;
+          const px = (1 - u) * (1 - u) * root.x + 2 * (1 - u) * u * midX + u * u * n.x;
+          const py = (1 - u) * (1 - u) * root.y + 2 * (1 - u) * u * midY + u * u * n.y;
+          c.fillStyle = '#fde047';
+          c.beginPath(); c.arc(px, py, 5, 0, Math.PI * 2); c.fill();
+        }
+
+        schoolViralNodes.forEach(n => {
+          const lit = p >= n.delay;
+          const r = n.primary ? 28 : 16;
+          if (lit) {
+            const g = c.createRadialGradient(n.x, n.y, 2, n.x, n.y, r * 3.1);
+            g.addColorStop(0, n.primary ? 'rgba(244, 63, 94, 0.88)' : 'rgba(255, 107, 43, 0.68)');
+            g.addColorStop(1, 'rgba(255, 107, 43, 0)');
+            c.fillStyle = g;
+            c.beginPath(); c.arc(n.x, n.y, r * 3.1, 0, Math.PI * 2); c.fill();
+          }
+
+          c.beginPath(); c.arc(n.x, n.y, r, 0, Math.PI * 2);
+          c.fillStyle = lit ? (n.primary ? '#f43f5e' : '#ff6b2b') : '#1e293b';
+          c.fill();
+          c.strokeStyle = lit ? '#ffffff' : 'rgba(148,163,184,0.38)';
+          c.lineWidth = 2; c.stroke();
+
+          if (lit) {
+            c.font = n.primary ? '800 14px JetBrains Mono, monospace' : '700 12px JetBrains Mono, monospace';
+            const tw = c.measureText(n.label).width + 22;
+            c.fillStyle = 'rgba(7, 11, 20, 0.88)';
+            rRect(c, n.x - tw / 2, n.y - r - 32, tw, 25, 8); c.fill();
+            c.fillStyle = '#ffffff';
+            c.textAlign = 'center';
+            c.fillText(n.label, n.x, n.y - r - 15);
+          }
+        });
+
+        // Плашка нарастающей цитаты сверху
+        const quoteA = clamp(p * 3, 0, 1);
+        c.save();
+        c.globalAlpha = quoteA;
+        c.fillStyle = 'rgba(30, 10, 22, 0.88)';
+        rRect(c, 220, 32, 840, 48, 12);
+        c.fill();
+        c.strokeStyle = 'rgba(244, 63, 94, 0.6)';
+        c.lineWidth = 1.5;
+        c.stroke();
+        c.fillStyle = '#ffe4e6';
+        c.font = '700 15.5px Inter, sans-serif';
+        c.textAlign = 'center';
+        c.fillText('«Прикупить себе первое место на завтрашней олимпиаде по физике…»', 640, 61);
+        c.restore();
+
+        drawDust(c, t, '255, 107, 43', 0.5);
+      }
+
+      /* -----------------------------------------------------------------------
+         СЦЕНА 4: ШКОЛЬНЫЙ КОРИДОР — ШЁПОТ, ШКАФЧИКИ И СВЕТЯЩИЕСЯ ЭКРАНЫ
+         ----------------------------------------------------------------------- */
+      function drawSceneCorridor(c, p, t) {
+        const cx = 640 + Math.sin(t * 1.2) * 9;
+        const cy = 320 + Math.sin(t * 2.4) * 3.5;
+
+        const bg = c.createRadialGradient(cx, cy - 10, 16, cx, cy, 750);
+        bg.addColorStop(0, '#1e2e4d');
+        bg.addColorStop(0.26, '#111b31');
+        bg.addColorStop(0.6, '#090f1d');
+        bg.addColorStop(1, '#04070e');
+        c.fillStyle = bg;
+        c.fillRect(0, 0, VW, VH);
+
+        // Пол коридора
+        const floorG = c.createLinearGradient(0, cy, 0, VH);
+        floorG.addColorStop(0, 'rgba(20, 32, 56, 0.16)');
+        floorG.addColorStop(0.5, 'rgba(13, 21, 38, 0.8)');
+        floorG.addColorStop(1, 'rgba(6, 10, 19, 0.96)');
+        c.fillStyle = floorG;
+        c.beginPath();
+        c.moveTo(cx, cy); c.lineTo(0, VH); c.lineTo(VW, VH);
+        c.closePath(); c.fill();
+
+        // Перспективные пролёты коридора со светильниками
+        const depthSteps = 11;
+        for (let i = depthSteps; i >= 1; i--) {
+          const z = i - ((p * 2.1) % 1);
+          const sc = 1 / Math.max(0.36, z * 0.44);
+          const rw = 420 * sc;
+          const rh = 235 * sc;
+          const alpha = clamp((depthSteps - z) * 0.22, 0, 1) * clamp((z - 0.35) * 0.65, 0, 1) * 0.72;
+
+          c.strokeStyle = `rgba(148, 163, 184, ${(alpha * 0.24).toFixed(3)})`;
+          c.lineWidth = Math.max(1, 2.2 * sc * 0.45);
+          rRect(c, cx - rw, cy - rh, rw * 2, rh * 2, Math.min(26, 16 * sc));
+          c.stroke();
+
+          c.fillStyle = `rgba(186, 230, 253, ${(alpha * 0.52).toFixed(3)})`;
+          rRect(c, cx - rw * 0.28, cy - rh + 5, rw * 0.56, Math.max(2, 4.5 * sc * 0.48), 3);
+          c.fill();
+        }
+
+        // Тонкие линии перспективы
+        c.strokeStyle = 'rgba(148, 163, 184, 0.1)';
+        c.lineWidth = 1.2;
+        [[0, 0], [VW, 0], [0, VH], [VW, VH], [VW * 0.26, VH], [VW * 0.74, VH]].forEach(([ex, ey]) => {
+          c.beginPath(); c.moveTo(cx, cy); c.lineTo(ex, ey); c.stroke();
+        });
+
+        // Школьники-силуэты со смартфонами и волнами шёпота вдоль стен
+        const figs = [
+          { side: -1, dist: 1.42, glow: '#f43f5e', whisper: '«Видели конверт у директора?»' },
+          { side: 1, dist: 1.85, glow: '#ff6b2b', whisper: '«Точно купил олимпиаду…»' },
+          { side: -1, dist: 2.48, glow: '#38bdf8', whisper: '«Его сейчас снимут!»' },
+          { side: 1, dist: 2.98, glow: '#f43f5e', whisper: '' }
+        ];
+
+        figs.forEach((f, idx) => {
+          const z = Math.max(0.76, f.dist - p * 0.52);
+          const sc = 1 / z;
+          const sx = cx + f.side * 285 * sc;
+          const by = cy + 255 * sc;
+          const hf = 220 * sc;
+
+          c.fillStyle = 'rgba(6, 9, 18, 0.95)';
+          c.beginPath(); c.ellipse(sx, by - hf * 0.88, 18 * sc, 22 * sc, 0, 0, Math.PI * 2); c.fill();
+          c.beginPath();
+          c.moveTo(sx - 30 * sc, by - hf * 0.72);
+          c.quadraticCurveTo(sx, by - hf * 0.78, sx + 30 * sc, by - hf * 0.72);
+          c.lineTo(sx + 36 * sc, by); c.lineTo(sx - 36 * sc, by);
+          c.closePath(); c.fill();
+
+          const px = sx - f.side * 24 * sc;
+          const py = by - hf * 0.56;
+          const g = c.createRadialGradient(px, py, 2, px, py, 48 * sc);
+          g.addColorStop(0, f.glow);
+          g.addColorStop(1, 'rgba(0,0,0,0)');
+          c.fillStyle = g;
+          c.beginPath(); c.arc(px, py, 48 * sc, 0, Math.PI * 2); c.fill();
+
+          const wp = (t * 0.62 + idx * 0.27) % 1;
+          c.beginPath();
+          c.arc(sx, by - hf * 0.84, (20 + wp * 74) * sc, 0, Math.PI * 2);
+          c.strokeStyle = `rgba(255, 134, 72, ${(1 - wp) * 0.38})`;
+          c.lineWidth = 1.6;
+          c.stroke();
+
+          if (f.whisper && p > idx * 0.18 + 0.08) {
+            const wa = clamp((p - idx * 0.18 - 0.08) * 3, 0, 0.92);
+            c.save();
+            c.globalAlpha = wa;
+            c.font = '600 13px Inter, sans-serif';
+            const tw = c.measureText(f.whisper).width + 24;
+            const bx = clamp(sx - f.side * 42, 160, VW - 160);
+            const wy = clamp(by - hf * 1.12, 76, 480);
+            c.fillStyle = 'rgba(15, 23, 42, 0.9)';
+            rRect(c, bx - tw / 2, wy - 16, tw, 30, 10); c.fill();
+            c.strokeStyle = 'rgba(244, 63, 94, 0.55)'; c.lineWidth = 1.2; c.stroke();
+            c.fillStyle = '#ffe4e6';
+            c.textAlign = 'center';
+            c.fillText(f.whisper, bx, wy + 3);
+            c.restore();
+          }
+        });
+
+        drawDust(c, t, '255, 134, 78', 0.42);
+      }
+
+      /* -----------------------------------------------------------------------
+         СЦЕНА 5: ПРОТОКОЛ ДОПУСКА НА ОЛИМПИАДУ ПО ФИЗИКЕ И ДЕДЛАЙН 17:00
+         ----------------------------------------------------------------------- */
+      function drawSceneOlympiadDeadline(c, p, t) {
+        const bg = c.createRadialGradient(540, 315, 40, 640, 360, 820);
+        bg.addColorStop(0, '#2a1c22');
+        bg.addColorStop(0.55, '#121726');
+        bg.addColorStop(1, '#060912');
+        c.fillStyle = bg;
+        c.fillRect(0, 0, VW, VH);
+
+        // Официальный лист «Протокол допуска на городскую олимпиаду по физике»
+        c.save();
+        c.translate(445, 318);
+        c.rotate(-0.04 + p * 0.015);
+
+        c.fillStyle = 'rgba(0,0,0,0.5)';
+        rRect(c, -214, -238, 444, 476, 10);
+        c.fill();
+
+        const paper = c.createLinearGradient(-222, -244, 222, 234);
+        paper.addColorStop(0, '#f8f6f0');
+        paper.addColorStop(1, '#e4ddd1');
+        c.fillStyle = paper;
+        rRect(c, -222, -244, 444, 476, 8);
+        c.fill();
+
+        const ix = -184, iw = 368;
+        c.textAlign = 'left';
+        c.fillStyle = '#0f172a';
+        c.font = '900 15px Inter, sans-serif';
+        c.fillText('ГОРОДСКАЯ ОЛИМПИАДА ПО ФИЗИКЕ', ix, -192);
+
+        c.fillStyle = '#64748b';
+        c.font = '700 11px JetBrains Mono, monospace';
+        c.fillText('ПРОТОКОЛ ДОПУСКА УЧАСТНИКА · 8 КЛАСС', ix, -170);
+
+        c.fillStyle = '#cbd5e1';
+        c.fillRect(ix, -154, iw, 1.8);
+
+        c.fillStyle = '#1e293b';
+        c.font = '700 13.5px Inter, sans-serif';
+        c.fillText('Участник: Артём (параллельный 8 класс)', ix, -120);
+        c.fillStyle = '#475569';
+        c.font = '600 12.5px Inter, sans-serif';
+        c.fillText('Дата проведения: ЗАВТРА, 09:00', ix, -94);
+        c.fillText('Статус допуска: Ожидает утверждения до 17:00', ix, -68);
+
+        for (let i = 0; i < 5; i++) {
+          c.fillStyle = 'rgba(51, 65, 85, 0.28)';
+          c.fillRect(ix, -34 + i * 22, i === 4 ? 230 : iw, 5);
+        }
+
+        // Красный тревожный штамп «УГРОЗА СНЯТИЯ» опускается на документ
+        const stampP = clamp((p - 0.08) * 3.6, 0, 1);
+        if (stampP > 0) {
+          c.save();
+          c.translate(0, 102);
+          c.rotate(-0.14);
+          const sc = 1.38 - 0.38 * stampP;
+          c.scale(sc, sc);
+          c.globalAlpha = stampP;
+          c.strokeStyle = '#be123c';
+          c.lineWidth = 4;
+          rRect(c, -152, -34, 304, 68, 8);
+          c.stroke();
+          c.fillStyle = 'rgba(225, 29, 72, 0.12)';
+          c.fill();
+          c.fillStyle = '#be123c';
+          c.textAlign = 'center';
+          c.font = '900 19px JetBrains Mono, monospace';
+          c.fillText('НА ПРОВЕРКЕ · УГРОЗА', 0, -4);
+          c.font = '800 13px JetBrains Mono, monospace';
+          c.fillText('ОТСТРАНЕНИЯ ОТ ОЛИМПИАДЫ', 0, 18);
+          c.restore();
+        }
+
+        c.restore();
+
+        // Крупные часы справа: 13:15 → ДЕДЛАЙН 17:00
+        const cx = 928, cy = 308, cr = 148;
+        c.fillStyle = 'rgba(0,0,0,0.52)';
+        c.beginPath(); c.arc(cx + 12, cy + 16, cr + 12, 0, Math.PI * 2); c.fill();
+
+        const bz = c.createLinearGradient(cx - cr, cy - cr, cx + cr, cy + cr);
+        bz.addColorStop(0, '#64748b');
+        bz.addColorStop(0.5, '#1e293b');
+        bz.addColorStop(1, '#090f1d');
+        c.fillStyle = bz;
+        c.beginPath(); c.arc(cx, cy, cr + 11, 0, Math.PI * 2); c.fill();
+
+        c.fillStyle = '#090f1d';
+        c.beginPath(); c.arc(cx, cy, cr, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = 'rgba(255,255,255,0.16)';
+        c.lineWidth = 2;
+        c.stroke();
+
+        // Красный сектор цейтнота (от 13:15 до 17:00)
+        const aStart = (1.25 / 12) * Math.PI * 2 - Math.PI / 2;
+        const aEnd = (5.0 / 12) * Math.PI * 2 - Math.PI / 2;
+        c.beginPath();
+        c.moveTo(cx, cy);
+        c.arc(cx, cy, cr - 16, aStart, aEnd);
+        c.closePath();
+        c.fillStyle = 'rgba(244, 63, 94, 0.26)';
+        c.fill();
+
+        for (let i = 0; i < 12; i++) {
+          const ang = (i / 12) * Math.PI * 2 - Math.PI / 2;
+          const major = i % 3 === 0 || i === 5;
+          c.beginPath();
+          c.moveTo(cx + Math.cos(ang) * (cr - (major ? 24 : 14)), cy + Math.sin(ang) * (cr - (major ? 24 : 14)));
+          c.lineTo(cx + Math.cos(ang) * (cr - 7), cy + Math.sin(ang) * (cr - 7));
+          c.strokeStyle = i === 5 ? '#f43f5e' : (major ? '#ffffff' : 'rgba(255,255,255,0.38)');
+          c.lineWidth = major ? 3.5 : 1.8;
+          c.stroke();
+        }
+
+        const hourAng = ((1.25 + p * 3.75) / 12) * Math.PI * 2 - Math.PI / 2;
+        const minAng = ((0.25 + p * 3.75) * 2 * Math.PI) - Math.PI / 2;
+        const secAng = ((t * 1.6) % 60 / 60) * Math.PI * 2 - Math.PI / 2;
+
+        c.lineCap = 'round';
+        c.strokeStyle = '#ffffff'; c.lineWidth = 6;
+        c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(hourAng) * cr * 0.5, cy + Math.sin(hourAng) * cr * 0.5); c.stroke();
+
+        c.strokeStyle = '#e2e8f0'; c.lineWidth = 3.5;
+        c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(minAng) * cr * 0.72, cy + Math.sin(minAng) * cr * 0.72); c.stroke();
+
+        c.strokeStyle = '#ff6b2b'; c.lineWidth = 2;
+        c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(secAng) * cr * 0.8, cy + Math.sin(secAng) * cr * 0.8); c.stroke();
+
+        c.fillStyle = '#ff6b2b';
+        c.beginPath(); c.arc(cx, cy, 6.5, 0, Math.PI * 2); c.fill();
+
+        c.fillStyle = '#fda4af';
+        c.font = '800 16px JetBrains Mono, monospace';
+        c.textAlign = 'center';
+        c.fillText('13:15 → ДЕДЛАЙН 17:00', cx, cy + cr + 40);
+
+        drawDust(c, t, '255, 168, 122', 0.35);
+      }
+
+      /* -----------------------------------------------------------------------
+         СЦЕНА 6: АНТИКРИЗИСНЫЙ ШТАБ И ИЗНАЧАЛЬНЫЕ ПРАВИЛА ПАРТИИ
+         ----------------------------------------------------------------------- */
+      function drawSceneHqOriginalRules(c, p, t) {
+        const bg = c.createRadialGradient(640, 310, 40, 640, 360, 820);
+        bg.addColorStop(0, '#12284a');
+        bg.addColorStop(0.55, '#091020');
+        bg.addColorStop(1, '#04070f');
+        c.fillStyle = bg;
+        c.fillRect(0, 0, VW, VH);
+
+        const rise = clamp(p * 1.45, 0, 1);
+
+        [172, 276, 384].forEach((rx, idx) => {
+          c.beginPath();
+          c.ellipse(640, 305, rx * (0.88 + 0.12 * rise), rx * 0.42 * (0.88 + 0.12 * rise), 0, 0, Math.PI * 2);
+          c.strokeStyle = idx === 1 ? 'rgba(56, 189, 248, 0.4)' : 'rgba(255, 146, 86, 0.24)';
+          c.setLineDash(idx % 2 === 1 ? [9, 8] : []);
+          c.lineWidth = 1.6;
+          c.stroke();
+          c.setLineDash([]);
+        });
+
+        const deptPos = [
+          { x: 640, y: 92 },
+          { x: 966, y: 215 },
+          { x: 882, y: 425 },
+          { x: 398, y: 425 },
+          { x: 314, y: 215 }
+        ];
+
+        ORIGINAL_DEPARTMENTS.forEach((dept, i) => {
+          const pt = deptPos[i];
+          const show = clamp((p - i * 0.08) * 3.2, 0, 1);
+          if (show <= 0) return;
+
+          c.save();
+          c.globalAlpha = show;
+          c.beginPath(); c.moveTo(pt.x, pt.y); c.lineTo(640, 305);
+          c.strokeStyle = `${dept.color}66`; c.lineWidth = 2; c.stroke();
+
+          c.beginPath(); c.arc(pt.x, pt.y, 11, 0, Math.PI * 2);
+          c.fillStyle = dept.color; c.fill();
+          c.strokeStyle = '#ffffff'; c.lineWidth = 2; c.stroke();
+
+          c.font = '800 13px Inter, sans-serif';
+          const tw = c.measureText(dept.name).width + 24;
+          c.fillStyle = 'rgba(7, 11, 20, 0.9)';
+          rRect(c, pt.x - tw / 2, pt.y - 42, tw, 26, 9); c.fill();
+          c.strokeStyle = `${dept.color}99`; c.lineWidth = 1.3; c.stroke();
+          c.fillStyle = '#ffffff';
+          c.textAlign = 'center';
+          c.fillText(dept.name, pt.x, pt.y - 24);
+          c.restore();
+        });
+
+        // Центральный щит с изначальными параметрами (7/10, 4 раунда, 2 ОД)
+        c.save();
+        c.translate(640, 302);
+        const s = 0.84 + 0.16 * rise;
+        c.scale(s, s);
+
+        const g = c.createRadialGradient(0, 0, 14, 0, 0, 155);
+        g.addColorStop(0, 'rgba(56, 189, 248, 0.34)');
+        g.addColorStop(0.55, 'rgba(255, 107, 43, 0.16)');
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        c.fillStyle = g;
+        c.beginPath(); c.arc(0, 0, 155, 0, Math.PI * 2); c.fill();
+
+        c.beginPath();
+        c.moveTo(0, -88);
+        c.lineTo(88, -58);
+        c.lineTo(88, 10);
+        c.quadraticCurveTo(88, 68, 0, 94);
+        c.quadraticCurveTo(-88, 68, -88, 10);
+        c.lineTo(-88, -58);
+        c.closePath();
+        c.fillStyle = 'rgba(10, 18, 34, 0.96)';
+        c.fill();
+        c.strokeStyle = '#38bdf8';
+        c.lineWidth = 3;
+        c.stroke();
+
+        c.textAlign = 'center';
+        c.fillStyle = '#ffffff';
+        c.font = '800 17px Inter, sans-serif';
+        c.fillText('ШТАБ', 0, -24);
+
+        c.fillStyle = '#7dd3fc';
+        c.font = '700 12px JetBrains Mono, monospace';
+        c.fillText('4 РАУНДА · 2 ОД', 0, -2);
+
+        c.fillStyle = '#ffb085';
+        c.font = '800 13.5px JetBrains Mono, monospace';
+        c.fillText('ДОВЕРИЕ 7 / 10', 0, 24);
+
+        c.fillStyle = '#34d399';
+        c.font = '700 11.5px Inter, sans-serif';
+        c.fillText('ПОРОГ ПОБЕДЫ ≥ 5', 0, 46);
+        c.restore();
+
+        // Нижние плашки ключевых условий победы (выше зоны субтитров)
+        const cardsAlpha = clamp((p - 0.32) * 3, 0, 1);
+        if (cardsAlpha > 0) {
+          c.save();
+          c.globalAlpha = cardsAlpha;
+          const pills = [
+            { x: 310, txt: '8 КОНВЕРТОВ · ≥ 3 ИСТИННЫХ УЛИК', col: '#10b981' },
+            { x: 640, txt: '4+ ОГОНЬКА = ВЗРЫВ (−2 ДОВЕРИЯ)', col: '#f43f5e' },
+            { x: 970, txt: 'РАУНД 4: СЭНДВИЧ ПРАВДЫ', col: '#38bdf8' }
+          ];
+          pills.forEach(item => {
+            const bw = 304, bh = 38;
+            c.fillStyle = 'rgba(9, 15, 29, 0.9)';
+            rRect(c, item.x - bw / 2, 488, bw, bh, 11);
+            c.fill();
+            c.strokeStyle = `${item.col}99`;
+            c.lineWidth = 1.4;
+            c.stroke();
+            c.fillStyle = '#f8fafc';
+            c.font = '800 12px JetBrains Mono, monospace';
+            c.textAlign = 'center';
+            c.fillText(item.txt, item.x, 511);
+          });
+          c.restore();
+        }
+
+        drawDust(c, t, '56, 189, 248', 0.44);
+      }
+
+      /* -----------------------------------------------------------------------
+         ЦИКЛ РЕНДЕРА И УПРАВЛЕНИЕ
+         ----------------------------------------------------------------------- */
+      function renderFrame(now) {
+        if (!active) return;
+        const dt = Math.min(80, now - lastFrameTime);
+        lastFrameTime = now;
+
+        const scene = PROLOGUE_SCENES[sceneIdx];
+        if (!paused && scene) {
+          sceneElapsedMs += dt;
+          globalTime += dt * 0.001;
+          if (fadeCover > 0) fadeCover = Math.max(0, fadeCover - dt * 0.0028);
+
+          const progress = clamp(sceneElapsedMs / scene.durationMs, 0, 1);
+          const segFill = document.querySelector(`#prologue-timeline .cinema-segment[data-scene="${sceneIdx}"] .cinema-segment-fill`);
+          if (segFill) segFill.style.width = `${(progress * 100).toFixed(1)}%`;
+
+          ctx.fillStyle = '#04070f';
+          ctx.fillRect(0, 0, width, height);
+
+          const availH = Math.max(240, height - 70);
+          const scale = Math.min(width / VW, availH / VH);
+          const offsetX = (width - VW * scale) * 0.5;
+          const offsetY = (availH - VH * scale) * 0.5;
+
+          ctx.save();
+          ctx.translate(offsetX, offsetY);
+          ctx.scale(scale, scale);
+
+          switch (sceneIdx) {
+            case 0: drawSceneFridayBreak(ctx, progress, globalTime); break;
+            case 1: drawScenePodslushano(ctx, progress, globalTime); break;
+            case 2: drawSceneViralSchool(ctx, progress, globalTime); break;
+            case 3: drawSceneCorridor(ctx, progress, globalTime); break;
+            case 4: drawSceneOlympiadDeadline(ctx, progress, globalTime); break;
+            case 5: drawSceneHqOriginalRules(ctx, progress, globalTime); break;
+          }
+          ctx.restore();
+
+          if (fadeCover > 0) {
+            ctx.fillStyle = `rgba(3, 5, 11, ${(fadeCover * 0.92).toFixed(3)})`;
+            ctx.fillRect(0, 0, width, height);
+          }
+
+          if (sceneElapsedMs >= scene.durationMs) {
+            enterScene(sceneIdx + 1, false);
+          }
+        }
+
+        rafId = requestAnimationFrame(renderFrame);
+      }
+
+      function syncPauseIcon() {
+        const use = $('icon-pause-svg')?.querySelector('use');
+        if (use) use.setAttribute('href', paused ? '#icon-play' : '#icon-pause');
+      }
+
+      function togglePause() {
+        if (!active) return;
+        paused = !paused;
+        syncPauseIcon();
+        if (paused) SoundFX.pauseVoice();
+        else { lastFrameTime = performance.now(); SoundFX.resumeVoice(); }
+      }
+
+      function nextScene() {
+        if (!active) return;
+        paused = false;
+        syncPauseIcon();
+        enterScene(sceneIdx + 1, true);
+      }
+
+      function prevScene() {
+        if (!active) return;
+        paused = false;
+        syncPauseIcon();
+        enterScene(Math.max(0, sceneIdx - 1), true);
+      }
+
+      function jumpToScene(idx) {
+        if (!active) return;
+        paused = false;
+        syncPauseIcon();
+        enterScene(clamp(idx, 0, PROLOGUE_SCENES.length - 1), true);
+      }
+
+      function start(onEndCb) {
+        canvas = $('prologue-canvas');
+        if (!canvas) return;
+        ctx = canvas.getContext('2d');
+        onComplete = onEndCb;
+        active = true;
+        paused = false;
+        globalTime = 0;
+        syncPauseIcon();
+        resize();
+        SoundFX.ensureCtx();
+        SoundFX.startVoice(0);
+        lastFrameTime = performance.now();
+        enterScene(0, false);
+        rafId = requestAnimationFrame(renderFrame);
+      }
+
+      function finish() {
+        if (!active) return;
+        active = false;
+        clearSceneTimers();
+        SoundFX.stopVoice();
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        const cb = onComplete;
+        onComplete = null;
+        if (typeof cb === 'function') cb();
+      }
+
+      window.addEventListener('resize', () => { if (active) resize(); });
+
+      return {
+        start, finish, togglePause, nextScene, prevScene, jumpToScene,
+        isActive: () => active,
+        getCurrentOffsetSec: () => (sceneStartSec[sceneIdx] || 0) + sceneElapsedMs / 1000
+      };
+    })();
+
+    /* =========================================================================
+       КОНТРОЛЛЕР: НАЧАТЬ → ПРОЛОГ → СНОВА К НАЧАЛУ
+       ========================================================================= */
+    const App = (() => {
+      function showStartScreen() {
+        $('screen-prologue').classList.remove('active');
+        $('screen-start').classList.add('active');
+        StartAmbient.start();
+      }
+
+      function startPrologue() {
+        SoundFX.ensureCtx();
+        SoundFX.playClick();
+        StartAmbient.stop();
+        $('screen-start').classList.remove('active');
+        $('screen-prologue').classList.add('active');
+        NewPrologueCinema.start(() => {
+          showStartScreen();
+        });
+      }
+
+      function toggleProjector() {
+        const light = document.body.classList.toggle('projector-mode');
+        document.querySelectorAll('[data-action="toggle-projector"]').forEach(btn => {
+          btn.classList.toggle('active', light);
+        });
+        SoundFX.playClick();
+        showToast(light ? 'Режим «Яркий проектор» включён' : 'Режим «Тёмный зал» включён');
+      }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      }
+
+      function init() {
+        SoundFX.syncIcons();
+        StartAmbient.start();
+
+        $('btn-start-prologue')?.addEventListener('click', startPrologue);
+        $('btn-pause')?.addEventListener('click', () => NewPrologueCinema.togglePause());
+        $('btn-next')?.addEventListener('click', () => NewPrologueCinema.nextScene());
+        $('btn-prev')?.addEventListener('click', () => NewPrologueCinema.prevScene());
+        $('btn-back-start')?.addEventListener('click', () => {
+          SoundFX.playClick();
+          NewPrologueCinema.finish();
+        });
+
+        document.querySelectorAll('#prologue-timeline .cinema-segment').forEach(seg => {
+          seg.addEventListener('click', () => {
+            const idx = Number(seg.dataset.scene);
+            if (!Number.isNaN(idx)) NewPrologueCinema.jumpToScene(idx);
+          });
+        });
+
+        document.querySelectorAll('[data-action="toggle-sound"]').forEach(btn => {
+          btn.addEventListener('click', () => SoundFX.toggle());
+        });
+
+        document.querySelectorAll('[data-action="toggle-projector"]').forEach(btn => {
+          btn.addEventListener('click', toggleProjector);
+        });
+
+        document.querySelectorAll('[data-action="toggle-fullscreen"]').forEach(btn => {
+          btn.addEventListener('click', toggleFullscreen);
+        });
+
+        const audioInput = $('audio-file-input');
+        document.querySelectorAll('[data-action="upload-audio"]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            SoundFX.playClick();
+            audioInput?.click();
+          });
+        });
+
+        audioInput?.addEventListener('change', e => {
+          const file = e.target.files?.[0];
+          if (file) {
+            SoundFX.loadVoiceFile(file);
+            if (NewPrologueCinema.isActive()) {
+              SoundFX.startVoice(NewPrologueCinema.getCurrentOffsetSec());
+            }
+          }
+          e.target.value = '';
+        });
+
+        window.addEventListener('keydown', e => {
+          if (!NewPrologueCinema.isActive()) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              startPrologue();
+            }
+            return;
+          }
+          if (e.key === ' ') {
+            e.preventDefault();
+            NewPrologueCinema.togglePause();
+          } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            NewPrologueCinema.nextScene();
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            NewPrologueCinema.prevScene();
+          } else if (e.key === 'Escape') {
+            e.preventDefault();
+            NewPrologueCinema.finish();
+          }
+        });
+      }
+
+      return { init };
+    })();
+
+    document.addEventListener('DOMContentLoaded', () => App.init());
+  </script>
 </body>
-</html>
+  </html>
