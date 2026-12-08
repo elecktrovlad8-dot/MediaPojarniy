@@ -802,9 +802,12 @@
       let enabled = true;
       let droneNodes = null;
 
-      let voiceAudio = null;
-      let customUrl = null;
-
+      const DEFAULT_VOICE_FILE = 'voice.mp3'; // имя файла рядом с HTML
+      let voiceAudio = new Audio(DEFAULT_VOICE_FILE);
+      voiceAudio.preload = 'auto';
+      voiceAudio.volume = 0.98;
+      let customUrl = DEFAULT_VOICE_FILE;
+      
       function ensureCtx() {
         if (!ctx) {
           const AC = window.AudioContext || window.webkitAudioContext;
