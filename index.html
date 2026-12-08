@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#050811" />
-  <title>МЕДИАПОЖАРНЫЙ — Пролог | Дело о конверте перед олимпиадой</title>
+  <title>МЕДИАПОЖАРНЫЙ — Кинопролог | Дело о конверте перед олимпиадой</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='f' x1='15%25' y1='90%25' x2='85%25' y2='10%25'%3E%3Cstop offset='0%25' stop-color='%23f43f5e'/%3E%3Cstop offset='48%25' stop-color='%23ff6b2b'/%3E%3Cstop offset='100%25' stop-color='%23ffd166'/%3E%3C/linearGradient%3E%3ClinearGradient id='s' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23090f1d'/%3E%3Cpath d='M32 6 L53 14 V31.5 C53 44.8 44 54.4 32 58.5 C20 54.4 11 44.8 11 31.5 V14 L32 6 Z' fill='%230e172a' stroke='url(%23s)' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M32.4 25 C32.4 25 41.6 31.8 41.6 39.8 C41.6 45.6 37.3 49.8 32 49.8 C26.7 49.8 22.4 45.6 22.4 39.8 C22.4 36.1 24.4 33 26.9 30.8 C26.7 33.9 28.4 35.6 29.7 35.8 C28.6 31.9 30.1 27.9 32.4 25 Z' fill='url(%23f)'/%3E%3Cpath d='M32 37 C34.7 39.6 35.6 41.8 35.6 43.9 C35.6 46.1 34 47.8 32 47.8 C30 47.8 28.4 46.1 28.4 43.9 C28.4 41.7 29.6 39.5 32 37 Z' fill='%23fff7ed'/%3E%3C/svg%3E" />
   <style>
     :root {
       --bg-void: #050811;
       --bg-surface: rgba(13, 21, 37, 0.88);
-      --bg-card-soft: rgba(255, 255, 255, 0.05);
-      --bg-card-hover: rgba(255, 255, 255, 0.1);
+      --bg-card-soft: rgba(255, 255, 255, 0.055);
+      --bg-card-hover: rgba(255, 255, 255, 0.11);
       --border-hairline: rgba(255, 255, 255, 0.1);
       --border-subtle: rgba(255, 255, 255, 0.18);
       --border-bright: rgba(255, 255, 255, 0.34);
@@ -23,8 +23,6 @@
       --accent-flame: #ff6b2b;
       --accent-crimson: #f43f5e;
       --accent-cyan: #38bdf8;
-      --accent-emerald: #10b981;
-      --accent-gold: #f5b942;
 
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Arial, sans-serif;
       --font-display: "SF Pro Display", "Inter", "Segoe UI", system-ui, sans-serif;
@@ -58,7 +56,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: var(--bg-void);
+      background: #020409;
       color: var(--text-primary);
       font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
@@ -92,10 +90,9 @@
 
     @keyframes beaconBlink {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.82); }
+      50% { opacity: 0.42; transform: scale(0.8); }
     }
 
-    /* Общие экраны */
     .screen {
       position: fixed;
       inset: 0;
@@ -103,8 +100,8 @@
       height: 100%;
       opacity: 0;
       pointer-events: none;
-      transform: scale(1.014);
-      transition: opacity 0.55s var(--ease-cinema), transform 0.55s var(--ease-cinema);
+      transform: scale(1.012);
+      transition: opacity 0.65s var(--ease-cinema), transform 0.65s var(--ease-cinema);
     }
 
     .screen.active {
@@ -128,11 +125,7 @@
       white-space: nowrap;
     }
 
-    .btn svg {
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-    }
+    .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
 
     .btn-primary {
       background: linear-gradient(135deg, #ff7a2f 0%, #e11d48 100%);
@@ -145,21 +138,14 @@
       box-shadow: 0 18px 42px rgba(225, 29, 72, 0.52);
     }
 
-    .btn-primary:active {
-      transform: translateY(0) scale(0.99);
-    }
-
     .btn-start-hero {
-      padding: 18px 38px;
+      padding: 18px 42px;
       font-size: 18px;
       border-radius: 18px;
       letter-spacing: 0.02em;
     }
 
-    .btn-start-hero svg {
-      width: 22px;
-      height: 22px;
-    }
+    .btn-start-hero svg { width: 22px; height: 22px; }
 
     .btn-secondary {
       background: var(--bg-card-soft);
@@ -171,14 +157,9 @@
     .btn-secondary:hover {
       background: var(--bg-card-hover);
       border-color: var(--border-bright);
-      transform: translateY(-1px);
     }
 
-    .btn-sm {
-      padding: 8px 14px;
-      font-size: 13px;
-      border-radius: 10px;
-    }
+    .btn-sm { padding: 8px 14px; font-size: 13px; border-radius: 10px; }
 
     .btn-icon {
       width: 40px;
@@ -199,7 +180,6 @@
       background: var(--bg-card-hover);
       border-color: var(--border-bright);
       color: var(--text-primary);
-      transform: translateY(-1px);
     }
 
     .btn-icon.active {
@@ -209,13 +189,13 @@
     }
 
     /* =========================================================================
-       ЭКРАН 1: СТАРТОВЫЙ ЭКРАН (ТОЛЬКО ЗАПУСК ПРОЛОГА)
+       ЭКРАН 1: СТАРТОВЫЙ ЭКРАН
        ========================================================================= */
     #screen-start {
-      background: radial-gradient(circle at 50% 24%, rgba(255, 107, 43, 0.14) 0%, transparent 48%),
+      background: radial-gradient(circle at 50% 22%, rgba(255, 107, 43, 0.14) 0%, transparent 48%),
                   radial-gradient(circle at 20% 82%, rgba(56, 189, 248, 0.1) 0%, transparent 46%),
-                  radial-gradient(circle at 82% 78%, rgba(244, 63, 94, 0.1) 0%, transparent 44%),
-                  linear-gradient(160deg, #050811 0%, #0b1325 54%, #060a14 100%);
+                  radial-gradient(circle at 82% 78%, rgba(244, 63, 94, 0.11) 0%, transparent 44%),
+                  linear-gradient(160deg, #050811 0%, #0b1325 54%, #050811 100%);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -246,11 +226,7 @@
       gap: 16px;
     }
 
-    .brand-lockup {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-    }
+    .brand-lockup { display: flex; align-items: center; gap: 13px; }
 
     .brand-emblem {
       width: 48px;
@@ -289,11 +265,7 @@
       display: block;
     }
 
-    .start-tools {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .start-tools { display: flex; align-items: center; gap: 8px; }
 
     .start-center {
       position: relative;
@@ -383,18 +355,18 @@
     }
 
     /* =========================================================================
-       ЭКРАН 2: КИНОПРОЛОГ (1280×720 + СУБТИТРЫ + ПАНЕЛЬ УПРАВЛЕНИЯ)
+       ЭКРАН 2: КИНОПРОЛОГ (ЧИСТЫЙ КАДР ДЛЯ ЗАПИСИ ВИДЕО + АВТОСКРЫТИЕ ПАНЕЛИ)
        ========================================================================= */
     #screen-prologue {
       z-index: 20;
-      background: #03050b;
+      background: #020306;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
     }
 
-    body.projector-mode #screen-prologue {
-      background: #0c1322;
+    #screen-prologue.ui-hidden {
+      cursor: none;
     }
 
     #prologue-canvas {
@@ -405,103 +377,121 @@
       display: block;
     }
 
-    .cinema-vignette {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 2;
-      background: radial-gradient(ellipse at center, transparent 54%, rgba(2, 4, 10, 0.54) 100%);
-    }
-
+    /* Киносубтитры поверх нижней части кадра — выглядят как в кино */
     .cinema-subtitle-stage {
-      position: relative;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 84px;
       z-index: 4;
-      padding: 0 36px 26px;
+      padding: 0 42px;
       display: flex;
       flex-direction: column;
       align-items: center;
       pointer-events: none;
+      transition: bottom 0.55s var(--ease-cinema), opacity 0.45s ease;
+    }
+
+    #screen-prologue.ui-hidden .cinema-subtitle-stage {
+      bottom: 30px;
     }
 
     .cinema-subtitle-box {
-      max-width: 920px;
+      max-width: 960px;
       width: fit-content;
       text-align: center;
-      padding: 16px 28px;
-      border-radius: 16px;
-      background: rgba(5, 9, 18, 0.86);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      font-size: clamp(16px, 1.9vw, 23px);
-      line-height: 1.46;
+      padding: 13px 28px;
+      border-radius: 12px;
+      background: rgba(3, 5, 10, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      font-size: clamp(16px, 1.85vw, 22.5px);
+      line-height: 1.48;
       font-weight: 500;
+      letter-spacing: 0.006em;
       color: #f8fafc;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.58);
-      transition: opacity 0.25s ease;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95), 0 0 2px rgba(0, 0, 0, 0.9);
+      box-shadow: 0 12px 38px rgba(0, 0, 0, 0.55);
+      transition: opacity 0.45s ease, transform 0.45s var(--ease-cinema);
+    }
+
+    .cinema-subtitle-box.fading {
+      opacity: 0;
+      transform: translateY(6px);
     }
 
     body.projector-mode .cinema-subtitle-box {
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.94);
       color: #0b1324;
       text-shadow: none;
-      border-color: rgba(15, 23, 42, 0.22);
+      border-color: rgba(15, 23, 42, 0.18);
       font-weight: 600;
     }
 
+    /* Минималистичная автоскрываемая панель без кнопок «Назад» и «Далее» */
     .cinema-bar-bottom {
-      position: relative;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
       z-index: 5;
-      min-height: 70px;
-      padding: 12px 28px;
-      background: linear-gradient(0deg, rgba(3, 6, 13, 0.96) 0%, rgba(3, 6, 13, 0.82) 100%);
+      min-height: 66px;
+      padding: 10px 26px;
+      background: linear-gradient(0deg, rgba(2, 4, 9, 0.94) 0%, rgba(2, 4, 9, 0.68) 100%);
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+      transition: opacity 0.5s ease, transform 0.5s var(--ease-cinema);
+    }
+
+    #screen-prologue.ui-hidden .cinema-bar-bottom {
+      opacity: 0;
+      transform: translateY(100%);
+      pointer-events: none;
     }
 
     body.projector-mode .cinema-bar-bottom {
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.95);
       border-top-color: rgba(15, 23, 42, 0.14);
     }
 
-    .cinema-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .cinema-controls { display: flex; align-items: center; gap: 8px; }
+
+    .cinema-time-readout {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      min-width: 84px;
+      text-align: center;
     }
 
     .cinema-progress-track {
       flex: 1;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .cinema-segment {
       flex: 1;
-      height: 5px;
+      height: 4px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.16);
       overflow: hidden;
-      cursor: pointer;
-      transition: height 0.2s ease;
     }
 
     body.projector-mode .cinema-segment {
-      background: rgba(15, 23, 42, 0.18);
+      background: rgba(15, 23, 42, 0.16);
     }
-
-    .cinema-segment:hover { height: 8px; }
 
     .cinema-segment-fill {
       width: 0%;
       height: 100%;
       border-radius: inherit;
       background: linear-gradient(90deg, #ff8f4c, #e11d48);
-      transition: width 0.1s linear;
     }
 
     .cinema-segment.done .cinema-segment-fill { width: 100%; }
@@ -534,8 +524,8 @@
 
     @media (max-width: 720px) {
       #screen-start { padding: 18px 18px 24px; }
-      .cinema-bar-bottom { padding: 10px 14px; gap: 10px; flex-wrap: wrap; }
-      .cinema-subtitle-stage { padding: 0 16px 16px; }
+      .cinema-bar-bottom { padding: 10px 14px; gap: 10px; }
+      .cinema-subtitle-stage { padding: 0 16px; }
     }
   </style>
 </head>
@@ -605,7 +595,7 @@
   <div id="toast-box" aria-live="polite"></div>
 
   <!-- =========================================================================
-       ЭКРАН 1: СТАРТОВЫЙ ЭКРАН (КНОПКА «НАЧАТЬ»)
+       ЭКРАН 1: СТАРТОВЫЙ ЭКРАН
        ========================================================================= -->
   <section id="screen-start" class="screen active" aria-label="Стартовый экран пролога">
     <canvas id="start-ambient-canvas"></canvas>
@@ -617,7 +607,7 @@
         </div>
         <div>
           <span class="brand-name">Медиапожарный</span>
-          <span class="brand-sub">Антикризисный практикум · Пролог</span>
+          <span class="brand-sub">Кинопролог · Режим записи</span>
         </div>
       </div>
 
@@ -653,10 +643,9 @@
       </p>
 
       <div class="start-meta-pills">
-        <span class="meta-pill">5 отделов штаба</span>
-        <span class="meta-pill">4 раунда · 2 ОД на стол</span>
-        <span class="meta-pill">8 конвертов · ≥ 3 истинных улик</span>
-        <span class="meta-pill">Доверие 7/10 · порог ≥ 5</span>
+        <span class="meta-pill" id="meta-duration-pill">Длительность: 01:29</span>
+        <span class="meta-pill">Автосмена 6 кино-сцен</span>
+        <span class="meta-pill">Чистый кадр для записи</span>
       </div>
 
       <button class="btn btn-primary btn-start-hero" id="btn-start-prologue">
@@ -666,16 +655,15 @@
     </main>
 
     <div class="start-footer-hint">
-      Пробел — пауза · Стрелки ← / → — переключение сцен · Esc — вернуться в начало
+      Панель сама скрывается через 2 сек для чистой записи · Пробел — пауза · H — скрыть/показать панель · Esc — в начало
     </div>
   </section>
 
   <!-- =========================================================================
-       ЭКРАН 2: НОВЫЙ КИНОПРОЛОГ (6 СЦЕН)
+       ЭКРАН 2: КИНОПРОЛОГ (БЕЗ КНОПОК «НАЗАД» И «ДАЛЕЕ», АВТОСМЕНА СЦЕН)
        ========================================================================= -->
-  <section id="screen-prologue" class="screen" aria-label="Пролог истории про Артёма">
+  <section id="screen-prologue" class="screen" aria-label="Кинопролог истории про Артёма">
     <canvas id="prologue-canvas"></canvas>
-    <div class="cinema-vignette"></div>
 
     <div class="cinema-subtitle-stage">
       <div class="cinema-subtitle-box" id="prologue-subtitle"></div>
@@ -705,11 +693,10 @@
       </div>
 
       <div class="cinema-controls">
-        <button class="btn-icon" data-action="toggle-projector" title="Режим проектора">
-          <svg width="18" height="18"><use href="#icon-projector" /></svg>
+        <span class="cinema-time-readout" id="cinema-time">00:00 / 01:29</span>
+        <button class="btn-icon" data-action="toggle-fullscreen" title="На весь экран">
+          <svg width="18" height="18"><use href="#icon-fullscreen" /></svg>
         </button>
-        <button class="btn btn-secondary btn-sm" id="btn-prev">←</button>
-        <button class="btn btn-secondary btn-sm" id="btn-next">Далее →</button>
         <button class="btn btn-primary btn-sm" id="btn-back-start">В начало</button>
       </div>
     </div>
@@ -719,51 +706,84 @@
     'use strict';
 
     /* =========================================================================
-       ДАННЫЕ НОВОГО ПРОЛОГА (ИСТОРИЯ ПРО АРТЁМА + ИЗНАЧАЛЬНЫЕ ПРАВИЛА ШТАБА)
+       >>> НАСТРОЙКА ДЛИТЕЛЬНОСТИ РОЛИКА (МЕНЯЙТЕ ЗДЕСЬ!) <<<
        ========================================================================= */
-    const PROLOGUE_SCENES = Object.freeze([
+    const PROLOGUE_TIMING = {
+      // 1) Хотите задать ОБЩУЮ длительность всего ролика одной цифрой?
+      //    Замените null на нужное число секунд (например: 60 или 95).
+      //    Если стоит null — используется точная сумма durationSec из сцен ниже (сейчас 89 сек).
+      TARGET_TOTAL_SECONDS: null, // <=== ЗДЕСЬ МОЖНО ЗАДАТЬ ОБЩУЮ ДЛИТЕЛЬНОСТЬ РОЛИКА (в секундах)
+
+      // 2) Финальная пауза в мягком затемнении (удобно, чтобы остановить запись экрана)
+      END_HOLD_SECONDS: 2.2
+    };
+
+    const PROLOGUE_SCENES_RAW = [
       {
         id: 'friday_break',
-        durationMs: 12000,
+        durationSec: 12, // <=== ДЛИТЕЛЬНОСТЬ СЦЕНЫ 1 (в секундах)
         subtitle: 'Обычная пятница, 13:15 — шумная перемена после пятого урока. Уже завтра городская олимпиада по физике, на которой школу должен представлять ученик параллельного восьмого класса Артём.'
       },
       {
         id: 'podslushano_photo',
-        durationMs: 17000,
+        durationSec: 17, // <=== ДЛИТЕЛЬНОСТЬ СЦЕНЫ 2 (в секундах)
         subtitle: 'Вы открываете телефон и видите в школьном анонимном сообществе «Подслушано» фотографию: Артём стоит возле двери кабинета директора и держит в руках пухлый конверт с пятитысячными и тысячными купюрами.'
       },
       {
         id: 'viral_caption',
-        durationMs: 15000,
+        durationSec: 15, // <=== ДЛИТЕЛЬНОСТЬ СЦЕНЫ 3 (в секундах)
         subtitle: 'А внизу подпись: «Кажется, кто-то решил заранее прикупить себе первое место на завтрашней городской олимпиаде по физике…». За считаные минуты репосты разлетаются по чатам классов, родительским беседам и школьной столовой.'
       },
       {
         id: 'school_corridor',
-        durationMs: 13000,
+        durationSec: 13, // <=== ДЛИТЕЛЬНОСТЬ СЦЕНЫ 4 (в секундах)
         subtitle: 'Школьные коридоры мгновенно наполняются шёпотом. За каждым экраном — чужие догадки и насмешки. Онлайн-скандал выходит в офлайн: одноклассники отворачиваются, а слух доходит до учительской.'
       },
       {
         id: 'olympiad_deadline',
-        durationMs: 13000,
+        durationSec: 13, // <=== ДЛИТЕЛЬНОСТЬ СЦЕНЫ 5 (в секундах)
         subtitle: 'До 17:00 школа должна утвердить финальный протокол допуска на завтрашнюю олимпиаду. Без проверенных фактов оргкомитет снимет Артёма с участия, а доверие к школе и ученику окажется разрушено.'
       },
       {
         id: 'hq_rules',
-        durationMs: 19000,
+        durationSec: 19, // <=== ДЛИТЕЛЬНОСТЬ СЦЕНЫ 6 (в секундах)
         subtitle: 'Пять отделов Антикризисного штаба приступают к работе. У вас 4 раунда (по 2 очка действий на стол), чтобы среди 8 конвертов найти не менее 3 истинных улик, удержать Шкалу Доверия не ниже 5 из 10 и выпустить Официальное опровержение.'
       }
-    ]);
+    ];
+
+    // Автоматический расчёт миллисекунд с учётом TARGET_TOTAL_SECONDS
+    const RAW_TOTAL_SEC = PROLOGUE_SCENES_RAW.reduce((s, sc) => s + sc.durationSec, 0);
+    const TIME_SCALE = (typeof PROLOGUE_TIMING.TARGET_TOTAL_SECONDS === 'number' && PROLOGUE_TIMING.TARGET_TOTAL_SECONDS > 5)
+      ? (PROLOGUE_TIMING.TARGET_TOTAL_SECONDS / RAW_TOTAL_SEC)
+      : 1;
+
+    const PROLOGUE_SCENES = Object.freeze(PROLOGUE_SCENES_RAW.map(sc => ({
+      ...sc,
+      durationMs: Math.round(sc.durationSec * TIME_SCALE * 1000)
+    })));
+
+    const TOTAL_PROLOGUE_MS = PROLOGUE_SCENES.reduce((s, sc) => s + sc.durationMs, 0);
 
     const ORIGINAL_DEPARTMENTS = Object.freeze([
-      { name: 'СТОЛ 1 · OSINT', color: '#38bdf8' },
-      { name: 'СТОЛ 2 · SMM', color: '#a855f7' },
-      { name: 'СТОЛ 3 · ВНУТРКОМ', color: '#f59e0b' },
-      { name: 'СТОЛ 4 · PR-РЕДАКЦИЯ', color: '#f43f5e' },
-      { name: 'СТОЛ 5 · ПСИХОЛОГИ', color: '#10b981' }
+      { code: '01', name: 'OSINT', role: 'Фактчекинг и фото', color: '#38bdf8' },
+      { code: '02', name: 'SMM', role: 'Сети и чаты', color: '#a855f7' },
+      { code: '03', name: 'ВНУТРКОМ', role: 'Школа и родители', color: '#f59e0b' },
+      { code: '04', name: 'PR-РЕДАКЦИЯ', role: 'Сэндвич правды', color: '#f43f5e' },
+      { code: '05', name: 'ПСИХОЛОГИ', role: 'Поддержка Артёма', color: '#10b981' }
     ]);
 
     const $ = id => document.getElementById(id);
     const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const easeOutCubic = t => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+    const easeInOutSine = t => -(Math.cos(Math.PI * clamp(t, 0, 1)) - 1) / 2;
+
+    function formatMMSS(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const m = String(Math.floor(totalSec / 60)).padStart(2, '0');
+      const s = String(totalSec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
 
     function showToast(text) {
       const box = $('toast-box');
@@ -776,16 +796,17 @@
         el.style.transition = 'opacity 0.3s ease';
         el.style.opacity = '0';
         setTimeout(() => el.remove(), 320);
-      }, 2800);
+      }, 2600);
     }
 
     /* =========================================================================
-       ЗВУКОВОЙ ДВИЖОК (ЧИСТЫЕ АКЦЕНТЫ + ПОДДЕРЖКА MP3 ОЗВУЧКИ)
+       КИНЕМАТОГРАФИЧНЫЙ ЗВУКОВОЙ ДВИЖОК (АТМОСФЕРА + РЕАЛИСТИЧНЫЕ ШУМЫ + MP3)
        ========================================================================= */
     const SoundFX = (() => {
       let ctx = null;
       let masterGain = null;
       let enabled = true;
+      let droneNodes = null;
 
       let voiceAudio = null;
       let customUrl = null;
@@ -803,7 +824,7 @@
         return ctx;
       }
 
-      function playTone(freq, dur, type = 'sine', vol = 0.1, delay = 0, endFreq = null) {
+      function playTone(freq, dur, type = 'sine', vol = 0.08, delay = 0, endFreq = null) {
         if (!enabled) return;
         const ac = ensureCtx();
         if (!ac) return;
@@ -812,46 +833,105 @@
         const g = ac.createGain();
         osc.type = type;
         osc.frequency.setValueAtTime(freq, t0);
-        if (endFreq !== null) osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), t0 + dur);
+        if (endFreq !== null) osc.frequency.exponentialRampToValueAtTime(Math.max(32, endFreq), t0 + dur);
         g.gain.setValueAtTime(0.0001, t0);
-        g.gain.linearRampToValueAtTime(vol, t0 + Math.min(0.018, dur * 0.2));
+        g.gain.linearRampToValueAtTime(vol, t0 + Math.min(0.02, dur * 0.2));
         g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
         osc.connect(g);
         g.connect(masterGain);
         osc.start(t0);
-        osc.stop(t0 + dur + 0.03);
+        osc.stop(t0 + dur + 0.04);
       }
 
-      function playClick() { playTone(660, 0.05, 'sine', 0.075, 0, 440); }
+      // Мягкий кино-саундскейп на фоне (тихий глубокий басовый подклад, не мешает MP3-голосу)
+      function startCinemaBed() {
+        const ac = ensureCtx();
+        if (!ac) return;
+        stopCinemaBed();
+        const g = ac.createGain();
+        const filter = ac.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 190;
+
+        const o1 = ac.createOscillator();
+        const o2 = ac.createOscillator();
+        o1.type = 'sine';
+        o2.type = 'triangle';
+        o1.frequency.value = 55;     // A1
+        o2.frequency.value = 82.41;  // E2
+
+        g.gain.setValueAtTime(0.0001, ac.currentTime);
+        g.gain.linearRampToValueAtTime(0.045, ac.currentTime + 2.2);
+
+        o1.connect(filter);
+        o2.connect(filter);
+        filter.connect(g);
+        g.connect(masterGain);
+        o1.start();
+        o2.start();
+        droneNodes = { o1, o2, g, filter };
+      }
+
+      function shiftBedMood(sceneIdx) {
+        if (!droneNodes || !ctx) return;
+        const t = ctx.currentTime;
+        const freqs = [
+          [65.41, 98.0, 210],  // Сцена 1: светлая пятница
+          [55.0, 82.41, 180],  // Сцена 2: напряжение у телефона
+          [51.91, 77.78, 260], // Сцена 3: вирусная паника
+          [49.0, 73.42, 165],  // Сцена 4: мрачный коридор
+          [55.0, 87.31, 240],  // Сцена 5: цейтнот 17:00
+          [65.41, 98.0, 320]   // Сцена 6: мобилизация штаба
+        ];
+        const [f1, f2, cut] = freqs[sceneIdx] || freqs[0];
+        droneNodes.o1.frequency.setTargetAtTime(f1, t, 0.9);
+        droneNodes.o2.frequency.setTargetAtTime(f2, t, 0.9);
+        droneNodes.filter.frequency.setTargetAtTime(cut, t, 0.9);
+      }
+
+      function stopCinemaBed() {
+        if (!droneNodes) return;
+        try {
+          droneNodes.o1.stop();
+          droneNodes.o2.stop();
+          droneNodes.g.disconnect();
+        } catch (_) {}
+        droneNodes = null;
+      }
+
+      function playClick() { playTone(620, 0.045, 'sine', 0.06, 0, 420); }
 
       function playSchoolBell() {
-        // Короткий звонкий перелив школьного звонка
-        for (let i = 0; i < 6; i++) {
-          playTone(1320, 0.09, 'triangle', 0.055, i * 0.085, 1280);
-          playTone(1760, 0.08, 'sine', 0.04, i * 0.085 + 0.02, 1710);
+        for (let i = 0; i < 7; i++) {
+          playTone(1396, 0.075, 'triangle', 0.036, i * 0.075, 1360);
+          playTone(2093, 0.065, 'sine', 0.022, i * 0.075 + 0.015, 2050);
         }
       }
 
-      function playPhonePing() {
-        playTone(170, 0.14, 'triangle', 0.09, 0, 155);
-        playTone(170, 0.14, 'triangle', 0.09, 0.22, 155);
-        playTone(987.77, 0.13, 'sine', 0.09, 0.44, 1318.5);
+      function playPhoneVibrate() {
+        playTone(135, 0.16, 'triangle', 0.085, 0, 128);
+        playTone(135, 0.16, 'triangle', 0.085, 0.25, 128);
+        playTone(880, 0.14, 'sine', 0.06, 0.52, 1174);
       }
 
-      function playViralPulse() {
-        playTone(261.63, 0.26, 'triangle', 0.09, 0, 220);
-        playTone(392.0, 0.3, 'sine', 0.085, 0.12, 349.23);
+      function playChatPop(delay = 0) {
+        playTone(720, 0.07, 'sine', 0.035, delay, 980);
       }
 
-      function playStampDrop() {
-        playTone(140, 0.28, 'triangle', 0.14, 0, 56);
-        playTone(220, 0.2, 'sawtooth', 0.05, 0.03, 110);
+      function playStampImpact() {
+        playTone(118, 0.34, 'triangle', 0.16, 0, 42);
+        playTone(185, 0.14, 'sawtooth', 0.045, 0.01, 70);
       }
 
-      function playHqReady() {
-        playTone(440, 0.28, 'sine', 0.08, 0);
-        playTone(554.37, 0.34, 'sine', 0.085, 0.1);
-        playTone(659.25, 0.44, 'sine', 0.09, 0.2);
+      function playClockTick(delay = 0) {
+        playTone(1150, 0.025, 'triangle', 0.025, delay, 620);
+      }
+
+      function playHqChord() {
+        playTone(261.63, 0.9, 'sine', 0.055, 0);
+        playTone(329.63, 1.0, 'sine', 0.055, 0.14);
+        playTone(392.0, 1.15, 'sine', 0.06, 0.28);
+        playTone(523.25, 1.3, 'triangle', 0.04, 0.44);
       }
 
       function syncIcons() {
@@ -879,7 +959,7 @@
         if (!voiceAudio) {
           voiceAudio = new Audio();
           voiceAudio.preload = 'auto';
-          voiceAudio.volume = 0.96;
+          voiceAudio.volume = 0.98;
         }
         voiceAudio.pause();
         voiceAudio.src = customUrl;
@@ -901,17 +981,6 @@
         } catch (_) {}
       }
 
-      function seekVoice(offsetSec) {
-        if (!voiceAudio || !customUrl) return;
-        try {
-          if (Number.isFinite(voiceAudio.duration) && voiceAudio.duration > 0) {
-            voiceAudio.currentTime = clamp(offsetSec, 0, Math.max(0, voiceAudio.duration - 0.05));
-          } else {
-            voiceAudio.currentTime = Math.max(0, offsetSec);
-          }
-        } catch (_) {}
-      }
-
       function pauseVoice() { if (voiceAudio && !voiceAudio.paused) { try { voiceAudio.pause(); } catch (_) {} } }
       function resumeVoice() {
         if (!voiceAudio || !customUrl) return;
@@ -924,23 +993,25 @@
 
       return {
         ensureCtx, toggle, syncIcons, loadVoiceFile,
-        startVoice, seekVoice, pauseVoice, resumeVoice, stopVoice,
-        playClick, playSchoolBell, playPhonePing, playViralPulse, playStampDrop, playHqReady
+        startCinemaBed, shiftBedMood, stopCinemaBed,
+        startVoice, pauseVoice, resumeVoice, stopVoice,
+        playClick, playSchoolBell, playPhoneVibrate, playChatPop,
+        playStampImpact, playClockTick, playHqChord
       };
     })();
 
     /* =========================================================================
-       ФОНОВЫЕ ЧАСТИЦЫ СТАРТОВОГО ЭКРАНА
+       ФОНОВЫЕ ПЫЛИНКИ НА СТАРТОВОМ ЭКРАНЕ
        ========================================================================= */
     const StartAmbient = (() => {
       let canvas, ctx, w = 0, h = 0, running = false, rafId = null;
-      const particles = Array.from({ length: 38 }, () => ({
+      const particles = Array.from({ length: 42 }, () => ({
         x: Math.random(), y: Math.random(),
-        r: 1.2 + Math.random() * 2.2,
-        vy: 0.007 + Math.random() * 0.015,
+        r: 1.1 + Math.random() * 2.4,
+        vy: 0.006 + Math.random() * 0.013,
         phase: Math.random() * Math.PI * 2,
-        alpha: 0.14 + Math.random() * 0.3,
-        warm: Math.random() > 0.36
+        alpha: 0.12 + Math.random() * 0.28,
+        warm: Math.random() > 0.35
       }));
 
       function resize() {
@@ -961,12 +1032,12 @@
 
         for (const p of particles) {
           p.y -= p.vy * 0.016;
-          p.x += Math.sin(t * 0.45 + p.phase) * 0.00018;
+          p.x += Math.sin(t * 0.4 + p.phase) * 0.00016;
           if (p.y < -0.04) { p.y = 1.04; p.x = Math.random(); }
           const rgb = light
             ? (p.warm ? '234, 88, 12' : '2, 132, 199')
-            : (p.warm ? '255, 134, 72' : '56, 189, 248');
-          const pulse = 0.72 + 0.28 * Math.sin(t * 1.9 + p.phase);
+            : (p.warm ? '255, 148, 86' : '56, 189, 248');
+          const pulse = 0.7 + 0.3 * Math.sin(t * 1.8 + p.phase);
           ctx.beginPath();
           ctx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2);
           ctx.fillStyle = `rgba(${rgb}, ${(p.alpha * pulse).toFixed(3)})`;
@@ -993,52 +1064,68 @@
     })();
 
     /* =========================================================================
-       НОВЫЙ КИНОПРОЛОГ НА ФИКСИРОВАННОЙ СЕТКЕ 1280×720 (6 ПОЛНОСТЬЮ НОВЫХ СЦЕН)
+       КИНОКАМЕРА 35MM: 6 РЕАЛИСТИЧНЫХ АТМОСФЕРНЫХ СЦЕН (1280×720)
        ========================================================================= */
-    const NewPrologueCinema = (() => {
+    const RealisticCinema = (() => {
       const VW = 1280;
       const VH = 720;
 
       let canvas = null;
       let ctx = null;
+      let grainCanvas = null;
       let width = 0;
       let height = 0;
       let rafId = null;
 
       let active = false;
       let paused = false;
+      let inEndHold = false;
+      let endHoldElapsedMs = 0;
       let sceneIdx = 0;
       let sceneElapsedMs = 0;
+      let totalElapsedMs = 0;
       let lastFrameTime = 0;
       let globalTime = 0;
-      let fadeCover = 0;
       let onComplete = null;
       let sceneFxTimers = [];
 
-      const sceneStartSec = PROLOGUE_SCENES.reduce((acc, sc, i) => {
-        acc.push(i === 0 ? 0 : acc[i - 1] + PROLOGUE_SCENES[i - 1].durationMs / 1000);
-        return acc;
-      }, []);
+      // Плёночное 35mm зерно (предрендер один раз для 60 FPS)
+      function buildFilmGrain() {
+        const gc = document.createElement('canvas');
+        gc.width = 160;
+        gc.height = 160;
+        const gctx = gc.getContext('2d');
+        const img = gctx.createImageData(160, 160);
+        const d = img.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const v = Math.floor(Math.random() * 255);
+          d[i] = v;
+          d[i + 1] = v;
+          d[i + 2] = v;
+          d[i + 3] = 28;
+        }
+        gctx.putImageData(img, 0, 0);
+        return gc;
+      }
 
-      const dustMotes = Array.from({ length: 68 }, () => ({
+      // Реалистичные частицы пыли и мягкого боке
+      const motes = Array.from({ length: 85 }, () => ({
         x: Math.random() * VW,
         y: Math.random() * VH,
-        z: 0.35 + Math.random() * 0.85,
-        r: 1.0 + Math.random() * 2.1,
+        z: 0.3 + Math.random() * 1.1,
+        r: 0.9 + Math.random() * 2.5,
         phase: Math.random() * Math.PI * 2,
-        speed: 12 + Math.random() * 22
+        vx: (Math.random() - 0.5) * 14,
+        vy: -6 - Math.random() * 14
       }));
 
-      const schoolViralNodes = [
-        { x: 640, y: 315, label: 'ПОДСЛУШАНО', primary: true, delay: 0.0 },
-        { x: 350, y: 225, label: 'ЧАТ 8-Х КЛАССОВ', delay: 0.14 },
-        { x: 930, y: 225, label: 'РОДИТЕЛЬСКИЙ ЧАТ', delay: 0.25 },
-        { x: 300, y: 415, label: 'ШКОЛЬНАЯ СТОЛОВАЯ', delay: 0.38 },
-        { x: 640, y: 472, label: 'СОВЕТ СТАРШЕКЛАССНИКОВ', delay: 0.5 },
-        { x: 970, y: 415, label: 'УЧИТЕЛЬСКАЯ И ДИРЕКТОР', delay: 0.62 },
-        { x: 470, y: 132, label: '«КУПИЛ 1-Е МЕСТО?!»', delay: 0.2 },
-        { x: 820, y: 132, label: 'ОЛИМПИАДА ПО ФИЗИКЕ', delay: 0.34 }
-      ];
+      const bokehOrbs = Array.from({ length: 24 }, () => ({
+        x: Math.random() * VW,
+        y: 80 + Math.random() * (VH - 180),
+        r: 18 + Math.random() * 48,
+        phase: Math.random() * Math.PI * 2,
+        warm: Math.random() > 0.42
+      }));
 
       function clearSceneTimers() {
         sceneFxTimers.forEach(id => clearTimeout(id));
@@ -1046,7 +1133,7 @@
       }
 
       function scheduleFx(fn, ms) {
-        const id = setTimeout(() => { if (active) fn(); }, ms);
+        const id = setTimeout(() => { if (active && !paused) fn(); }, ms);
         sceneFxTimers.push(id);
       }
 
@@ -1089,996 +1176,1646 @@
         return curY;
       }
 
-      function drawDust(c, t, rgb, maxAlpha) {
-        for (const d of dustMotes) {
-          const x = (d.x + Math.sin(t * 0.3 + d.phase) * 26 + VW) % VW;
-          const y = (d.y - t * d.speed + VH * 10) % VH;
-          const a = (0.35 + 0.65 * Math.sin(t * 2 + d.phase)) * maxAlpha * d.z;
-          c.fillStyle = `rgba(${rgb}, ${a.toFixed(3)})`;
-          c.beginPath(); c.arc(x, y, d.r * d.z, 0, Math.PI * 2); c.fill();
+      // Кинематографичное дыхание ручной камеры (Handheld Steadicam)
+      function applyCameraBreath(c, t, amp = 1.0, zoom = 1.0, panX = 0, panY = 0) {
+        const bx = (Math.sin(t * 0.72) * 3.8 + Math.sin(t * 1.65) * 1.4) * amp + panX;
+        const by = (Math.cos(t * 0.58) * 2.8 + Math.sin(t * 1.25) * 1.1) * amp + panY;
+        const rot = Math.sin(t * 0.44) * 0.0024 * amp;
+        c.translate(VW * 0.5 + bx, VH * 0.5 + by);
+        c.rotate(rot);
+        c.scale(zoom, zoom);
+        c.translate(-VW * 0.5, -VH * 0.5);
+      }
+
+      // Оптическая пыль в лучах света
+      function drawVolumetricDust(c, t, rgb, alpha, limitX = VW) {
+        for (const m of motes) {
+          const x = (m.x + t * m.vx + Math.sin(t * 0.5 + m.phase) * 18 + VW) % VW;
+          if (x > limitX) continue;
+          const y = (m.y + t * m.vy + VH * 10) % VH;
+          const shimmer = 0.25 + 0.75 * Math.pow(0.5 + 0.5 * Math.sin(t * 2.1 + m.phase), 2);
+          const a = alpha * shimmer * m.z * 0.75;
+          const g = c.createRadialGradient(x, y, 0, x, y, m.r * 2.4 * m.z);
+          g.addColorStop(0, `rgba(${rgb}, ${a.toFixed(3)})`);
+          g.addColorStop(1, `rgba(${rgb}, 0)`);
+          c.fillStyle = g;
+          c.beginPath();
+          c.arc(x, y, m.r * 2.4 * m.z, 0, Math.PI * 2);
+          c.fill();
         }
       }
 
-      function updateTimelineUI(idx) {
-        const sub = $('prologue-subtitle');
-        if (sub && PROLOGUE_SCENES[idx]) sub.textContent = PROLOGUE_SCENES[idx].subtitle;
-        document.querySelectorAll('#prologue-timeline .cinema-segment').forEach((seg, i) => {
-          seg.classList.toggle('done', i < idx);
-          const fill = seg.querySelector('.cinema-segment-fill');
-          if (fill) fill.style.width = i < idx ? '100%' : '0%';
-        });
-      }
-
-      function enterScene(idx, seekVoice = false) {
-        clearSceneTimers();
-        if (idx >= PROLOGUE_SCENES.length) {
-          finish();
-          return;
+      // Мягкие оптические блики боке на заднем плане
+      function drawBokehLayer(c, t, warmRgb, coolRgb, alpha) {
+        for (const b of bokehOrbs) {
+          const x = b.x + Math.sin(t * 0.25 + b.phase) * 14;
+          const y = b.y + Math.cos(t * 0.2 + b.phase) * 9;
+          const rgb = b.warm ? warmRgb : coolRgb;
+          const a = alpha * (0.55 + 0.45 * Math.sin(t * 0.9 + b.phase));
+          const g = c.createRadialGradient(x, y, b.r * 0.15, x, y, b.r);
+          g.addColorStop(0, `rgba(${rgb}, ${(a * 0.7).toFixed(3)})`);
+          g.addColorStop(0.75, `rgba(${rgb}, ${(a * 0.4).toFixed(3)})`);
+          g.addColorStop(0.92, `rgba(${rgb}, ${(a * 0.55).toFixed(3)})`);
+          g.addColorStop(1, `rgba(${rgb}, 0)`);
+          c.fillStyle = g;
+          c.beginPath();
+          c.arc(x, y, b.r, 0, Math.PI * 2);
+          c.fill();
         }
-        sceneIdx = idx;
-        sceneElapsedMs = 0;
-        fadeCover = 0.86;
-        updateTimelineUI(idx);
-
-        if (seekVoice) SoundFX.seekVoice(sceneStartSec[idx] || 0);
-
-        if (idx === 0) scheduleFx(() => SoundFX.playSchoolBell(), 450);
-        else if (idx === 1) scheduleFx(() => SoundFX.playPhonePing(), 550);
-        else if (idx === 2) scheduleFx(() => SoundFX.playViralPulse(), 300);
-        else if (idx === 4) scheduleFx(() => SoundFX.playStampDrop(), 950);
-        else if (idx === 5) scheduleFx(() => SoundFX.playHqReady(), 400);
       }
 
-      /* -----------------------------------------------------------------------
-         СЦЕНА 1: ОБЫЧНАЯ ПЯТНИЦА, 13:15 — ПЕРЕМЕНА ПОСЛЕ 5-ГО УРОКА И ФИЗИКА
-         ----------------------------------------------------------------------- */
-      function drawSceneFridayBreak(c, p, t) {
-        const bg = c.createLinearGradient(0, 0, 0, VH);
-        bg.addColorStop(0, '#101d36');
-        bg.addColorStop(0.58, '#1a2742');
-        bg.addColorStop(1, '#0b101d');
-        c.fillStyle = bg;
+      // Горизонтальный анаморфотный блик кинообъектива
+      function drawAnamorphicFlare(c, x, y, widthPx, rgb, alpha) {
+        const g = c.createLinearGradient(x - widthPx, y, x + widthPx, y);
+        g.addColorStop(0, `rgba(${rgb}, 0)`);
+        g.addColorStop(0.35, `rgba(${rgb}, ${(alpha * 0.35).toFixed(3)})`);
+        g.addColorStop(0.5, `rgba(255, 255, 255, ${(alpha * 0.85).toFixed(3)})`);
+        g.addColorStop(0.65, `rgba(${rgb}, ${(alpha * 0.35).toFixed(3)})`);
+        g.addColorStop(1, `rgba(${rgb}, 0)`);
+        c.fillStyle = g;
+        c.fillRect(x - widthPx, y - 2.2, widthPx * 2, 4.4);
+      }
+
+      /* =======================================================================
+         СЦЕНА 1: ОБЫЧНАЯ ПЯТНИЦА, 13:15 — СОЛНЕЧНЫЙ КАБИНЕТ ФИЗИКИ И ЗВОНОК
+         (Эффект живой камеры: тёплый контровой свет из окна, меловая доска,
+          реалистичные пылинки, школьный звонок, листок олимпиады на переднем плане)
+         ======================================================================= */
+      function drawScene1_FridayReal(c, p, t) {
+        c.save();
+        applyCameraBreath(c, t, 0.85, 1.0 + p * 0.055, -p * 18, -p * 6);
+
+        // Тёплая стена кабинета с естественным градиентом дневного света из окон слева
+        const wall = c.createLinearGradient(0, 0, VW, VH);
+        wall.addColorStop(0, '#302c28');
+        wall.addColorStop(0.38, '#232833');
+        wall.addColorStop(0.75, '#141923');
+        wall.addColorStop(1, '#0b0e16');
+        c.fillStyle = wall;
         c.fillRect(0, 0, VW, VH);
 
-        const zoom = 1 + p * 0.045;
-        c.save();
-        c.translate(640, 320);
-        c.scale(zoom, zoom);
-        c.translate(-640, -320);
+        // Окно слева в расфокусе — яркий пятничный полдень (переэкспонированный свет как на кинокамере)
+        const winGlow = c.createRadialGradient(40, 200, 30, 120, 260, 640);
+        winGlow.addColorStop(0, 'rgba(255, 244, 214, 0.72)');
+        winGlow.addColorStop(0.28, 'rgba(255, 212, 146, 0.32)');
+        winGlow.addColorStop(0.65, 'rgba(255, 178, 102, 0.08)');
+        winGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        c.fillStyle = winGlow;
+        c.fillRect(0, 0, VW, VH);
 
-        // Тёплые косые лучи пятничного солнца из высоких школьных окон
+        // Высокая школьная рама окна слева
+        c.fillStyle = 'rgba(255, 248, 232, 0.85)';
+        c.beginPath();
+        c.moveTo(0, 40); c.lineTo(135, 76); c.lineTo(135, 515); c.lineTo(0, 560);
+        c.closePath();
+        c.fill();
+
+        // Переплёты окна
+        c.strokeStyle = '#3b332c';
+        c.lineWidth = 10;
+        c.beginPath();
+        c.moveTo(0, 240); c.lineTo(138, 258);
+        c.moveTo(64, 58); c.lineTo(64, 538);
+        c.stroke();
+
+        // РЕАЛИСТИЧНАЯ МЕЛОВАЯ ДОСКА КАБИНЕТА ФИЗИКИ (центр-лево)
+        const bx = 192, by = 116, bw = 590, bh = 354;
+        // Мягкая падающая тень от доски
+        c.fillStyle = 'rgba(0, 0, 0, 0.45)';
+        rRect(c, bx + 12, by + 16, bw, bh, 6);
+        c.fill();
+
+        // Текстура старой тёмно-зелёной школьной доски со следами стёртого мела
+        const slate = c.createLinearGradient(bx, by, bx + bw, by + bh);
+        slate.addColorStop(0, '#1d362d');
+        slate.addColorStop(0.45, '#152922');
+        slate.addColorStop(1, '#0e1d18');
+        c.fillStyle = slate;
+        rRect(c, bx, by, bw, bh, 5);
+        c.fill();
+
+        // Разводы стёртой меловой тряпки (реалистичность!)
+        for (let i = 0; i < 6; i++) {
+          const gx = bx + 95 + i * 82;
+          const gy = by + 130 + Math.sin(i * 1.9) * 55;
+          const smudge = c.createRadialGradient(gx, gy, 10, gx, gy, 120);
+          smudge.addColorStop(0, 'rgba(235, 245, 240, 0.065)');
+          smudge.addColorStop(1, 'rgba(235, 245, 240, 0)');
+          c.fillStyle = smudge;
+          c.fillRect(bx, by, bw, bh);
+        }
+
+        // Деревянная рама доски с тёплым бликом от окна
+        c.strokeStyle = '#6b472b';
+        c.lineWidth = 11;
+        rRect(c, bx, by, bw, bh, 5);
+        c.stroke();
+        c.strokeStyle = 'rgba(255, 224, 178, 0.22)';
+        c.lineWidth = 2;
+        rRect(c, bx + 4, by + 4, bw - 8, bh - 8, 3);
+        c.stroke();
+
+        // Полка для мела и губка
+        c.fillStyle = '#573922';
+        c.fillRect(bx - 6, by + bh + 2, bw + 12, 13);
+        // Кусочки белого мела
+        c.fillStyle = '#eef2f6';
+        c.fillRect(bx + 54, by + bh - 3, 28, 6);
+        c.fillRect(bx + 92, by + bh - 3, 18, 6);
+        // Войлочная губка
+        c.fillStyle = '#334155';
+        rRect(c, bx + 458, by + bh - 12, 62, 15, 3);
+        c.fill();
+
+        // Живые меловые формулы на доске
+        c.save();
+        c.fillStyle = 'rgba(245, 250, 247, 0.84)';
+        c.textAlign = 'left';
+        c.font = 'italic 600 14px Georgia, serif';
+        c.fillText('Подготовка к городской олимпиаде по физике · 8 класс', bx + 28, by + 38);
+
+        c.strokeStyle = 'rgba(245, 250, 247, 0.28)';
+        c.lineWidth = 1.2;
+        c.beginPath(); c.moveTo(bx + 28, by + 49); c.lineTo(bx + bw - 28, by + 49); c.stroke();
+
+        c.font = 'italic 500 25px Georgia, serif';
+        c.fillText('F = m · a', bx + 36, by + 106);
+        c.fillText('E = m·v²/2 + m·g·h', bx + 36, by + 158);
+        c.fillText('I = U / R     Q = c·m·Δt', bx + 36, by + 210);
+
+        // Меловая схема брошенного тела (парабола + векторы)
+        c.strokeStyle = 'rgba(235, 248, 255, 0.68)';
+        c.lineWidth = 1.8;
+        c.beginPath();
+        c.moveTo(bx + 365, by + 206);
+        c.lineTo(bx + 540, by + 206);
+        c.moveTo(bx + 365, by + 206);
+        c.lineTo(bx + 365, by + 84);
+        c.stroke();
+
+        c.strokeStyle = 'rgba(254, 240, 138, 0.85)';
+        c.setLineDash([5, 4]);
+        c.beginPath();
+        c.moveTo(bx + 365, by + 204);
+        c.quadraticCurveTo(bx + 448, by + 76, bx + 532, by + 204);
+        c.stroke();
+        c.setLineDash([]);
+
+        c.fillStyle = 'rgba(254, 240, 138, 0.9)';
+        c.font = '600 16px Georgia, serif';
+        c.fillText('v₀', bx + 388, by + 132);
+        c.fillText('h max', bx + 432, by + 105);
+
+        // Надпись внизу доски
+        c.fillStyle = 'rgba(255, 244, 194, 0.88)';
+        c.font = '700 15px Inter, sans-serif';
+        c.fillText('ЗАВТРА · 09:00 · ГОРОДСКАЯ ОЛИМПИАДА', bx + 34, by + 292);
+        c.fillStyle = 'rgba(218, 236, 228, 0.82)';
+        c.font = '500 14px Inter, sans-serif';
+        c.fillText('Представитель школы от 8-х классов: Артём', bx + 34, by + 318);
+        c.restore();
+
+        // СПРАВА НА СТЕНЕ: РЕАЛИСТИЧНЫЕ ШКОЛЬНЫЕ ЧАСЫ + ЗВЕНЯЩИЙ МЕТАЛЛИЧЕСКИЙ ЗВОНОК
+        const clockX = 985, clockY = 212, clockR = 88;
+        // Тень от корпуса часов
+        c.fillStyle = 'rgba(0,0,0,0.48)';
+        c.beginPath(); c.arc(clockX + 8, clockY + 11, clockR + 6, 0, Math.PI * 2); c.fill();
+
+        // Обод настенных часов
+        const rim = c.createLinearGradient(clockX - clockR, clockY - clockR, clockX + clockR, clockY + clockR);
+        rim.addColorStop(0, '#9ca3af');
+        rim.addColorStop(0.5, '#374151');
+        rim.addColorStop(1, '#111827');
+        c.fillStyle = rim;
+        c.beginPath(); c.arc(clockX, clockY, clockR + 7, 0, Math.PI * 2); c.fill();
+
+        // Циферблат тёплого кремового цвета
+        const dial = c.createRadialGradient(clockX - 24, clockY - 24, 10, clockX, clockY, clockR);
+        dial.addColorStop(0, '#fdfbf7');
+        dial.addColorStop(1, '#d6cfc2');
+        c.fillStyle = dial;
+        c.beginPath(); c.arc(clockX, clockY, clockR, 0, Math.PI * 2); c.fill();
+
+        // Деления часов
+        for (let i = 0; i < 60; i++) {
+          const ang = (i / 60) * Math.PI * 2 - Math.PI / 2;
+          const major = i % 5 === 0;
+          c.beginPath();
+          c.moveTo(clockX + Math.cos(ang) * (clockR - (major ? 16 : 9)), clockY + Math.sin(ang) * (clockR - (major ? 16 : 9)));
+          c.lineTo(clockX + Math.cos(ang) * (clockR - 4), clockY + Math.sin(ang) * (clockR - 4));
+          c.strokeStyle = major ? '#1e293b' : '#64748b';
+          c.lineWidth = major ? 2.6 : 1;
+          c.stroke();
+        }
+
+        // Стрелки показывают ровно 13:15 (+ живая секундная)
+        const hAng = (1.25 / 12) * Math.PI * 2 - Math.PI / 2;
+        const mAng = (15 / 60) * Math.PI * 2 - Math.PI / 2;
+        const sAng = ((t * 1.0) % 60 / 60) * Math.PI * 2 - Math.PI / 2;
+        c.lineCap = 'round';
+        c.strokeStyle = '#0f172a'; c.lineWidth = 4.5;
+        c.beginPath(); c.moveTo(clockX, clockY); c.lineTo(clockX + Math.cos(hAng) * 44, clockY + Math.sin(hAng) * 44); c.stroke();
+        c.lineWidth = 3;
+        c.beginPath(); c.moveTo(clockX, clockY); c.lineTo(clockX + Math.cos(mAng) * 66, clockY + Math.sin(mAng) * 66); c.stroke();
+        c.strokeStyle = '#dc2626'; c.lineWidth = 1.6;
+        c.beginPath(); c.moveTo(clockX, clockY); c.lineTo(clockX + Math.cos(sAng) * 72, clockY + Math.sin(sAng) * 72); c.stroke();
+        c.fillStyle = '#1e293b';
+        c.beginPath(); c.arc(clockX, clockY, 4.5, 0, Math.PI * 2); c.fill();
+
+        // Стеклянный блик на часах
+        c.fillStyle = 'rgba(255, 255, 255, 0.22)';
+        c.beginPath();
+        c.ellipse(clockX - 24, clockY - 28, 42, 18, -0.55, 0, Math.PI * 2);
+        c.fill();
+
+        // Цифровое табло под часами (красные светодиоды как в школе)
+        c.fillStyle = '#090d14';
+        rRect(c, clockX - 88, clockY + 114, 176, 52, 8);
+        c.fill();
+        c.strokeStyle = '#334155';
+        c.lineWidth = 2;
+        c.stroke();
+
+        const blink = Math.floor(t * 2) % 2 === 0 ? ':' : ' ';
+        c.textAlign = 'center';
+        c.fillStyle = '#fb7185';
+        c.shadowColor = 'rgba(244, 63, 94, 0.75)';
+        c.shadowBlur = 12;
+        c.font = '800 30px JetBrains Mono, monospace';
+        c.fillText(`13${blink}15`, clockX, clockY + 150);
+        c.shadowBlur = 0;
+
+        c.fillStyle = 'rgba(226, 232, 240, 0.65)';
+        c.font = '600 11px JetBrains Mono, monospace';
+        c.fillText('ПЯТНИЦА · ПЕРЕМЕНА', clockX, clockY + 186);
+
+        // Реалистичный металлический школьный звонок под табло
+        const bellX = clockX, bellY = 468;
+        const vib = (p < 0.36) ? Math.sin(t * 78) * 3.2 : 0;
+
+        c.save();
+        c.translate(bellX + vib, bellY);
+        c.fillStyle = 'rgba(0,0,0,0.45)';
+        c.beginPath(); c.arc(5, 8, 34, 0, Math.PI * 2); c.fill();
+        const metal = c.createRadialGradient(-12, -12, 3, 0, 0, 34);
+        metal.addColorStop(0, '#f3f4f6');
+        metal.addColorStop(0.45, '#9ca3af');
+        metal.addColorStop(0.85, '#4b5563');
+        metal.addColorStop(1, '#1f2937');
+        c.fillStyle = metal;
+        c.beginPath(); c.arc(0, 0, 33, 0, Math.PI * 2); c.fill();
+        c.fillStyle = '#374151';
+        c.beginPath(); c.arc(0, 0, 7, 0, Math.PI * 2); c.fill();
+        c.fillStyle = '#9ca3af';
+        c.fillRect(-3, 30, 6, 18);
+        c.fillStyle = '#cbd5e1';
+        c.beginPath(); c.arc(0, 48, 7, 0, Math.PI * 2); c.fill();
+        c.restore();
+
+        // Мягкие тёплые объёмные лучи солнца из окна (проходят поверх доски!)
         for (let i = 0; i < 4; i++) {
-          const wx = 110 + i * 290;
-          const beam = c.createLinearGradient(wx, 0, wx + 220, VH);
-          beam.addColorStop(0, 'rgba(255, 220, 148, 0.2)');
-          beam.addColorStop(0.55, 'rgba(255, 196, 118, 0.07)');
-          beam.addColorStop(1, 'rgba(255, 196, 118, 0)');
+          const sx = -20 + i * 115;
+          const beam = c.createLinearGradient(sx, 0, sx + 480, VH);
+          beam.addColorStop(0, 'rgba(255, 232, 182, 0.16)');
+          beam.addColorStop(0.45, 'rgba(255, 206, 138, 0.065)');
+          beam.addColorStop(1, 'rgba(255, 206, 138, 0)');
           c.fillStyle = beam;
           c.beginPath();
-          c.moveTo(wx, 0);
-          c.lineTo(wx + 140, 0);
-          c.lineTo(wx + 340, VH);
-          c.lineTo(wx + 120, VH);
+          c.moveTo(sx, 0);
+          c.lineTo(sx + 130, 0);
+          c.lineTo(sx + 560, VH);
+          c.lineTo(sx + 340, VH);
           c.closePath();
           c.fill();
         }
 
-        // Слева — школьная доска кабинета физики с формулами
-        const bx = 98, by = 110, bw = 470, bh = 310;
-        c.fillStyle = '#0d221c';
-        rRect(c, bx, by, bw, bh, 12);
-        c.fill();
-        c.strokeStyle = '#9a6b42';
-        c.lineWidth = 8;
-        c.stroke();
-
-        // Меловые формулы и схема олимпиады на доске
-        c.save();
-        c.fillStyle = 'rgba(240, 253, 244, 0.86)';
-        c.textAlign = 'left';
-        c.font = '700 13px JetBrains Mono, monospace';
-        c.fillText('КАБИНЕТ ФИЗИКИ · ПОДГОТОВКА К ОЛИМПИАДЕ', bx + 24, by + 38);
-
-        c.strokeStyle = 'rgba(240, 253, 244, 0.25)';
-        c.lineWidth = 1.5;
-        c.beginPath(); c.moveTo(bx + 24, by + 50); c.lineTo(bx + bw - 24, by + 50); c.stroke();
-
-        c.font = '600 22px Georgia, serif';
-        c.fillStyle = 'rgba(255, 255, 255, 0.85)';
-        c.fillText('F = m · a', bx + 32, by + 102);
-        c.fillText('E = m·v² / 2 + m·g·h', bx + 32, by + 150);
-        c.fillText('I = U / R     Q = c·m·Δt', bx + 32, by + 198);
-
-        // Меловая траектория параболы и атом
-        c.strokeStyle = 'rgba(125, 211, 252, 0.72)';
-        c.lineWidth = 2;
-        c.beginPath();
-        c.moveTo(bx + 280, by + 148);
-        c.quadraticCurveTo(bx + 356, by + 62, bx + 432, by + 148);
-        c.stroke();
-
-        // Подпись олимпиады внизу доски
-        c.fillStyle = 'rgba(253, 224, 71, 0.92)';
-        c.font = '800 15px Inter, sans-serif';
-        c.fillText('ЗАВТРА: ГОРОДСКАЯ ОЛИМПИАДА ПО ФИЗИКЕ', bx + 28, by + 266);
-        c.fillStyle = 'rgba(186, 230, 253, 0.85)';
-        c.font = '600 13px Inter, sans-serif';
-        c.fillText('Участник от 8-х классов: Артём', bx + 28, by + 288);
-        c.restore();
-
-        // Справа — электронное школьное табло времени «13:15 · ПЯТНИЦА» и звенящий школьный звонок
-        const tx = 656, ty = 112, tw = 526, th = 224;
-        c.fillStyle = 'rgba(7, 12, 24, 0.92)';
-        rRect(c, tx, ty, tw, th, 20);
-        c.fill();
-        c.strokeStyle = 'rgba(56, 189, 248, 0.48)';
-        c.lineWidth = 2;
-        c.stroke();
-
-        c.textAlign = 'center';
-        c.fillStyle = '#7dd3fc';
-        c.font = '800 14px JetBrains Mono, monospace';
-        c.fillText('ПЯТНИЦА · ПЕРЕМЕНА ПОСЛЕ 5-ГО УРОКА', tx + tw * 0.5, ty + 46);
-
-        const blink = Math.floor(t * 2) % 2 === 0 ? ':' : ' ';
-        c.fillStyle = '#ffffff';
-        c.font = '900 84px JetBrains Mono, monospace';
-        c.fillText(`13${blink}15`, tx + tw * 0.5, ty + 144);
-
-        c.fillStyle = '#fbbf24';
-        c.font = '700 15px Inter, sans-serif';
-        c.fillText('ШКОЛЬНЫЙ КОРИДОР · ОБЫЧНЫЙ УЧЕБНЫЙ ДЕНЬ', tx + tw * 0.5, ty + 190);
-
-        // Звенящий школьный звонок под табло
-        const bellX = tx + tw * 0.5;
-        const bellY = 442;
-        const ringVib = p < 0.38 ? Math.sin(t * 64) * 4.5 : 0;
-
-        for (let k = 0; k < 3; k++) {
-          const rp = (t * 0.9 + k * 0.33) % 1;
-          c.beginPath();
-          c.arc(bellX, bellY, 44 + rp * 86, 0, Math.PI * 2);
-          c.strokeStyle = `rgba(251, 191, 36, ${(1 - rp) * 0.42})`;
-          c.lineWidth = 2.2;
-          c.stroke();
-        }
-
-        c.save();
-        c.translate(bellX + ringVib, bellY);
-        const bellGrad = c.createRadialGradient(-10, -10, 4, 0, 0, 42);
-        bellGrad.addColorStop(0, '#fef08a');
-        bellGrad.addColorStop(0.55, '#d97706');
-        bellGrad.addColorStop(1, '#78350f');
-        c.fillStyle = bellGrad;
-        c.beginPath(); c.arc(0, 0, 38, 0, Math.PI * 2); c.fill();
-        c.strokeStyle = '#fef9c3';
-        c.lineWidth = 2;
-        c.stroke();
-
-        // Молоточек звонка
-        c.fillStyle = '#e2e8f0';
-        c.beginPath(); c.arc(0, 0, 8, 0, Math.PI * 2); c.fill();
-        c.fillStyle = '#94a3b8';
-        c.fillRect(-3.5, 36, 7, 16);
-        c.fillStyle = '#fbbf24';
-        c.beginPath(); c.arc(0, 52, 8.5, 0, Math.PI * 2); c.fill();
-        c.restore();
+        drawVolumetricDust(c, t, '255, 234, 185', 0.65, 920);
+        drawAnamorphicFlare(c, 110, 175, 320, '255, 214, 150', 0.25);
 
         c.restore();
-        drawDust(c, t, '255, 224, 152', 0.45);
       }
 
-      /* -----------------------------------------------------------------------
-         СЦЕНА 2: ТЕЛЕФОН С ПОСТОМ «ПОДСЛУШАНО» — АРТЁМ У ДВЕРИ ДИРЕКТОРА С КОНВЕРТОМ ДЕНЕГ
-         ----------------------------------------------------------------------- */
-      function drawScenePodslushano(c, p, t) {
-        const bg = c.createRadialGradient(640, 310, 50, 640, 360, 780);
-        bg.addColorStop(0, p > 0.08 ? 'rgba(159, 18, 57, 0.4)' : 'rgba(20, 36, 68, 0.45)');
-        bg.addColorStop(0.55, '#090e1c');
-        bg.addColorStop(1, '#04060d');
+      /* =======================================================================
+         СЦЕНА 2: POV-КАМЕРА — ТЕЛЕФОН В РУКАХ И «ЖИВОЙ» СНИМОК В «ПОДСЛУШАНО»
+         (Реалистичные руки с подсветкой от OLED-экрана, отражение на стекле,
+          документальное «подслушанное» фото Артёма у дубовой двери директора
+          с пачкой 5000₽ и 1000₽ купюр в пухлом крафтовом конверте)
+         ======================================================================= */
+      function drawScene2_PhoneEvidence(c, p, t) {
+        c.save();
+        // Медленный драматический наезд кинокамеры на экран телефона и конверт с купюрами
+        const macroZoom = 1.0 + easeInOutSine(p) * 0.14;
+        const vib = (p > 0.03 && p < 0.14) ? Math.sin(t * 78) * 5.2 : 0;
+        applyCameraBreath(c, t, 1.15, macroZoom, vib, -p * 12);
+
+        // Расфокусированный фон школьного коридора (сильное боке, малая ГРИП)
+        const bg = c.createRadialGradient(640, 300, 60, 640, 360, 820);
+        bg.addColorStop(0, '#1b2436');
+        bg.addColorStop(0.55, '#0b101b');
+        bg.addColorStop(1, '#04060b');
         c.fillStyle = bg;
         c.fillRect(0, 0, VW, VH);
 
-        const vib = (p > 0.04 && p < 0.16) ? Math.sin(t * 74) * 6 : 0;
-        const swayX = Math.sin(t * 0.9) * 3.2 + vib;
-        const swayY = Math.cos(t * 0.8) * 2.2;
+        drawBokehLayer(c, t, '255, 196, 128', '125, 190, 255', 0.18);
+
+        // Холодное OLED-свечение от смартфона на пространство вокруг
+        const screenAura = c.createRadialGradient(640, 330, 50, 640, 330, 440);
+        screenAura.addColorStop(0, 'rgba(96, 165, 250, 0.26)');
+        screenAura.addColorStop(0.55, 'rgba(244, 63, 94, 0.11)');
+        screenAura.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        c.fillStyle = screenAura;
+        c.fillRect(0, 0, VW, VH);
 
         c.save();
-        c.translate(640 + swayX, 312 + swayY);
+        c.translate(640, 326);
 
-        // Силуэты рук, держащих смартфон
-        c.fillStyle = '#111827';
-        c.beginPath();
-        c.moveTo(-370, 360); c.quadraticCurveTo(-245, 130, -206, 12);
-        c.quadraticCurveTo(-182, -45, -168, 18); c.lineTo(-172, 220); c.lineTo(-300, 400);
-        c.closePath(); c.fill();
+        // Реалистичные тени и контуры рук с контровым светом от экрана
+        const drawHand = (dir) => {
+          c.save();
+          c.scale(dir, 1);
+          const skin = c.createLinearGradient(-340, 260, -165, 20);
+          skin.addColorStop(0, '#130e0d');
+          skin.addColorStop(0.65, '#3b2923');
+          skin.addColorStop(1, '#6e5248'); // свет от экрана на большом пальце
+          c.fillStyle = skin;
+          c.beginPath();
+          c.moveTo(-420, 420);
+          c.quadraticCurveTo(-290, 185, -212, 42);
+          c.quadraticCurveTo(-188, -8, -166, 36);
+          c.quadraticCurveTo(-158, 92, -182, 168);
+          c.lineTo(-275, 420);
+          c.closePath();
+          c.fill();
 
-        c.beginPath();
-        c.moveTo(370, 360); c.quadraticCurveTo(245, 130, 206, 12);
-        c.quadraticCurveTo(182, -45, 168, 18); c.lineTo(172, 220); c.lineTo(300, 400);
-        c.closePath(); c.fill();
+          // Мягкий голубоватый рефлекс экрана на кромке пальца
+          c.strokeStyle = 'rgba(186, 230, 253, 0.32)';
+          c.lineWidth = 2.4;
+          c.beginPath();
+          c.moveTo(-174, 24);
+          c.quadraticCurveTo(-159, 64, -178, 146);
+          c.stroke();
+          c.restore();
+        };
+        drawHand(1);
+        drawHand(-1);
 
-        // Корпус смартфона
-        const pw = 368, ph = 548;
-        c.fillStyle = '#050811';
-        rRect(c, -pw / 2 - 9, -ph / 2 - 9, pw + 18, ph + 18, 40);
+        // Металлический корпус современного смартфона
+        const pw = 360, ph = 540;
+        const bezel = c.createLinearGradient(-pw / 2, -ph / 2, pw / 2, ph / 2);
+        bezel.addColorStop(0, '#475569');
+        bezel.addColorStop(0.3, '#0f172a');
+        bezel.addColorStop(0.7, '#334155');
+        bezel.addColorStop(1, '#090d16');
+        c.fillStyle = bezel;
+        rRect(c, -pw / 2 - 10, -ph / 2 - 10, pw + 20, ph + 20, 42);
         c.fill();
-        c.strokeStyle = 'rgba(255, 255, 255, 0.28)';
-        c.lineWidth = 2.2;
-        c.stroke();
 
+        c.fillStyle = '#03050a';
+        rRect(c, -pw / 2 - 6, -ph / 2 - 6, pw + 12, ph + 12, 38);
+        c.fill();
+
+        // Экран смартфона
         c.save();
         rRect(c, -pw / 2, -ph / 2, pw, ph, 32);
         c.clip();
 
-        c.fillStyle = '#0e1628';
+        c.fillStyle = '#0d1320';
         c.fillRect(-pw / 2, -ph / 2, pw, ph);
 
-        // Шапка анонимного сообщества «Подслушано»
-        c.fillStyle = '#17233c';
-        c.fillRect(-pw / 2, -ph / 2, pw, 68);
+        // Статус-бар телефона + Dynamic Island
+        c.fillStyle = '#020408';
+        rRect(c, -46, -ph / 2 + 10, 92, 20, 10);
+        c.fill();
+        c.fillStyle = '#cbd5e1';
+        c.font = '700 11px Inter, sans-serif';
+        c.textAlign = 'left';
+        c.fillText('13:15', -pw / 2 + 24, -ph / 2 + 24);
+        c.textAlign = 'right';
+        c.fillText('LTE  84%', pw / 2 - 22, -ph / 2 + 24);
 
+        // Шапка сообщества «Подслушано»
+        c.fillStyle = '#151e31';
+        c.fillRect(-pw / 2, -ph / 2 + 36, pw, 54);
         c.fillStyle = '#e11d48';
-        c.beginPath(); c.arc(-pw / 2 + 38, -ph / 2 + 35, 18, 0, Math.PI * 2); c.fill();
+        c.beginPath(); c.arc(-pw / 2 + 34, -ph / 2 + 63, 16, 0, Math.PI * 2); c.fill();
         c.fillStyle = '#ffffff';
-        c.font = '900 16px Inter, sans-serif';
+        c.font = '900 15px Inter, sans-serif';
         c.textAlign = 'center';
-        c.fillText('?', -pw / 2 + 38, -ph / 2 + 41);
+        c.fillText('?', -pw / 2 + 34, -ph / 2 + 69);
 
         c.textAlign = 'left';
-        c.fillStyle = '#ffffff';
-        c.font = '800 15.5px Inter, sans-serif';
-        c.fillText('Подслушано · Школа', -pw / 2 + 66, -ph / 2 + 31);
+        c.fillStyle = '#f8fafc';
+        c.font = '700 14.5px Inter, sans-serif';
+        c.fillText('Подслушано · Школа', -pw / 2 + 60, -ph / 2 + 59);
         c.fillStyle = '#94a3b8';
-        c.font = '500 11.5px Inter, sans-serif';
-        c.fillText('Анонимное сообщество · 13:15', -pw / 2 + 66, -ph / 2 + 49);
+        c.font = '500 11px Inter, sans-serif';
+        c.fillText('Анонимно · 2 минуты назад', -pw / 2 + 60, -ph / 2 + 76);
 
         // Карточка поста
-        const postX = -pw / 2 + 14;
-        const postY = -ph / 2 + 80;
-        const postW = pw - 28;
-        const postH = ph - 94;
-
-        c.fillStyle = '#152036';
-        rRect(c, postX, postY, postW, postH, 16);
+        const px = -pw / 2 + 12;
+        const py = -ph / 2 + 98;
+        const cardW = pw - 24;
+        const cardH = ph - 108;
+        c.fillStyle = '#141d2f';
+        rRect(c, px, py, cardW, cardH, 16);
         c.fill();
-        c.strokeStyle = 'rgba(244, 63, 94, 0.58)';
-        c.lineWidth = 1.6;
-        c.stroke();
 
-        // ФОТОГРАФИЯ ВНУТРИ ПОСТА: дверь кабинета директора + Артём с пухлым конвертом денег!
-        const imgX = postX + 12;
-        const imgY = postY + 12;
-        const imgW = postW - 24;
-        const imgH = 266;
-
+        // ДОКУМЕНТАЛЬНАЯ «СКРЫТАЯ» ФОТОГРАФИЯ ИЗ КОРИДОРА
+        const ix = px + 10, iy = py + 10, iw = cardW - 20, ih = 276;
         c.save();
-        rRect(c, imgX, imgY, imgW, imgH, 12);
+        rRect(c, ix, iy, iw, ih, 11);
         c.clip();
 
-        // Стена школьного коридора на фото
-        const wallG = c.createLinearGradient(imgX, imgY, imgX, imgY + imgH);
-        wallG.addColorStop(0, '#2c364c');
-        wallG.addColorStop(1, '#1b2232');
-        c.fillStyle = wallG;
-        c.fillRect(imgX, imgY, imgW, imgH);
+        // Перспектива стены и пола коридора на фото (эффект снимка на телефон издалека)
+        const hallWall = c.createLinearGradient(ix, iy, ix + iw, iy + ih);
+        hallWall.addColorStop(0, '#3a414d');
+        hallWall.addColorStop(0.55, '#2a303b');
+        hallWall.addColorStop(1, '#1b1f27');
+        c.fillStyle = hallWall;
+        c.fillRect(ix, iy, iw, ih);
 
-        // Массивная деревянная дверь кабинета директора справа на фото
-        const doorX = imgX + 146;
-        const doorY = imgY + 24;
-        const doorW = 148;
-        const doorH = 242;
-        const doorG = c.createLinearGradient(doorX, doorY, doorX + doorW, doorY);
-        doorG.addColorStop(0, '#5a3622');
-        doorG.addColorStop(0.5, '#73452c');
-        doorG.addColorStop(1, '#442718');
-        c.fillStyle = doorG;
-        c.fillRect(doorX, doorY, doorW, doorH);
-        c.strokeStyle = '#2d180e';
-        c.lineWidth = 3;
-        c.strokeRect(doorX, doorY, doorW, doorH);
+        // Отражение потолочной лампы на стене
+        const lampGlow = c.createRadialGradient(ix + iw * 0.45, iy + 12, 6, ix + iw * 0.45, iy + 30, 175);
+        lampGlow.addColorStop(0, 'rgba(224, 242, 254, 0.34)');
+        lampGlow.addColorStop(1, 'rgba(224, 242, 254, 0)');
+        c.fillStyle = lampGlow;
+        c.fillRect(ix, iy, iw, ih);
 
-        // Дверная ручка
-        c.fillStyle = '#fbbf24';
-        c.beginPath(); c.arc(doorX + 18, doorY + 136, 5.5, 0, Math.PI * 2); c.fill();
+        // Панель нижней части стены и линолеум
+        c.fillStyle = '#1f2633';
+        c.fillRect(ix, iy + 188, iw, 88);
+        c.fillStyle = 'rgba(255,255,255,0.06)';
+        c.fillRect(ix, iy + 188, iw, 2);
 
-        // Золотая табличка «КАБИНЕТ ДИРЕКТОРА» на двери
-        c.fillStyle = '#f5b942';
-        rRect(c, doorX + 18, doorY + 38, 112, 34, 4);
+        // МАССИВНАЯ ДУБОВАЯ ДВЕРЬ КАБИНЕТА ДИРЕКТОРА (справа)
+        const dx = ix + 150, dy = iy + 18, dw = 152, dh = 258;
+        // Дверная коробка
+        c.fillStyle = '#29170d';
+        c.fillRect(dx - 8, dy - 6, dw + 16, dh + 6);
+        // Полотно двери с фактурой дерева
+        const wood = c.createLinearGradient(dx, dy, dx + dw, dy);
+        wood.addColorStop(0, '#4f2f1c');
+        wood.addColorStop(0.35, '#683f26');
+        wood.addColorStop(0.7, '#58341e');
+        wood.addColorStop(1, '#3b2112');
+        c.fillStyle = wood;
+        c.fillRect(dx, dy, dw, dh);
+
+        // Филёнки на двери
+        c.strokeStyle = 'rgba(24, 12, 6, 0.55)';
+        c.lineWidth = 2.5;
+        c.strokeRect(dx + 16, dy + 18, dw - 32, 92);
+        c.strokeRect(dx + 16, dy + 128, dw - 32, 114);
+
+        // Латунная табличка «КАБИНЕТ ДИРЕКТОРА» с металлическим блеском
+        const plateG = c.createLinearGradient(dx + 20, dy + 42, dx + 132, dy + 78);
+        plateG.addColorStop(0, '#d9a441');
+        plateG.addColorStop(0.45, '#fce197');
+        plateG.addColorStop(1, '#9a6b22');
+        c.fillStyle = plateG;
+        rRect(c, dx + 20, dy + 42, 112, 36, 3);
         c.fill();
-        c.strokeStyle = '#78350f';
-        c.lineWidth = 1.4;
+        c.strokeStyle = '#451a03';
+        c.lineWidth = 1;
         c.stroke();
 
-        c.fillStyle = '#1e1b18';
+        c.fillStyle = '#1c1917';
         c.textAlign = 'center';
-        c.font = '900 9.5px Inter, sans-serif';
-        c.fillText('КАБИНЕТ', doorX + 74, doorY + 52);
-        c.fillText('ДИРЕКТОРА', doorX + 74, doorY + 64);
+        c.font = '800 9.5px Inter, sans-serif';
+        c.fillText('КАБИНЕТ', dx + 76, dy + 57);
+        c.fillText('ДИРЕКТОРА', dx + 76, dy + 69);
 
-        // Силуэт восьмиклассника Артёма слева у двери
-        const ax = imgX + 94;
-        const ay = imgY + 266;
-        c.fillStyle = '#0f172a';
-        // Голова
-        c.beginPath(); c.ellipse(ax, ay - 178, 22, 26, 0, 0, Math.PI * 2); c.fill();
-        // Плечи / толстовка школьника
+        // Латунная дверная ручка
+        c.fillStyle = '#eab308';
+        rRect(c, dx + 14, dy + 148, 22, 7, 3);
+        c.fill();
+
+        // РЕАЛИСТИЧНАЯ ФИГУРА ВОСЬМИКЛАССНИКА АРТЁМА (вполоборота у двери)
+        const ax = ix + 94, ay = iy + 276;
+        // Тень на стене за Артёмом
+        c.fillStyle = 'rgba(0, 0, 0, 0.36)';
+        c.beginPath(); c.ellipse(ax + 16, ay - 95, 48, 120, 0, 0, Math.PI * 2); c.fill();
+
+        // Худи/кофта школьника с объёмной светотенью
+        const hoodie = c.createLinearGradient(ax - 46, ay - 150, ax + 50, ay);
+        hoodie.addColorStop(0, '#334155');
+        hoodie.addColorStop(0.5, '#1e293b');
+        hoodie.addColorStop(1, '#0f172a');
+        c.fillStyle = hoodie;
         c.beginPath();
-        c.moveTo(ax - 44, ay - 140);
-        c.quadraticCurveTo(ax, ay - 152, ax + 48, ay - 134);
-        c.lineTo(ax + 54, ay);
-        c.lineTo(ax - 52, ay);
+        c.moveTo(ax - 48, ay - 134);
+        c.quadraticCurveTo(ax - 6, ay - 154, ax + 46, ay - 132);
+        c.lineTo(ax + 58, ay);
+        c.lineTo(ax - 56, ay);
         c.closePath();
         c.fill();
 
-        // Рука, держащая ПУХЛЫЙ КОНВЕРТ С 5000 ₽ И 1000 ₽ КУПЮРАМИ (главный акцент кадра!)
-        const envX = ax + 48;
-        const envY = ay - 92;
+        // Лямка школьного рюкзака
+        c.strokeStyle = '#090d16';
+        c.lineWidth = 11;
+        c.beginPath();
+        c.moveTo(ax - 24, ay - 142);
+        c.quadraticCurveTo(ax - 32, ay - 75, ax - 28, ay);
+        c.stroke();
 
-        // Красный фокус-круг / рамка выделения «подозрительного» конверта
-        if (p > 0.25) {
-          const pulse = 1 + 0.06 * Math.sin(t * 7);
-          c.strokeStyle = '#f43f5e';
-          c.lineWidth = 2.6;
-          c.beginPath();
-          c.arc(envX + 26, envY - 4, 52 * pulse, 0, Math.PI * 2);
-          c.stroke();
-        }
+        // Шея и голова (вполоборота, мягкий свет коридора на щеке)
+        c.fillStyle = '#c49a82';
+        c.fillRect(ax - 9, ay - 158, 18, 20);
+        const headG = c.createRadialGradient(ax + 8, ay - 182, 4, ax, ay - 178, 26);
+        headG.addColorStop(0, '#deb49b');
+        headG.addColorStop(0.7, '#9c745e');
+        headG.addColorStop(1, '#4a352a');
+        c.fillStyle = headG;
+        c.beginPath(); c.ellipse(ax, ay - 180, 21, 25, 0.08, 0, Math.PI * 2); c.fill();
 
+        // Тёмные волосы школьника
+        c.fillStyle = '#1c1917';
+        c.beginPath();
+        c.arc(ax - 2, ay - 185, 22, Math.PI * 0.92, Math.PI * 2.15);
+        c.lineTo(ax + 12, ay - 196);
+        c.closePath();
+        c.fill();
+
+        // Предплечье и кисть, держащие ПУХЛЫЙ КРАФТОВЫЙ КОНВЕРТ С КУПЮРАМИ
+        c.fillStyle = '#253247';
+        c.beginPath();
+        c.moveTo(ax + 20, ay - 102);
+        c.lineTo(ax + 72, ay - 84);
+        c.lineTo(ax + 64, ay - 56);
+        c.lineTo(ax + 12, ay - 70);
+        c.closePath();
+        c.fill();
+
+        // Конверт и реалистичный веер купюр 5000 ₽ и 1000 ₽
+        const ex = ax + 78, ey = ay - 78;
         c.save();
-        c.translate(envX + 24, envY + 6);
+        c.translate(ex, ey);
         c.rotate(-0.14);
 
-        // Купюры, торчащие веером из пухлого конверта:
-        // 1) 1000 ₽ (бирюзово-зелёная)
+        // Купюра 1000 ₽ (бирюзово-зелёная палитра)
         c.save();
-        c.translate(-8, -22);
-        c.rotate(-0.22);
-        c.fillStyle = '#0f766e';
-        rRect(c, -26, -15, 52, 30, 3); c.fill();
-        c.strokeStyle = '#99f6e4'; c.lineWidth = 1; c.stroke();
-        c.fillStyle = '#ccfbf1';
+        c.translate(-12, -26);
+        c.rotate(-0.24);
+        c.fillStyle = '#0f6a63';
+        rRect(c, -28, -16, 56, 32, 2); c.fill();
+        c.strokeStyle = '#99f6e4'; c.lineWidth = 0.9; c.stroke();
+        c.fillStyle = '#d1fae5';
         c.font = '800 10px JetBrains Mono, monospace';
         c.textAlign = 'center';
         c.fillText('1000 ₽', 0, -2);
         c.restore();
 
-        // 2) 5000 ₽ (оранжево-красная, крупно видна)
+        // Купюра 5000 ₽ (характерный красно-оранжевый цвет)
         c.save();
-        c.translate(6, -26);
-        c.rotate(0.14);
-        c.fillStyle = '#c2410c';
-        rRect(c, -28, -16, 56, 32, 3); c.fill();
-        c.strokeStyle = '#fed7aa'; c.lineWidth = 1.2; c.stroke();
+        c.translate(4, -30);
+        c.rotate(0.1);
+        c.fillStyle = '#b93815';
+        rRect(c, -30, -17, 60, 34, 2); c.fill();
+        c.strokeStyle = '#fed7aa'; c.lineWidth = 1; c.stroke();
         c.fillStyle = '#fff7ed';
         c.font = '900 11px JetBrains Mono, monospace';
         c.textAlign = 'center';
         c.fillText('5000 ₽', 0, -2);
         c.restore();
 
-        // 3) Вторая 5000 ₽ чуть правее (показываем, что конверт именно пухлый!)
+        // Вторая купюра 5000 ₽ в пачке (подчёркиваем толщину)
         c.save();
-        c.translate(16, -18);
-        c.rotate(0.32);
-        c.fillStyle = '#b91c1c';
-        rRect(c, -24, -14, 48, 28, 3); c.fill();
-        c.strokeStyle = '#fecaca'; c.lineWidth = 1; c.stroke();
-        c.fillStyle = '#ffffff';
+        c.translate(16, -21);
+        c.rotate(0.28);
+        c.fillStyle = '#9f2814';
+        rRect(c, -26, -15, 52, 30, 2); c.fill();
+        c.strokeStyle = '#fecaca'; c.lineWidth = 0.8; c.stroke();
+        c.fillStyle = '#ffedd5';
         c.font = '800 9.5px JetBrains Mono, monospace';
         c.textAlign = 'center';
         c.fillText('5000', 0, -1);
         c.restore();
 
-        // Сам пухлый крафтовый бумажный конверт
-        const envG = c.createLinearGradient(-38, -12, 38, 28);
-        envG.addColorStop(0, '#e5c9a3');
-        envG.addColorStop(1, '#c59d6d');
-        c.fillStyle = envG;
-        rRect(c, -38, -10, 76, 44, 5);
+        // Сам пухлый бумажный крафтовый конверт со складкой и тенью
+        const kraft = c.createLinearGradient(-40, -12, 40, 34);
+        kraft.addColorStop(0, '#dfc095');
+        kraft.addColorStop(0.55, '#c79e6b');
+        kraft.addColorStop(1, '#9c7344');
+        c.fillStyle = kraft;
+        rRect(c, -40, -10, 80, 46, 4);
         c.fill();
-        c.strokeStyle = '#78350f';
-        c.lineWidth = 1.4;
+        c.strokeStyle = '#6c4924';
+        c.lineWidth = 1.2;
         c.stroke();
 
-        // Тень толщины конверта
-        c.fillStyle = 'rgba(0,0,0,0.16)';
-        c.fillRect(-34, 24, 68, 5);
+        // Пальцы Артёма поверх конверта
+        c.fillStyle = '#c49a82';
+        rRect(c, -34, 4, 22, 10, 5); c.fill();
+        rRect(c, -30, 15, 19, 9, 4); c.fill();
         c.restore();
 
-        // Плашка «ФОТО С ПЕРЕМЕНЫ · 13:12» в углу снимка
-        c.fillStyle = 'rgba(0, 0, 0, 0.72)';
-        rRect(c, imgX + 10, imgY + 10, 118, 22, 6);
-        c.fill();
-        c.fillStyle = '#fb7185';
-        c.font = '800 9.5px JetBrains Mono, monospace';
-        c.textAlign = 'left';
-        c.fillText('● СНЯТО В 13:12', imgX + 18, imgY + 24.5);
+        // Красный фокус-выделитель фото-скандала (появляется мягко)
+        if (p > 0.24) {
+          const fa = easeOutCubic((p - 0.24) * 3);
+          const pulse = 1 + 0.04 * Math.sin(t * 6.5);
+          c.save();
+          c.globalAlpha = fa;
+          c.strokeStyle = '#f43f5e';
+          c.lineWidth = 2.4;
+          c.beginPath();
+          c.arc(ex + 2, ey - 8, 56 * pulse, 0, Math.PI * 2);
+          c.stroke();
+          c.restore();
+        }
 
-        c.restore(); // конец клипа фото
+        // Лёгкая фото-виньетка внутри снимка (эффект случайного кадра на камеру)
+        const pv = c.createRadialGradient(ix + iw * 0.5, iy + ih * 0.5, 45, ix + iw * 0.5, iy + ih * 0.5, 200);
+        pv.addColorStop(0, 'rgba(0,0,0,0)');
+        pv.addColorStop(1, 'rgba(0,0,0,0.44)');
+        c.fillStyle = pv;
+        c.fillRect(ix, iy, iw, ih);
 
-        // Подпись под фото (дословная цитата из истории пользователя!)
-        const capY = imgY + imgH + 26;
+        c.restore(); // конец клипа фотографии
+
+        // Подпись под фотографией
         c.textAlign = 'left';
-        c.fillStyle = '#f8fafc';
-        c.font = '600 13px Inter, sans-serif';
+        c.fillStyle = '#f1f5f9';
+        c.font = '500 12.6px Inter, sans-serif';
         drawWrappedText(
           c,
           '«Кажется, кто-то решил заранее прикупить себе первое место на завтрашней городской олимпиаде по физике…»',
-          postX + 14, capY, postW - 28, 19
+          px + 14, iy + ih + 24, cardW - 28, 18.5
         );
 
-        // Счётчики реакций и просмотров
-        const views = Math.floor(85 + Math.pow(p, 1.65) * 940);
-        const reacts = Math.floor(14 + Math.pow(p, 1.5) * 196);
-        const footY = postY + postH - 18;
+        // Живые счётчики реакций и просмотров
+        const views = Math.floor(64 + Math.pow(p, 1.8) * 1180);
+        const likes = Math.floor(12 + Math.pow(p, 1.6) * 240);
+        const footY = py + cardH - 16;
 
-        c.fillStyle = 'rgba(244, 63, 94, 0.25)';
-        rRect(c, postX + 14, footY - 17, 94, 26, 13); c.fill();
+        c.fillStyle = 'rgba(244, 63, 94, 0.22)';
+        rRect(c, px + 14, footY - 17, 84, 24, 12); c.fill();
         c.fillStyle = '#fda4af';
-        c.font = '700 12px JetBrains Mono, monospace';
-        c.fillText(`🔥 ${reacts}`, postX + 26, footY);
+        c.font = '700 11.5px JetBrains Mono, monospace';
+        c.fillText(`🔥 ${likes}`, px + 24, footY - 1);
 
-        c.fillStyle = 'rgba(56, 189, 248, 0.2)';
-        rRect(c, postX + 116, footY - 17, 74, 26, 13); c.fill();
+        c.fillStyle = 'rgba(56, 189, 248, 0.18)';
+        rRect(c, px + 104, footY - 17, 72, 24, 12); c.fill();
         c.fillStyle = '#7dd3fc';
-        c.fillText(`😱 ${Math.floor(reacts * 0.6)}`, postX + 126, footY);
+        c.fillText(`😱 ${Math.floor(likes * 0.65)}`, px + 114, footY - 1);
 
         c.fillStyle = '#94a3b8';
         c.textAlign = 'right';
-        c.fillText(`👁 ${views} · 13:15`, postX + postW - 14, footY);
+        c.fillText(`👁 ${views}`, px + cardW - 14, footY - 1);
+
+        // Реалистичный стеклянный диагональный блик на экране телефона (двигается от наклона руки)
+        const glareShift = Math.sin(t * 0.72) * 28;
+        const glare = c.createLinearGradient(-pw / 2 + glareShift, -ph / 2, pw / 2 + glareShift, ph / 2);
+        glare.addColorStop(0, 'rgba(255,255,255,0)');
+        glare.addColorStop(0.42, 'rgba(255,255,255,0.03)');
+        glare.addColorStop(0.49, 'rgba(255,255,255,0.11)');
+        glare.addColorStop(0.55, 'rgba(255,255,255,0.02)');
+        glare.addColorStop(1, 'rgba(255,255,255,0)');
+        c.fillStyle = glare;
+        c.fillRect(-pw / 2, -ph / 2, pw, ph);
 
         c.restore(); // конец клипа экрана телефона
 
-        // Всплывающие уведомления школьных чатов по бокам смартфона
-        const popups = [
-          { x: -378, y: -115, txt: 'Чат 8-Б: «Артём?! Серьёзно?!»', d: 0.34 },
-          { x: 378, y: -35, txt: 'Переслано в Родительский чат ×14', d: 0.5 },
-          { x: -368, y: 65, txt: '«Снимайте его с олимпиады!»', d: 0.68 }
+        // Реалистичные полупрозрачные push-уведомления в пространстве вокруг телефона (эффект наплыва чатов)
+        const notifs = [
+          { x: -375, y: -110, title: 'Чат 8-Б класса', body: '«Вы видели фото с Артёмом?! 😱»', delay: 0.32 },
+          { x: 375, y: -25, title: 'Родительский чат · 8-е', body: 'Переслано сообщение (×17)', delay: 0.48 },
+          { x: -365, y: 80, title: 'Школьная столовая', body: '«Он реально нёс деньги директору?»', delay: 0.66 }
         ];
-        popups.forEach(a => {
-          const ap = clamp((p - a.d) * 3.8, 0, 1);
-          if (ap <= 0) return;
+        notifs.forEach(n => {
+          const np = easeOutCubic((p - n.delay) * 3.4);
+          if (np <= 0) return;
           c.save();
-          c.globalAlpha = ap;
-          const bw = 286, bh = 44, yShift = (1 - ap) * 14;
-          c.fillStyle = 'rgba(38, 12, 24, 0.94)';
-          rRect(c, a.x - bw / 2, a.y - bh / 2 + yShift, bw, bh, 13); c.fill();
-          c.strokeStyle = 'rgba(244, 63, 94, 0.72)'; c.lineWidth = 1.5; c.stroke();
-          c.fillStyle = '#ffe4e6';
-          c.font = '600 13px Inter, sans-serif';
-          c.textAlign = 'center';
-          c.fillText(a.txt, a.x, a.y + 5 + yShift);
+          c.globalAlpha = np * 0.94;
+          const nw = 286, nh = 60;
+          const dy = (1 - np) * 18;
+          c.fillStyle = 'rgba(15, 21, 34, 0.88)';
+          rRect(c, n.x - nw / 2, n.y - nh / 2 + dy, nw, nh, 14);
+          c.fill();
+          c.strokeStyle = 'rgba(244, 63, 94, 0.45)';
+          c.lineWidth = 1.2;
+          c.stroke();
+
+          c.textAlign = 'left';
+          c.fillStyle = '#fda4af';
+          c.font = '700 11.5px Inter, sans-serif';
+          c.fillText(n.title, n.x - nw / 2 + 16, n.y - 8 + dy);
+          c.fillStyle = '#f1f5f9';
+          c.font = '500 12.5px Inter, sans-serif';
+          c.fillText(n.body, n.x - nw / 2 + 16, n.y + 13 + dy);
           c.restore();
         });
 
+        c.restore(); // конец translate(640, 326)
         c.restore();
       }
 
-      /* -----------------------------------------------------------------------
-         СЦЕНА 3: ВИРУСНАЯ СЕТЬ — СЛУХ ЗАХВАТЫВАЕТ ШКОЛУ ЗА МИНУТЫ
-         ----------------------------------------------------------------------- */
-      function drawSceneViralSchool(c, p, t) {
-        const bg = c.createRadialGradient(640, 315, 40, 640, 360, 820);
-        bg.addColorStop(0, '#221226');
-        bg.addColorStop(0.55, '#090e1c');
-        bg.addColorStop(1, '#04060d');
+      /* =======================================================================
+         СЦЕНА 3: ЦИФРОВОЙ ПОЖАР — ЭКРАНЫ В ПОЛУМРАКЕ СТОЛОВОЙ И ЧАТАХ (ГРИП + СВЕТОВЫЕ ПОТОКИ)
+         (Ощущение живой многослойной съёмки: десятки светящихся телефонов на
+          разной глубине резкости, летящие репосты, нарастающий багровый жар)
+         ======================================================================= */
+      function drawScene3_ViralStorm(c, p, t) {
+        c.save();
+        applyCameraBreath(c, t, 1.0, 1.02 + p * 0.06, Math.sin(p * Math.PI) * 14, 0);
+
+        // Фон переходит от холодного света экранов к тревожному огненно-багровому
+        const bg = c.createRadialGradient(640, 310, 40, 640, 350, 840);
+        bg.addColorStop(0, `rgba(${Math.round(lerp(36, 128, p))}, ${Math.round(lerp(22, 24, p))}, ${Math.round(lerp(56, 38, p))}, 1)`);
+        bg.addColorStop(0.55, '#0b0e18');
+        bg.addColorStop(1, '#03050a');
         c.fillStyle = bg;
         c.fillRect(0, 0, VW, VH);
 
-        // Расходящиеся ударные волны
-        for (let k = 0; k < 3; k++) {
-          const rp = (p * 1.4 + k * 0.33) % 1;
-          const rad = 40 + rp * 490;
+        drawBokehLayer(c, t, '255, 107, 43', '244, 63, 94', 0.22);
+
+        // Дальний и средний планы: светящиеся смартфоны в руках школьников по всей школе
+        const phones = [
+          { x: 185, y: 245, s: 0.52, tilt: -0.14, label: '8-А ЧАТ', msg: '«Серьёзно?! Это Артём?»', d: 0.08 },
+          { x: 1095, y: 235, s: 0.54, tilt: 0.13, label: 'РОДИТЕЛИ', msg: '«Нужно звонить завучу!»', d: 0.18 },
+          { x: 240, y: 452, s: 0.68, tilt: 0.09, label: 'СТОЛОВАЯ', msg: '«Глянь, что в Подслушано!»', d: 0.28 },
+          { x: 1035, y: 455, s: 0.7, tilt: -0.1, label: '9-Е КЛАССЫ', msg: '«Купил олимпиаду по физике»', d: 0.38 },
+          { x: 430, y: 165, s: 0.44, tilt: -0.07, label: 'ЧАТ 8-В', msg: 'Переслано ×24', d: 0.46 },
+          { x: 860, y: 165, s: 0.45, tilt: 0.08, label: 'УЧИТЕЛЬСКАЯ', msg: '«Уже обсуждают все…»', d: 0.56 }
+        ];
+
+        // Тонкие оптические световые дуги распространения репостов из центра
+        phones.forEach((ph, idx) => {
+          const prog = easeOutCubic((p - ph.d) * 2.6);
+          if (prog <= 0) return;
+
+          const mx = (640 + ph.x) * 0.5;
+          const my = (315 + ph.y) * 0.5 - 55;
+
+          c.save();
+          c.strokeStyle = `rgba(255, 118, 56, ${(0.18 + prog * 0.45).toFixed(3)})`;
+          c.lineWidth = 2;
           c.beginPath();
-          c.ellipse(640, 315, rad, rad * 0.56, 0, 0, Math.PI * 2);
-          c.strokeStyle = `rgba(255, 107, 43, ${(1 - rp) * 0.44})`;
-          c.lineWidth = 2.5;
-          c.stroke();
-        }
-
-        const root = schoolViralNodes[0];
-
-        // Дуги заражения от «Подслушано» к школьным точкам
-        for (let i = 1; i < schoolViralNodes.length; i++) {
-          const n = schoolViralNodes[i];
-          const prog = clamp((p - n.delay) * 2.8, 0, 1);
-          if (prog <= 0) continue;
-
-          const midX = (root.x + n.x) * 0.5;
-          const midY = (root.y + n.y) * 0.5 - 44;
-
-          c.beginPath();
-          c.moveTo(root.x, root.y);
-          c.quadraticCurveTo(midX, midY, n.x, n.y);
-          c.strokeStyle = `rgba(255, 107, 43, ${0.24 + prog * 0.52})`;
-          c.lineWidth = 2.5;
+          c.moveTo(640, 315);
+          c.quadraticCurveTo(mx, my, ph.x, ph.y);
           c.stroke();
 
-          const u = (t * 0.88 + i * 0.21) % 1;
-          const px = (1 - u) * (1 - u) * root.x + 2 * (1 - u) * u * midX + u * u * n.x;
-          const py = (1 - u) * (1 - u) * root.y + 2 * (1 - u) * u * midY + u * u * n.y;
-          c.fillStyle = '#fde047';
-          c.beginPath(); c.arc(px, py, 5, 0, Math.PI * 2); c.fill();
-        }
-
-        schoolViralNodes.forEach(n => {
-          const lit = p >= n.delay;
-          const r = n.primary ? 28 : 16;
-          if (lit) {
-            const g = c.createRadialGradient(n.x, n.y, 2, n.x, n.y, r * 3.1);
-            g.addColorStop(0, n.primary ? 'rgba(244, 63, 94, 0.88)' : 'rgba(255, 107, 43, 0.68)');
-            g.addColorStop(1, 'rgba(255, 107, 43, 0)');
-            c.fillStyle = g;
-            c.beginPath(); c.arc(n.x, n.y, r * 3.1, 0, Math.PI * 2); c.fill();
+          // Летящие искры-репосты вдоль траектории
+          for (let k = 0; k < 2; k++) {
+            const u = (t * 0.75 + idx * 0.19 + k * 0.5) % 1;
+            const px = (1 - u) * (1 - u) * 640 + 2 * (1 - u) * u * mx + u * u * ph.x;
+            const py = (1 - u) * (1 - u) * 315 + 2 * (1 - u) * u * my + u * u * ph.y;
+            const sg = c.createRadialGradient(px, py, 1, px, py, 14);
+            sg.addColorStop(0, 'rgba(255, 240, 195, 0.95)');
+            sg.addColorStop(0.5, 'rgba(255, 107, 43, 0.55)');
+            sg.addColorStop(1, 'rgba(255, 107, 43, 0)');
+            c.fillStyle = sg;
+            c.beginPath(); c.arc(px, py, 14, 0, Math.PI * 2); c.fill();
           }
+          c.restore();
 
-          c.beginPath(); c.arc(n.x, n.y, r, 0, Math.PI * 2);
-          c.fillStyle = lit ? (n.primary ? '#f43f5e' : '#ff6b2b') : '#1e293b';
+          // Отрисовка удалённого экрана смартфона с ореолом света
+          c.save();
+          c.translate(ph.x, ph.y);
+          c.rotate(ph.tilt);
+          c.scale(ph.s * (0.85 + 0.15 * prog), ph.s * (0.85 + 0.15 * prog));
+          c.globalAlpha = prog;
+
+          const glow = c.createRadialGradient(0, 0, 20, 0, 0, 185);
+          glow.addColorStop(0, 'rgba(244, 63, 94, 0.42)');
+          glow.addColorStop(1, 'rgba(244, 63, 94, 0)');
+          c.fillStyle = glow;
+          c.beginPath(); c.arc(0, 0, 185, 0, Math.PI * 2); c.fill();
+
+          c.fillStyle = '#090e1a';
+          rRect(c, -125, -76, 250, 152, 22);
           c.fill();
-          c.strokeStyle = lit ? '#ffffff' : 'rgba(148,163,184,0.38)';
-          c.lineWidth = 2; c.stroke();
+          c.strokeStyle = 'rgba(255, 140, 88, 0.55)';
+          c.lineWidth = 2;
+          c.stroke();
 
-          if (lit) {
-            c.font = n.primary ? '800 14px JetBrains Mono, monospace' : '700 12px JetBrains Mono, monospace';
-            const tw = c.measureText(n.label).width + 22;
-            c.fillStyle = 'rgba(7, 11, 20, 0.88)';
-            rRect(c, n.x - tw / 2, n.y - r - 32, tw, 25, 8); c.fill();
-            c.fillStyle = '#ffffff';
-            c.textAlign = 'center';
-            c.fillText(n.label, n.x, n.y - r - 15);
-          }
+          c.textAlign = 'left';
+          c.fillStyle = '#fb7185';
+          c.font = '800 15px JetBrains Mono, monospace';
+          c.fillText(`● ${ph.label}`, -102, -38);
+
+          c.fillStyle = '#f8fafc';
+          c.font = '600 18px Inter, sans-serif';
+          c.fillText(ph.msg, -102, 2);
+
+          c.fillStyle = '#94a3b8';
+          c.font = '600 13px JetBrains Mono, monospace';
+          const cnt = Math.floor(15 + p * (90 + idx * 34));
+          c.fillText(`↪ Репостов: ${cnt}`, -102, 42);
+          c.restore();
         });
 
-        // Плашка нарастающей цитаты сверху
-        const quoteA = clamp(p * 3, 0, 1);
+        // ЦЕНТРАЛЬНЫЙ СТЕКЛЯННЫЙ КАДР-ЦИТАТА (фокус кинокамеры)
+        const cw = 490, ch = 205;
         c.save();
-        c.globalAlpha = quoteA;
-        c.fillStyle = 'rgba(30, 10, 22, 0.88)';
-        rRect(c, 220, 32, 840, 48, 12);
+        c.translate(640, 315);
+
+        const cGlow = c.createRadialGradient(0, 0, 30, 0, 0, 290);
+        cGlow.addColorStop(0, 'rgba(244, 63, 94, 0.36)');
+        cGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        c.fillStyle = cGlow;
+        c.beginPath(); c.arc(0, 0, 290, 0, Math.PI * 2); c.fill();
+
+        c.fillStyle = 'rgba(10, 14, 24, 0.92)';
+        rRect(c, -cw / 2, -ch / 2, cw, ch, 20);
         c.fill();
-        c.strokeStyle = 'rgba(244, 63, 94, 0.6)';
-        c.lineWidth = 1.5;
+        c.strokeStyle = 'rgba(244, 63, 94, 0.65)';
+        c.lineWidth = 1.8;
         c.stroke();
-        c.fillStyle = '#ffe4e6';
-        c.font = '700 15.5px Inter, sans-serif';
+
         c.textAlign = 'center';
-        c.fillText('«Прикупить себе первое место на завтрашней олимпиаде по физике…»', 640, 61);
+        c.fillStyle = '#fb7185';
+        c.font = '800 12.5px JetBrains Mono, monospace';
+        c.fillText('ПОДСЛУШАНО · ВИРУСНЫЙ ОХВАТ', 0, -64);
+
+        c.fillStyle = '#ffffff';
+        c.font = 'italic 600 19px Georgia, serif';
+        drawWrappedText(
+          c,
+          '«Кажется, кто-то решил заранее прикупить себе первое место на завтрашней городской олимпиаде по физике…»',
+          0, -24, cw - 56, 27
+        );
+
+        const totalReposts = Math.floor(28 + Math.pow(p, 1.9) * 1420);
+        c.fillStyle = '#ff9259';
+        c.font = '800 15px JetBrains Mono, monospace';
+        c.fillText(`РЕПОСТЫ В ШКОЛЬНЫХ ЧАТАХ: ${totalReposts}`, 0, 74);
+
         c.restore();
 
-        drawDust(c, t, '255, 107, 43', 0.5);
+        drawAnamorphicFlare(c, 640, 212, 460, '244, 63, 94', 0.32);
+        drawVolumetricDust(c, t, '255, 134, 78', 0.55);
+        c.restore();
       }
 
-      /* -----------------------------------------------------------------------
-         СЦЕНА 4: ШКОЛЬНЫЙ КОРИДОР — ШЁПОТ, ШКАФЧИКИ И СВЕТЯЩИЕСЯ ЭКРАНЫ
-         ----------------------------------------------------------------------- */
-      function drawSceneCorridor(c, p, t) {
-        const cx = 640 + Math.sin(t * 1.2) * 9;
-        const cy = 320 + Math.sin(t * 2.4) * 3.5;
+      /* =======================================================================
+         СЦЕНА 4: СТЕДИКАМ ПО ШКОЛЬНОМУ КОРИДОРУ — РЕАЛЬНЫЕ ОТРАЖЕНИЯ НА ПОЛУ И ШЁПОТ
+         (Кинематографичный проезд камеры вперёд: люминесцентные лампы отражаются
+          в линолеуме, одноклассники оборачиваются с телефонами, одинокий силуэт
+          Артёма в контровом свете в конце коридора)
+         ======================================================================= */
+      function drawScene4_HallwaySteadicam(c, p, t) {
+        c.save();
+        // Плавная ходьба камеры вперёд по коридору (steadicam footsteps sway)
+        const walkY = Math.sin(t * 2.8) * 3.4;
+        const walkX = Math.sin(t * 1.4) * 5.2;
+        const vx = 640 + walkX;
+        const vy = 326 + walkY;
 
-        const bg = c.createRadialGradient(cx, cy - 10, 16, cx, cy, 750);
-        bg.addColorStop(0, '#1e2e4d');
-        bg.addColorStop(0.26, '#111b31');
-        bg.addColorStop(0.6, '#090f1d');
+        // Глубокий прохладный свет коридора (цвет триллера — синий/сталь + тёплая дверца вдали)
+        const bg = c.createRadialGradient(vx, vy, 12, vx, vy, 780);
+        bg.addColorStop(0, '#364d6e');
+        bg.addColorStop(0.22, '#182438');
+        bg.addColorStop(0.55, '#0c1220');
         bg.addColorStop(1, '#04070e');
         c.fillStyle = bg;
         c.fillRect(0, 0, VW, VH);
 
-        // Пол коридора
-        const floorG = c.createLinearGradient(0, cy, 0, VH);
-        floorG.addColorStop(0, 'rgba(20, 32, 56, 0.16)');
-        floorG.addColorStop(0.5, 'rgba(13, 21, 38, 0.8)');
-        floorG.addColorStop(1, 'rgba(6, 10, 19, 0.96)');
+        // Зеркальный школьный пол из линолеума с градиентом отражения
+        const floorG = c.createLinearGradient(0, vy, 0, VH);
+        floorG.addColorStop(0, '#19253a');
+        floorG.addColorStop(0.45, '#101829');
+        floorG.addColorStop(1, '#060a13');
         c.fillStyle = floorG;
         c.beginPath();
-        c.moveTo(cx, cy); c.lineTo(0, VH); c.lineTo(VW, VH);
-        c.closePath(); c.fill();
+        c.moveTo(vx, vy); c.lineTo(-80, VH); c.lineTo(VW + 80, VH);
+        c.closePath();
+        c.fill();
 
-        // Перспективные пролёты коридора со светильниками
-        const depthSteps = 11;
-        for (let i = depthSteps; i >= 1; i--) {
-          const z = i - ((p * 2.1) % 1);
-          const sc = 1 / Math.max(0.36, z * 0.44);
-          const rw = 420 * sc;
-          const rh = 235 * sc;
-          const alpha = clamp((depthSteps - z) * 0.22, 0, 1) * clamp((z - 0.35) * 0.65, 0, 1) * 0.72;
+        // Световая дорожка отражения на полу
+        const refl = c.createLinearGradient(0, vy, 0, VH);
+        refl.addColorStop(0, 'rgba(186, 230, 253, 0.34)');
+        refl.addColorStop(0.55, 'rgba(125, 211, 252, 0.1)');
+        refl.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        c.fillStyle = refl;
+        c.beginPath();
+        c.moveTo(vx - 32, vy); c.lineTo(vx + 32, vy);
+        c.lineTo(vx + 220, VH); c.lineTo(vx - 220, VH);
+        c.closePath();
+        c.fill();
 
-          c.strokeStyle = `rgba(148, 163, 184, ${(alpha * 0.24).toFixed(3)})`;
-          c.lineWidth = Math.max(1, 2.2 * sc * 0.45);
-          rRect(c, cx - rw, cy - rh, rw * 2, rh * 2, Math.min(26, 16 * sc));
-          c.stroke();
+        // Перспективные пролёты стен, дверей классов и потолочных ламп (+ отражения ламп на полу!)
+        const steps = 11;
+        for (let i = steps; i >= 1; i--) {
+          const z = i - ((p * 2.4) % 1);
+          const sc = 1 / Math.max(0.34, z * 0.45);
+          const rw = 435 * sc;
+          const rh = 240 * sc;
+          const a = clamp((steps - z) * 0.25, 0, 1) * clamp((z - 0.32) * 0.7, 0, 1);
 
-          c.fillStyle = `rgba(186, 230, 253, ${(alpha * 0.52).toFixed(3)})`;
-          rRect(c, cx - rw * 0.28, cy - rh + 5, rw * 0.56, Math.max(2, 4.5 * sc * 0.48), 3);
+          // Вертикальные проёмы дверей и колонн
+          c.strokeStyle = `rgba(148, 163, 184, ${(a * 0.2).toFixed(3)})`;
+          c.lineWidth = Math.max(1, 2.4 * sc * 0.45);
+          c.strokeRect(vx - rw, vy - rh, rw * 2, rh * 2);
+
+          // Потолочная люминесцентная лампа (с лёгким живым мерцанием)
+          const flick = (i === 4 && Math.sin(t * 27) > 0.88) ? 0.4 : 1;
+          const lw = rw * 0.52;
+          const lh = Math.max(2.5, 5.5 * sc * 0.48);
+          c.fillStyle = `rgba(214, 240, 255, ${(a * 0.75 * flick).toFixed(3)})`;
+          rRect(c, vx - lw * 0.5, vy - rh + 7, lw, lh, 3);
+          c.fill();
+
+          // Отражение этой же лампы на глянцевом полу коридора!
+          c.fillStyle = `rgba(186, 230, 253, ${(a * 0.22 * flick).toFixed(3)})`;
+          rRect(c, vx - lw * 0.48, vy + rh - 10, lw * 0.96, lh * 1.4, 3);
           c.fill();
         }
 
-        // Тонкие линии перспективы
-        c.strokeStyle = 'rgba(148, 163, 184, 0.1)';
-        c.lineWidth = 1.2;
-        [[0, 0], [VW, 0], [0, VH], [VW, VH], [VW * 0.26, VH], [VW * 0.74, VH]].forEach(([ex, ey]) => {
-          c.beginPath(); c.moveTo(cx, cy); c.lineTo(ex, ey); c.stroke();
-        });
+        // Одинокий силуэт Артёма в конце коридора в контровом свете окна
+        const artSc = 0.64 + p * 0.24;
+        const artY = vy + 66 * artSc;
+        const backGlow = c.createRadialGradient(vx, vy - 6, 8, vx, vy, 130 * artSc);
+        backGlow.addColorStop(0, 'rgba(224, 242, 254, 0.55)');
+        backGlow.addColorStop(0.6, 'rgba(125, 211, 252, 0.14)');
+        backGlow.addColorStop(1, 'rgba(0,0,0,0)');
+        c.fillStyle = backGlow;
+        c.beginPath(); c.arc(vx, vy, 130 * artSc, 0, Math.PI * 2); c.fill();
 
-        // Школьники-силуэты со смартфонами и волнами шёпота вдоль стен
-        const figs = [
-          { side: -1, dist: 1.42, glow: '#f43f5e', whisper: '«Видели конверт у директора?»' },
-          { side: 1, dist: 1.85, glow: '#ff6b2b', whisper: '«Точно купил олимпиаду…»' },
-          { side: -1, dist: 2.48, glow: '#38bdf8', whisper: '«Его сейчас снимут!»' },
-          { side: 1, dist: 2.98, glow: '#f43f5e', whisper: '' }
+        c.fillStyle = '#070b14';
+        c.beginPath(); c.ellipse(vx, artY - 76 * artSc, 10 * artSc, 12.5 * artSc, 0, 0, Math.PI * 2); c.fill();
+        c.beginPath();
+        c.moveTo(vx - 19 * artSc, artY - 60 * artSc);
+        c.quadraticCurveTo(vx, artY - 66 * artSc, vx + 19 * artSc, artY - 60 * artSc);
+        c.lineTo(vx + 22 * artSc, artY);
+        c.lineTo(vx - 22 * artSc, artY);
+        c.closePath();
+        c.fill();
+
+        // Отражение силуэта Артёма на полу
+        c.fillStyle = 'rgba(5, 9, 17, 0.45)';
+        c.beginPath(); c.ellipse(vx, artY + 26 * artSc, 18 * artSc, 28 * artSc, 0, 0, Math.PI * 2); c.fill();
+
+        // Одноклассники вдоль стен коридора — лица подсвечены экранами телефонов, шёпот
+        const crowd = [
+          { side: -1, dist: 1.38, glow: '#38bdf8', quote: '«Это реально он с конвертом?»', delay: 0.08 },
+          { side: 1, dist: 1.72, glow: '#f43f5e', quote: '«Купил олимпиаду, сто процентов…»', delay: 0.24 },
+          { side: -1, dist: 2.28, glow: '#ff6b2b', quote: '«Даже в учительской уже знают»', delay: 0.44 },
+          { side: 1, dist: 2.75, glow: '#38bdf8', quote: '', delay: 0.6 }
         ];
 
-        figs.forEach((f, idx) => {
-          const z = Math.max(0.76, f.dist - p * 0.52);
+        crowd.forEach((f, idx) => {
+          const z = Math.max(0.74, f.dist - p * 0.56);
           const sc = 1 / z;
-          const sx = cx + f.side * 285 * sc;
-          const by = cy + 255 * sc;
-          const hf = 220 * sc;
+          const sx = vx + f.side * 280 * sc;
+          const by = vy + 245 * sc;
+          const hf = 225 * sc;
 
-          c.fillStyle = 'rgba(6, 9, 18, 0.95)';
-          c.beginPath(); c.ellipse(sx, by - hf * 0.88, 18 * sc, 22 * sc, 0, 0, Math.PI * 2); c.fill();
+          // Тёмный силуэт подростка
+          c.fillStyle = '#050810';
+          c.beginPath(); c.ellipse(sx, by - hf * 0.88, 18 * sc, 23 * sc, 0, 0, Math.PI * 2); c.fill();
           c.beginPath();
-          c.moveTo(sx - 30 * sc, by - hf * 0.72);
-          c.quadraticCurveTo(sx, by - hf * 0.78, sx + 30 * sc, by - hf * 0.72);
-          c.lineTo(sx + 36 * sc, by); c.lineTo(sx - 36 * sc, by);
-          c.closePath(); c.fill();
+          c.moveTo(sx - 32 * sc, by - hf * 0.72);
+          c.quadraticCurveTo(sx, by - hf * 0.78, sx + 32 * sc, by - hf * 0.72);
+          c.lineTo(sx + 38 * sc, by);
+          c.lineTo(sx - 38 * sc, by);
+          c.closePath();
+          c.fill();
 
+          // Реалистичный контровой свет смартфона на лице и плече
           const px = sx - f.side * 24 * sc;
-          const py = by - hf * 0.56;
-          const g = c.createRadialGradient(px, py, 2, px, py, 48 * sc);
-          g.addColorStop(0, f.glow);
-          g.addColorStop(1, 'rgba(0,0,0,0)');
-          c.fillStyle = g;
-          c.beginPath(); c.arc(px, py, 48 * sc, 0, Math.PI * 2); c.fill();
+          const py = by - hf * 0.58;
+          const sg = c.createRadialGradient(px, py, 2, px, py, 56 * sc);
+          sg.addColorStop(0, f.glow);
+          sg.addColorStop(0.35, `${f.glow}55`);
+          sg.addColorStop(1, 'rgba(0,0,0,0)');
+          c.fillStyle = sg;
+          c.beginPath(); c.arc(px, py, 56 * sc, 0, Math.PI * 2); c.fill();
 
-          const wp = (t * 0.62 + idx * 0.27) % 1;
-          c.beginPath();
-          c.arc(sx, by - hf * 0.84, (20 + wp * 74) * sc, 0, Math.PI * 2);
-          c.strokeStyle = `rgba(255, 134, 72, ${(1 - wp) * 0.38})`;
-          c.lineWidth = 1.6;
-          c.stroke();
-
-          if (f.whisper && p > idx * 0.18 + 0.08) {
-            const wa = clamp((p - idx * 0.18 - 0.08) * 3, 0, 0.92);
+          // Полупрозрачная волна шёпота в воздухе
+          if (f.quote && p > f.delay) {
+            const wa = easeOutCubic((p - f.delay) * 2.8) * 0.88;
             c.save();
             c.globalAlpha = wa;
-            c.font = '600 13px Inter, sans-serif';
-            const tw = c.measureText(f.whisper).width + 24;
-            const bx = clamp(sx - f.side * 42, 160, VW - 160);
-            const wy = clamp(by - hf * 1.12, 76, 480);
-            c.fillStyle = 'rgba(15, 23, 42, 0.9)';
-            rRect(c, bx - tw / 2, wy - 16, tw, 30, 10); c.fill();
-            c.strokeStyle = 'rgba(244, 63, 94, 0.55)'; c.lineWidth = 1.2; c.stroke();
-            c.fillStyle = '#ffe4e6';
+            c.font = 'italic 500 14px Georgia, serif';
+            const tw = c.measureText(f.quote).width + 28;
+            const bx = clamp(sx - f.side * 46, 175, VW - 175);
+            const wy = clamp(by - hf * 1.12 - (p - f.delay) * 14, 92, 470);
+            c.fillStyle = 'rgba(10, 15, 28, 0.78)';
+            rRect(c, bx - tw / 2, wy - 17, tw, 32, 9);
+            c.fill();
+            c.strokeStyle = 'rgba(244, 63, 94, 0.4)';
+            c.lineWidth = 1;
+            c.stroke();
+            c.fillStyle = '#e2e8f0';
             c.textAlign = 'center';
-            c.fillText(f.whisper, bx, wy + 3);
+            c.fillText(f.quote, bx, wy + 4);
             c.restore();
           }
         });
 
-        drawDust(c, t, '255, 134, 78', 0.42);
+        drawAnamorphicFlare(c, vx, vy - 55, 420, '147, 197, 253', 0.22);
+        drawVolumetricDust(c, t, '196, 224, 255', 0.38);
+        c.restore();
       }
 
-      /* -----------------------------------------------------------------------
-         СЦЕНА 5: ПРОТОКОЛ ДОПУСКА НА ОЛИМПИАДУ ПО ФИЗИКЕ И ДЕДЛАЙН 17:00
-         ----------------------------------------------------------------------- */
-      function drawSceneOlympiadDeadline(c, p, t) {
-        const bg = c.createRadialGradient(540, 315, 40, 640, 360, 820);
-        bg.addColorStop(0, '#2a1c22');
-        bg.addColorStop(0.55, '#121726');
-        bg.addColorStop(1, '#060912');
-        c.fillStyle = bg;
+      /* =======================================================================
+         СЦЕНА 5: МАКРО-СТОЛ В КАБИНЕТЕ — ПРОТОКОЛ ОЛИМПИАДЫ, ШТАМП И ЧАСЫ 17:00
+         (Нуарный тёплый свет настольной лампы, текстура дерева и бумаги, тяжёлый
+          удар красной печати с микровстряской камеры, тикающий хронометр)
+         ======================================================================= */
+      function drawScene5_ProtocolDesk(c, p, t) {
+        c.save();
+        // Микровстряска камеры ровно в момент удара красного штампа (p ~ 0.16)
+        const impactDelta = Math.abs(p - 0.16);
+        const impactShake = impactDelta < 0.035 ? (1 - impactDelta / 0.035) * Math.sin(t * 95) * 7 : 0;
+        applyCameraBreath(c, t, 0.65, 1.0 + p * 0.055, impactShake, impactShake * 0.6);
+
+        // Тёмный полированный деревянный стол директора / оргкомитета
+        const desk = c.createRadialGradient(540, 260, 40, 640, 350, 820);
+        desk.addColorStop(0, '#3a2a20');
+        desk.addColorStop(0.45, '#1f1714');
+        desk.addColorStop(1, '#09080a');
+        c.fillStyle = desk;
         c.fillRect(0, 0, VW, VH);
 
-        // Официальный лист «Протокол допуска на городскую олимпиаду по физике»
+        // Тонкая древесная фактура стола
+        c.strokeStyle = 'rgba(255, 220, 185, 0.035)';
+        c.lineWidth = 1.4;
+        for (let y = 40; y < VH; y += 18) {
+          c.beginPath();
+          c.moveTo(0, y);
+          c.bezierCurveTo(400, y + Math.sin(y) * 6, 880, y - Math.cos(y) * 6, VW, y);
+          c.stroke();
+        }
+
+        // Мягкое пятно тёплой настольной лампы сверху слева
+        const lampSpot = c.createRadialGradient(420, 240, 20, 460, 300, 560);
+        lampSpot.addColorStop(0, 'rgba(255, 224, 168, 0.25)');
+        lampSpot.addColorStop(0.55, 'rgba(255, 186, 110, 0.07)');
+        lampSpot.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        c.fillStyle = lampSpot;
+        c.fillRect(0, 0, VW, VH);
+
+        // ОФИЦИАЛЬНЫЙ БУМАЖНЫЙ ЛИСТ ПРОТОКОЛА ДОПУСКА (слева)
         c.save();
-        c.translate(445, 318);
-        c.rotate(-0.04 + p * 0.015);
+        c.translate(458, 326);
+        c.rotate(-0.045 + p * 0.012);
 
-        c.fillStyle = 'rgba(0,0,0,0.5)';
-        rRect(c, -214, -238, 444, 476, 10);
+        // Падающая мягкая тень листа на дерево
+        c.fillStyle = 'rgba(0, 0, 0, 0.56)';
+        rRect(c, -212, -228, 444, 464, 5);
         c.fill();
 
-        const paper = c.createLinearGradient(-222, -244, 222, 234);
-        paper.addColorStop(0, '#f8f6f0');
-        paper.addColorStop(1, '#e4ddd1');
+        // Нижний второй лист папки (глубина)
+        c.save();
+        c.rotate(0.032);
+        c.fillStyle = '#d6cfc2';
+        rRect(c, -218, -234, 444, 464, 4);
+        c.fill();
+        c.restore();
+
+        // Верхний документ с тёплой фактурой офсетной бумаги
+        const paper = c.createLinearGradient(-222, -238, 222, 226);
+        paper.addColorStop(0, '#faf7f0');
+        paper.addColorStop(0.6, '#eee7d9');
+        paper.addColorStop(1, '#ddd4c3');
         c.fillStyle = paper;
-        rRect(c, -222, -244, 444, 476, 8);
+        rRect(c, -222, -238, 444, 464, 4);
         c.fill();
 
-        const ix = -184, iw = 368;
+        const ix = -182, iw = 364;
         c.textAlign = 'left';
         c.fillStyle = '#0f172a';
-        c.font = '900 15px Inter, sans-serif';
-        c.fillText('ГОРОДСКАЯ ОЛИМПИАДА ПО ФИЗИКЕ', ix, -192);
+        c.font = '800 14.5px Georgia, serif';
+        c.fillText('ГОРОДСКАЯ ОЛИМПИАДА ПО ФИЗИКЕ', ix, -186);
 
-        c.fillStyle = '#64748b';
-        c.font = '700 11px JetBrains Mono, monospace';
-        c.fillText('ПРОТОКОЛ ДОПУСКА УЧАСТНИКА · 8 КЛАСС', ix, -170);
+        c.fillStyle = '#475569';
+        c.font = '700 10.5px JetBrains Mono, monospace';
+        c.fillText('ПРОТОКОЛ ДОПУСКА № 08-41 · ОФИЦИАЛЬНО', ix, -164);
 
-        c.fillStyle = '#cbd5e1';
-        c.fillRect(ix, -154, iw, 1.8);
+        c.fillStyle = '#94a3b8';
+        c.fillRect(ix, -148, iw, 1.5);
 
         c.fillStyle = '#1e293b';
         c.font = '700 13.5px Inter, sans-serif';
-        c.fillText('Участник: Артём (параллельный 8 класс)', ix, -120);
-        c.fillStyle = '#475569';
-        c.font = '600 12.5px Inter, sans-serif';
-        c.fillText('Дата проведения: ЗАВТРА, 09:00', ix, -94);
-        c.fillText('Статус допуска: Ожидает утверждения до 17:00', ix, -68);
+        c.fillText('Участник: Артём (параллельный 8 класс)', ix, -114);
+        c.fillStyle = '#334155';
+        c.font = '500 12.5px Inter, sans-serif';
+        c.fillText('Дата проведения: ЗАВТРА, 09:00', ix, -88);
+        c.fillText('Крайний срок утверждения: СЕГОДНЯ ДО 17:00', ix, -62);
 
         for (let i = 0; i < 5; i++) {
-          c.fillStyle = 'rgba(51, 65, 85, 0.28)';
-          c.fillRect(ix, -34 + i * 22, i === 4 ? 230 : iw, 5);
+          c.fillStyle = 'rgba(30, 41, 59, 0.22)';
+          c.fillRect(ix, -28 + i * 21, i === 4 ? 225 : iw, 4.5);
         }
 
-        // Красный тревожный штамп «УГРОЗА СНЯТИЯ» опускается на документ
-        const stampP = clamp((p - 0.08) * 3.6, 0, 1);
+        // Место для подписи внизу документа
+        c.fillStyle = '#64748b';
+        c.font = '600 10.5px JetBrains Mono, monospace';
+        c.fillText('Председатель оргкомитета: _______________', ix, 186);
+
+        // КРАСНЫЙ РЕЗИНОВЫЙ ШТАМП «УГРОЗА СНЯТИЯ» (появляется резко с живыми чернилами)
+        const stampP = easeOutCubic((p - 0.12) * 5.2);
         if (stampP > 0) {
           c.save();
-          c.translate(0, 102);
-          c.rotate(-0.14);
-          const sc = 1.38 - 0.38 * stampP;
+          c.translate(6, 92);
+          c.rotate(-0.15);
+          const sc = 1.48 - 0.48 * stampP;
           c.scale(sc, sc);
-          c.globalAlpha = stampP;
-          c.strokeStyle = '#be123c';
-          c.lineWidth = 4;
-          rRect(c, -152, -34, 304, 68, 8);
+          c.globalAlpha = stampP * 0.9;
+
+          c.strokeStyle = '#b91c1c';
+          c.lineWidth = 4.2;
+          rRect(c, -158, -38, 316, 76, 6);
           c.stroke();
-          c.fillStyle = 'rgba(225, 29, 72, 0.12)';
+          c.lineWidth = 1.4;
+          rRect(c, -150, -30, 300, 60, 4);
+          c.stroke();
+
+          c.fillStyle = 'rgba(185, 28, 28, 0.09)';
+          rRect(c, -158, -38, 316, 76, 6);
           c.fill();
-          c.fillStyle = '#be123c';
+
+          c.fillStyle = '#991b1b';
           c.textAlign = 'center';
-          c.font = '900 19px JetBrains Mono, monospace';
+          c.font = '900 18.5px JetBrains Mono, monospace';
           c.fillText('НА ПРОВЕРКЕ · УГРОЗА', 0, -4);
-          c.font = '800 13px JetBrains Mono, monospace';
-          c.fillText('ОТСТРАНЕНИЯ ОТ ОЛИМПИАДЫ', 0, 18);
+          c.font = '800 12.5px JetBrains Mono, monospace';
+          c.fillText('СНЯТИЯ С ОЛИМПИАДЫ', 0, 18);
           c.restore();
         }
 
+        // Авторучка, лежащая на краю документа
+        c.save();
+        c.translate(168, 128);
+        c.rotate(0.42);
+        c.fillStyle = 'rgba(0,0,0,0.34)';
+        rRect(c, -4, -92, 11, 186, 5); c.fill();
+        const penG = c.createLinearGradient(-6, 0, 6, 0);
+        penG.addColorStop(0, '#0f172a');
+        penG.addColorStop(0.5, '#334155');
+        penG.addColorStop(1, '#020617');
+        c.fillStyle = penG;
+        rRect(c, -6, -96, 11, 180, 5); c.fill();
+        c.fillStyle = '#d4af37';
+        c.fillRect(-6, -12, 11, 6);
         c.restore();
 
-        // Крупные часы справа: 13:15 → ДЕДЛАЙН 17:00
-        const cx = 928, cy = 308, cr = 148;
-        c.fillStyle = 'rgba(0,0,0,0.52)';
-        c.beginPath(); c.arc(cx + 12, cy + 16, cr + 12, 0, Math.PI * 2); c.fill();
+        c.restore(); // конец документа
 
-        const bz = c.createLinearGradient(cx - cr, cy - cr, cx + cr, cy + cr);
-        bz.addColorStop(0, '#64748b');
-        bz.addColorStop(0.5, '#1e293b');
-        bz.addColorStop(1, '#090f1d');
-        c.fillStyle = bz;
-        c.beginPath(); c.arc(cx, cy, cr + 11, 0, Math.PI * 2); c.fill();
+        // СПРАВА: РЕАЛИСТИЧНЫЙ МЕТАЛЛИЧЕСКИЙ ХРОНОМЕТР (13:15 -> 17:00)
+        const cx = 948, cy = 314, cr = 144;
+        c.fillStyle = 'rgba(0,0,0,0.6)';
+        c.beginPath(); c.arc(cx + 14, cy + 18, cr + 14, 0, Math.PI * 2); c.fill();
 
-        c.fillStyle = '#090f1d';
+        // Стальной корпус часов с полированным градиентом
+        const steel = c.createLinearGradient(cx - cr, cy - cr, cx + cr, cy + cr);
+        steel.addColorStop(0, '#94a3b8');
+        steel.addColorStop(0.3, '#334155');
+        steel.addColorStop(0.65, '#64748b');
+        steel.addColorStop(1, '#0f172a');
+        c.fillStyle = steel;
+        c.beginPath(); c.arc(cx, cy, cr + 13, 0, Math.PI * 2); c.fill();
+
+        const face = c.createRadialGradient(cx - 28, cy - 28, 12, cx, cy, cr);
+        face.addColorStop(0, '#161f32');
+        face.addColorStop(1, '#060a12');
+        c.fillStyle = face;
         c.beginPath(); c.arc(cx, cy, cr, 0, Math.PI * 2); c.fill();
-        c.strokeStyle = 'rgba(255,255,255,0.16)';
-        c.lineWidth = 2;
-        c.stroke();
 
-        // Красный сектор цейтнота (от 13:15 до 17:00)
+        // Подсвеченный алый сектор дедлайна (от 13:15 до 17:00)
         const aStart = (1.25 / 12) * Math.PI * 2 - Math.PI / 2;
         const aEnd = (5.0 / 12) * Math.PI * 2 - Math.PI / 2;
         c.beginPath();
         c.moveTo(cx, cy);
-        c.arc(cx, cy, cr - 16, aStart, aEnd);
+        c.arc(cx, cy, cr - 18, aStart, aEnd);
         c.closePath();
-        c.fillStyle = 'rgba(244, 63, 94, 0.26)';
+        c.fillStyle = 'rgba(244, 63, 94, 0.28)';
         c.fill();
 
-        for (let i = 0; i < 12; i++) {
-          const ang = (i / 12) * Math.PI * 2 - Math.PI / 2;
-          const major = i % 3 === 0 || i === 5;
+        for (let i = 0; i < 60; i++) {
+          const ang = (i / 60) * Math.PI * 2 - Math.PI / 2;
+          const major = i % 5 === 0;
+          const isFive = i === 25;
           c.beginPath();
-          c.moveTo(cx + Math.cos(ang) * (cr - (major ? 24 : 14)), cy + Math.sin(ang) * (cr - (major ? 24 : 14)));
-          c.lineTo(cx + Math.cos(ang) * (cr - 7), cy + Math.sin(ang) * (cr - 7));
-          c.strokeStyle = i === 5 ? '#f43f5e' : (major ? '#ffffff' : 'rgba(255,255,255,0.38)');
-          c.lineWidth = major ? 3.5 : 1.8;
+          c.moveTo(cx + Math.cos(ang) * (cr - (major ? 22 : 12)), cy + Math.sin(ang) * (cr - (major ? 22 : 12)));
+          c.lineTo(cx + Math.cos(ang) * (cr - 6), cy + Math.sin(ang) * (cr - 6));
+          c.strokeStyle = isFive ? '#f43f5e' : (major ? '#e2e8f0' : 'rgba(148,163,184,0.34)');
+          c.lineWidth = major ? 3 : 1.1;
           c.stroke();
         }
 
-        const hourAng = ((1.25 + p * 3.75) / 12) * Math.PI * 2 - Math.PI / 2;
-        const minAng = ((0.25 + p * 3.75) * 2 * Math.PI) - Math.PI / 2;
-        const secAng = ((t * 1.6) % 60 / 60) * Math.PI * 2 - Math.PI / 2;
+        // Часовая, минутная и реалистично тикающая секундная стрелка
+        const hAng = ((1.25 + p * 3.75) / 12) * Math.PI * 2 - Math.PI / 2;
+        const mAng = ((0.25 + p * 3.75) * 2 * Math.PI) - Math.PI / 2;
+        const tickStep = Math.floor(t * 2) / 2;
+        const sAng = ((tickStep % 60) / 60) * Math.PI * 2 - Math.PI / 2;
 
         c.lineCap = 'round';
-        c.strokeStyle = '#ffffff'; c.lineWidth = 6;
-        c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(hourAng) * cr * 0.5, cy + Math.sin(hourAng) * cr * 0.5); c.stroke();
-
-        c.strokeStyle = '#e2e8f0'; c.lineWidth = 3.5;
-        c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(minAng) * cr * 0.72, cy + Math.sin(minAng) * cr * 0.72); c.stroke();
-
-        c.strokeStyle = '#ff6b2b'; c.lineWidth = 2;
-        c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(secAng) * cr * 0.8, cy + Math.sin(secAng) * cr * 0.8); c.stroke();
+        c.strokeStyle = '#f8fafc'; c.lineWidth = 5.5;
+        c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(hAng) * cr * 0.48, cy + Math.sin(hAng) * cr * 0.48); c.stroke();
+        c.strokeStyle = '#cbd5e1'; c.lineWidth = 3.2;
+        c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(mAng) * cr * 0.72, cy + Math.sin(mAng) * cr * 0.72); c.stroke();
+        c.strokeStyle = '#ff6b2b'; c.lineWidth = 1.8;
+        c.beginPath(); c.moveTo(cx - Math.cos(sAng) * 18, cy - Math.sin(sAng) * 18); c.lineTo(cx + Math.cos(sAng) * cr * 0.8, cy + Math.sin(sAng) * cr * 0.8); c.stroke();
 
         c.fillStyle = '#ff6b2b';
-        c.beginPath(); c.arc(cx, cy, 6.5, 0, Math.PI * 2); c.fill();
+        c.beginPath(); c.arc(cx, cy, 6, 0, Math.PI * 2); c.fill();
+
+        // Стеклянный блик сапфирового стекла хронометра
+        c.fillStyle = 'rgba(255, 255, 255, 0.08)';
+        c.beginPath(); c.ellipse(cx - 38, cy - 42, 74, 30, -0.55, 0, Math.PI * 2); c.fill();
 
         c.fillStyle = '#fda4af';
-        c.font = '800 16px JetBrains Mono, monospace';
+        c.font = '800 15px JetBrains Mono, monospace';
         c.textAlign = 'center';
-        c.fillText('13:15 → ДЕДЛАЙН 17:00', cx, cy + cr + 40);
+        c.fillText('13:15 → ДЕДЛАЙН 17:00', cx, cy + cr + 42);
 
-        drawDust(c, t, '255, 168, 122', 0.35);
+        drawVolumetricDust(c, t, '255, 206, 152', 0.42);
+        c.restore();
       }
 
-      /* -----------------------------------------------------------------------
-         СЦЕНА 6: АНТИКРИЗИСНЫЙ ШТАБ И ИЗНАЧАЛЬНЫЕ ПРАВИЛА ПАРТИИ
-         ----------------------------------------------------------------------- */
-      function drawSceneHqOriginalRules(c, p, t) {
-        const bg = c.createRadialGradient(640, 310, 40, 640, 360, 820);
-        bg.addColorStop(0, '#12284a');
-        bg.addColorStop(0.55, '#091020');
-        bg.addColorStop(1, '#04070f');
+      /* =======================================================================
+         СЦЕНА 6: АНТИКРИЗИСНЫЙ ШТАБ — СТОЛ ОПЕРАЦИИ, 8 КОНВЕРТОВ И 5 ОТДЕЛОВ
+         (Свет сверху над тактическим стеклянным столом, 8 реальных конвертов
+          с уликами, 5 табличек отделов и чёткие параметры операции)
+         ======================================================================= */
+      function drawScene6_CrisisRoom(c, p, t) {
+        c.save();
+        // Медленный уверенный отъезд кинокамеры (pull-back reveal)
+        const zoom = 1.07 - easeOutCubic(p) * 0.07;
+        applyCameraBreath(c, t, 0.55, zoom, 0, 0);
+
+        // Тёмный зал Антикризисного штаба под сфокусированным верхним прожектором
+        const bg = c.createRadialGradient(640, 290, 30, 640, 340, 840);
+        bg.addColorStop(0, '#132847');
+        bg.addColorStop(0.5, '#091121');
+        bg.addColorStop(1, '#03060d');
         c.fillStyle = bg;
         c.fillRect(0, 0, VW, VH);
 
-        const rise = clamp(p * 1.45, 0, 1);
+        // Поверхность тактического стола с тонкой стеклянной сеткой
+        c.strokeStyle = 'rgba(56, 189, 248, 0.07)';
+        c.lineWidth = 1;
+        for (let x = 80; x < VW; x += 64) {
+          c.beginPath(); c.moveTo(x, 60); c.lineTo(x, VH - 60); c.stroke();
+        }
+        for (let y = 80; y < VH - 60; y += 64) {
+          c.beginPath(); c.moveTo(60, y); c.lineTo(VW - 60, y); c.stroke();
+        }
 
-        [172, 276, 384].forEach((rx, idx) => {
+        // Тонкие оптические кольца-маркеры на стекле стола
+        const rise = easeOutCubic(p * 1.4);
+        [168, 286, 412].forEach((rx, i) => {
           c.beginPath();
-          c.ellipse(640, 305, rx * (0.88 + 0.12 * rise), rx * 0.42 * (0.88 + 0.12 * rise), 0, 0, Math.PI * 2);
-          c.strokeStyle = idx === 1 ? 'rgba(56, 189, 248, 0.4)' : 'rgba(255, 146, 86, 0.24)';
-          c.setLineDash(idx % 2 === 1 ? [9, 8] : []);
-          c.lineWidth = 1.6;
+          c.ellipse(640, 286, rx * (0.9 + 0.1 * rise), rx * 0.4 * (0.9 + 0.1 * rise), 0, 0, Math.PI * 2);
+          c.strokeStyle = i === 1 ? 'rgba(56, 189, 248, 0.34)' : 'rgba(255, 134, 72, 0.18)';
+          c.setLineDash(i === 1 ? [8, 8] : []);
+          c.lineWidth = 1.5;
           c.stroke();
           c.setLineDash([]);
         });
 
+        // 5 ТАБЛИЧЕК ОТДЕЛОВ ШТАБА (появляются по очереди со световыми лучами к центру)
         const deptPos = [
-          { x: 640, y: 92 },
-          { x: 966, y: 215 },
-          { x: 882, y: 425 },
-          { x: 398, y: 425 },
-          { x: 314, y: 215 }
+          { x: 640, y: 108 },
+          { x: 1010, y: 204 },
+          { x: 950, y: 365 },
+          { x: 330, y: 365 },
+          { x: 270, y: 204 }
         ];
 
         ORIGINAL_DEPARTMENTS.forEach((dept, i) => {
-          const pt = deptPos[i];
-          const show = clamp((p - i * 0.08) * 3.2, 0, 1);
+          const show = easeOutCubic((p - i * 0.075) * 3.0);
           if (show <= 0) return;
+          const pt = deptPos[i];
 
           c.save();
           c.globalAlpha = show;
-          c.beginPath(); c.moveTo(pt.x, pt.y); c.lineTo(640, 305);
-          c.strokeStyle = `${dept.color}66`; c.lineWidth = 2; c.stroke();
 
-          c.beginPath(); c.arc(pt.x, pt.y, 11, 0, Math.PI * 2);
-          c.fillStyle = dept.color; c.fill();
-          c.strokeStyle = '#ffffff'; c.lineWidth = 2; c.stroke();
+          // Линия координации к центру штаба
+          c.beginPath(); c.moveTo(pt.x, pt.y); c.lineTo(640, 286);
+          c.strokeStyle = `${dept.color}44`;
+          c.lineWidth = 1.6;
+          c.stroke();
 
-          c.font = '800 13px Inter, sans-serif';
-          const tw = c.measureText(dept.name).width + 24;
-          c.fillStyle = 'rgba(7, 11, 20, 0.9)';
-          rRect(c, pt.x - tw / 2, pt.y - 42, tw, 26, 9); c.fill();
-          c.strokeStyle = `${dept.color}99`; c.lineWidth = 1.3; c.stroke();
+          // Карточка-табличка отдела
+          const bw = 204, bh = 54;
+          c.fillStyle = 'rgba(8, 14, 26, 0.92)';
+          rRect(c, pt.x - bw / 2, pt.y - bh / 2, bw, bh, 12);
+          c.fill();
+          c.strokeStyle = `${dept.color}99`;
+          c.lineWidth = 1.4;
+          c.stroke();
+
+          // Индикатор слева
+          c.fillStyle = dept.color;
+          rRect(c, pt.x - bw / 2 + 10, pt.y - 14, 4, 28, 2);
+          c.fill();
+
+          c.textAlign = 'left';
           c.fillStyle = '#ffffff';
-          c.textAlign = 'center';
-          c.fillText(dept.name, pt.x, pt.y - 24);
+          c.font = '800 13px Inter, sans-serif';
+          c.fillText(`${dept.code} · ${dept.name}`, pt.x - bw / 2 + 22, pt.y - 3);
+          c.fillStyle = '#94a3b8';
+          c.font = '500 11px Inter, sans-serif';
+          c.fillText(dept.role, pt.x - bw / 2 + 22, pt.y + 14);
           c.restore();
         });
 
-        // Центральный щит с изначальными параметрами (7/10, 4 раунда, 2 ОД)
+        // ЦЕНТРАЛЬНЫЙ ЩИТ МИССИИ (ШТАБ · 4 РАУНДА · ДОВЕРИЕ 7/10)
         c.save();
-        c.translate(640, 302);
-        const s = 0.84 + 0.16 * rise;
-        c.scale(s, s);
+        c.translate(640, 282);
+        const sc = 0.88 + 0.12 * rise;
+        c.scale(sc, sc);
 
-        const g = c.createRadialGradient(0, 0, 14, 0, 0, 155);
-        g.addColorStop(0, 'rgba(56, 189, 248, 0.34)');
-        g.addColorStop(0.55, 'rgba(255, 107, 43, 0.16)');
-        g.addColorStop(1, 'rgba(0,0,0,0)');
-        c.fillStyle = g;
+        const glow = c.createRadialGradient(0, 0, 12, 0, 0, 155);
+        glow.addColorStop(0, 'rgba(56, 189, 248, 0.34)');
+        glow.addColorStop(0.55, 'rgba(255, 107, 43, 0.14)');
+        glow.addColorStop(1, 'rgba(0,0,0,0)');
+        c.fillStyle = glow;
         c.beginPath(); c.arc(0, 0, 155, 0, Math.PI * 2); c.fill();
 
         c.beginPath();
-        c.moveTo(0, -88);
-        c.lineTo(88, -58);
-        c.lineTo(88, 10);
-        c.quadraticCurveTo(88, 68, 0, 94);
-        c.quadraticCurveTo(-88, 68, -88, 10);
-        c.lineTo(-88, -58);
+        c.moveTo(0, -86); c.lineTo(86, -56); c.lineTo(86, 10);
+        c.quadraticCurveTo(86, 68, 0, 92);
+        c.quadraticCurveTo(-86, 68, -86, 10);
+        c.lineTo(-86, -56);
         c.closePath();
-        c.fillStyle = 'rgba(10, 18, 34, 0.96)';
+        c.fillStyle = 'rgba(8, 15, 30, 0.96)';
         c.fill();
         c.strokeStyle = '#38bdf8';
-        c.lineWidth = 3;
+        c.lineWidth = 2.6;
         c.stroke();
 
         c.textAlign = 'center';
         c.fillStyle = '#ffffff';
-        c.font = '800 17px Inter, sans-serif';
+        c.font = '900 16.5px Inter, sans-serif';
         c.fillText('ШТАБ', 0, -24);
 
         c.fillStyle = '#7dd3fc';
         c.font = '700 12px JetBrains Mono, monospace';
-        c.fillText('4 РАУНДА · 2 ОД', 0, -2);
+        c.fillText('4 РАУНДА · 2 ОД', 0, -1);
 
         c.fillStyle = '#ffb085';
         c.font = '800 13.5px JetBrains Mono, monospace';
         c.fillText('ДОВЕРИЕ 7 / 10', 0, 24);
 
         c.fillStyle = '#34d399';
-        c.font = '700 11.5px Inter, sans-serif';
-        c.fillText('ПОРОГ ПОБЕДЫ ≥ 5', 0, 46);
+        c.font = '700 11px Inter, sans-serif';
+        c.fillText('ПОРОГ ≥ 5 · ОПРОВЕРЖЕНИЕ', 0, 46);
         c.restore();
 
-        // Нижние плашки ключевых условий победы (выше зоны субтитров)
-        const cardsAlpha = clamp((p - 0.32) * 3, 0, 1);
-        if (cardsAlpha > 0) {
+        // ВНИЗУ СТОЛА: 8 РЕАЛИСТИЧНЫХ КРАФТОВЫХ КОНВЕРТОВ (3 подсвечиваются изумрудным маркером истинных улик)
+        const envAppear = easeOutCubic((p - 0.25) * 2.5);
+        if (envAppear > 0) {
           c.save();
-          c.globalAlpha = cardsAlpha;
-          const pills = [
-            { x: 310, txt: '8 КОНВЕРТОВ · ≥ 3 ИСТИННЫХ УЛИК', col: '#10b981' },
-            { x: 640, txt: '4+ ОГОНЬКА = ВЗРЫВ (−2 ДОВЕРИЯ)', col: '#f43f5e' },
-            { x: 970, txt: 'РАУНД 4: СЭНДВИЧ ПРАВДЫ', col: '#38bdf8' }
-          ];
-          pills.forEach(item => {
-            const bw = 304, bh = 38;
-            c.fillStyle = 'rgba(9, 15, 29, 0.9)';
-            rRect(c, item.x - bw / 2, 488, bw, bh, 11);
-            c.fill();
-            c.strokeStyle = `${item.col}99`;
+          c.globalAlpha = envAppear;
+          const trueIndices = [1, 4, 6];
+          for (let i = 0; i < 8; i++) {
+            const ex = 216 + i * 121;
+            const ey = 472 + Math.sin(i * 0.9) * 5;
+            const isTrue = trueIndices.includes(i) && p > 0.5;
+
+            c.save();
+            c.translate(ex, ey);
+            c.rotate((i - 3.5) * 0.025);
+
+            // Тень конверта на стеклянном столе
+            c.fillStyle = 'rgba(0, 0, 0, 0.45)';
+            rRect(c, -40, -22, 86, 54, 4); c.fill();
+
+            // Крафт-бумага
+            const kg = c.createLinearGradient(-42, -26, 42, 26);
+            kg.addColorStop(0, '#d8b98f');
+            kg.addColorStop(1, '#a98252');
+            c.fillStyle = kg;
+            rRect(c, -42, -26, 84, 52, 4); c.fill();
+
+            // Треугольный клапан конверта
+            c.beginPath();
+            c.moveTo(-42, -26); c.lineTo(0, 4); c.lineTo(42, -26);
+            c.strokeStyle = 'rgba(84, 54, 24, 0.55)';
             c.lineWidth = 1.4;
             c.stroke();
-            c.fillStyle = '#f8fafc';
-            c.font = '800 12px JetBrains Mono, monospace';
+
+            // Рамка подтверждённой улики (изумрудное сияние)
+            if (isTrue) {
+              c.strokeStyle = '#10b981';
+              c.lineWidth = 2.4;
+              rRect(c, -44, -28, 88, 56, 6);
+              c.stroke();
+            }
+
+            c.fillStyle = isTrue ? '#064e3b' : '#451a03';
+            c.font = '800 11px JetBrains Mono, monospace';
             c.textAlign = 'center';
-            c.fillText(item.txt, item.x, 511);
-          });
+            c.fillText(`№ 0${i + 1}`, 0, 18);
+            c.restore();
+          }
+
+          // Подпись под рядом конвертов
+          c.fillStyle = '#94a3b8';
+          c.font = '700 12px JetBrains Mono, monospace';
+          c.textAlign = 'center';
+          c.fillText('8 КОНВЕРТОВ ДЕЛА · НАЙТИ ≥ 3 ИСТИННЫХ УЛИК · ВЫПУСТИТЬ ОФИЦИАЛЬНОЕ ОПРОВЕРЖЕНИЕ', 640, 534);
           c.restore();
         }
 
-        drawDust(c, t, '56, 189, 248', 0.44);
+        drawAnamorphicFlare(c, 640, 282, 520, '56, 189, 248', 0.25);
+        drawVolumetricDust(c, t, '125, 211, 252', 0.42);
+        c.restore();
       }
 
-      /* -----------------------------------------------------------------------
-         ЦИКЛ РЕНДЕРА И УПРАВЛЕНИЕ
-         ----------------------------------------------------------------------- */
+      /* =======================================================================
+         ПОСТОБРАБОТКА КИНОКАМЕРЫ (35MM GRAIN + LETTERBOX + ОПТИЧЕСКИЕ ПЕРЕХОДЫ)
+         ======================================================================= */
+      function drawCinemaPostFX(c, sceneProgress, sceneDurMs) {
+        // 1) Мягкое кино-виньетирование объектива
+        const vig = c.createRadialGradient(VW * 0.5, VH * 0.48, VW * 0.28, VW * 0.5, VH * 0.5, VW * 0.66);
+        vig.addColorStop(0, 'rgba(0,0,0,0)');
+        vig.addColorStop(0.75, 'rgba(2, 4, 9, 0.24)');
+        vig.addColorStop(1, 'rgba(1, 2, 5, 0.72)');
+        c.fillStyle = vig;
+        c.fillRect(0, 0, VW, VH);
+
+        // 2) Плёночное 35mm зерно (обновляется на 24fps для кино-ощущения)
+        if (grainCanvas) {
+          const jitterX = ((Math.floor(globalTime * 24) * 37) % 160) - 160;
+          const jitterY = ((Math.floor(globalTime * 24) * 53) % 160) - 160;
+          c.save();
+          c.globalAlpha = 0.26;
+          for (let x = jitterX; x < VW; x += 160) {
+            for (let y = jitterY; y < VH; y += 160) {
+              c.drawImage(grainCanvas, x, y);
+            }
+          }
+          c.restore();
+        }
+
+        // 3) Плавные кино-переходы: мягкий вход из темноты + лёгкая тёплая засветка + мягкий выход
+        const fadeSec = 0.9;
+        const elapsedSec = sceneProgress * (sceneDurMs / 1000);
+        const remainSec = (1 - sceneProgress) * (sceneDurMs / 1000);
+        let darkAlpha = 0;
+        let leakAlpha = 0;
+
+        if (elapsedSec < fadeSec) {
+          const k = 1 - elapsedSec / fadeSec;
+          darkAlpha = Math.max(darkAlpha, k * k);
+          leakAlpha = Math.sin(k * Math.PI) * 0.14;
+        }
+        if (remainSec < fadeSec) {
+          const k = 1 - remainSec / fadeSec;
+          darkAlpha = Math.max(darkAlpha, k * k);
+          leakAlpha = Math.max(leakAlpha, Math.sin(k * Math.PI) * 0.14);
+        }
+
+        if (leakAlpha > 0.005) {
+          const lg = c.createLinearGradient(0, 0, VW, VH);
+          lg.addColorStop(0, `rgba(255, 134, 72, ${leakAlpha.toFixed(3)})`);
+          lg.addColorStop(0.5, 'rgba(244, 63, 94, 0)');
+          lg.addColorStop(1, `rgba(56, 189, 248, ${(leakAlpha * 0.7).toFixed(3)})`);
+          c.fillStyle = lg;
+          c.fillRect(0, 0, VW, VH);
+        }
+
+        if (darkAlpha > 0.005) {
+          c.fillStyle = `rgba(2, 3, 7, ${clamp(darkAlpha, 0, 1).toFixed(3)})`;
+          c.fillRect(0, 0, VW, VH);
+        }
+
+        // 4) Широкоэкранные кино-полосы (Anamorphic Letterbox 2.35:1)
+        c.fillStyle = '#020306';
+        c.fillRect(0, 0, VW, 42);
+        c.fillRect(0, VH - 42, VW, 42);
+      }
+
+      /* =======================================================================
+         УПРАВЛЕНИЕ СЦЕНАМИ И АВТОВОСПРОИЗВЕДЕНИЕМ
+         ======================================================================= */
+      function setSubtitle(text, immediate = false) {
+        const box = $('prologue-subtitle');
+        if (!box) return;
+        if (immediate) {
+          box.classList.remove('fading');
+          box.textContent = text;
+          return;
+        }
+        box.classList.add('fading');
+        setTimeout(() => {
+          if (!active) return;
+          box.textContent = text;
+          box.classList.remove('fading');
+        }, 260);
+      }
+
+      function enterScene(idx) {
+        clearSceneTimers();
+        if (idx >= PROLOGUE_SCENES.length) {
+          // Мягкий финальный чёрный титр перед завершением (для чистой записи ролика)
+          inEndHold = true;
+          endHoldElapsedMs = 0;
+          setSubtitle('', false);
+          return;
+        }
+
+        sceneIdx = idx;
+        sceneElapsedMs = 0;
+        SoundFX.shiftBedMood(idx);
+        setSubtitle(PROLOGUE_SCENES[idx].subtitle, idx === 0);
+
+        document.querySelectorAll('#prologue-timeline .cinema-segment').forEach((seg, i) => {
+          seg.classList.toggle('done', i < idx);
+          const fill = seg.querySelector('.cinema-segment-fill');
+          if (fill) fill.style.width = i < idx ? '100%' : '0%';
+        });
+
+        // Атмосферные звуковые акценты по сценам
+        const dur = PROLOGUE_SCENES[idx].durationMs;
+        if (idx === 0) {
+          scheduleFx(() => SoundFX.playSchoolBell(), 650);
+        } else if (idx === 1) {
+          scheduleFx(() => SoundFX.playPhoneVibrate(), 550);
+        } else if (idx === 2) {
+          scheduleFx(() => SoundFX.playChatPop(), 350);
+          scheduleFx(() => SoundFX.playChatPop(), Math.round(dur * 0.28));
+          scheduleFx(() => SoundFX.playChatPop(), Math.round(dur * 0.52));
+        } else if (idx === 4) {
+          scheduleFx(() => SoundFX.playStampImpact(), Math.round(dur * 0.14));
+          for (let k = 1; k <= 5; k++) {
+            scheduleFx(() => SoundFX.playClockTick(), Math.round(dur * (0.28 + k * 0.12)));
+          }
+        } else if (idx === 5) {
+          scheduleFx(() => SoundFX.playHqChord(), 450);
+        }
+      }
+
       function renderFrame(now) {
         if (!active) return;
         const dt = Math.min(80, now - lastFrameTime);
         lastFrameTime = now;
 
-        const scene = PROLOGUE_SCENES[sceneIdx];
-        if (!paused && scene) {
-          sceneElapsedMs += dt;
+        if (!paused) {
           globalTime += dt * 0.001;
-          if (fadeCover > 0) fadeCover = Math.max(0, fadeCover - dt * 0.0028);
 
-          const progress = clamp(sceneElapsedMs / scene.durationMs, 0, 1);
-          const segFill = document.querySelector(`#prologue-timeline .cinema-segment[data-scene="${sceneIdx}"] .cinema-segment-fill`);
-          if (segFill) segFill.style.width = `${(progress * 100).toFixed(1)}%`;
-
-          ctx.fillStyle = '#04070f';
+          // Заливка всей области экрана глубоким чёрным (чтобы не было лишних краёв при записи)
+          ctx.fillStyle = '#020306';
           ctx.fillRect(0, 0, width, height);
 
-          const availH = Math.max(240, height - 70);
-          const scale = Math.min(width / VW, availH / VH);
-          const offsetX = (width - VW * scale) * 0.5;
-          const offsetY = (availH - VH * scale) * 0.5;
+          // Масштабирование с сохранением кино-пропорций 16:9
+          const scale = Math.min(width / VW, height / VH);
+          const ox = (width - VW * scale) * 0.5;
+          const oy = (height - VH * scale) * 0.5;
 
           ctx.save();
-          ctx.translate(offsetX, offsetY);
+          ctx.translate(ox, oy);
           ctx.scale(scale, scale);
 
-          switch (sceneIdx) {
-            case 0: drawSceneFridayBreak(ctx, progress, globalTime); break;
-            case 1: drawScenePodslushano(ctx, progress, globalTime); break;
-            case 2: drawSceneViralSchool(ctx, progress, globalTime); break;
-            case 3: drawSceneCorridor(ctx, progress, globalTime); break;
-            case 4: drawSceneOlympiadDeadline(ctx, progress, globalTime); break;
-            case 5: drawSceneHqOriginalRules(ctx, progress, globalTime); break;
+          if (inEndHold) {
+            endHoldElapsedMs += dt;
+            const holdMs = Math.max(800, PROLOGUE_TIMING.END_HOLD_SECONDS * 1000);
+            const hp = clamp(endHoldElapsedMs / holdMs, 0, 1);
+            const titleAlpha = hp < 0.25 ? hp / 0.25 : (hp > 0.72 ? (1 - hp) / 0.28 : 1);
+
+            ctx.fillStyle = '#020306';
+            ctx.fillRect(0, 0, VW, VH);
+
+            ctx.save();
+            ctx.globalAlpha = clamp(titleAlpha, 0, 1);
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#f8fafc';
+            ctx.font = '900 34px Inter, sans-serif';
+            ctx.fillText('МЕДИАПОЖАРНЫЙ', VW * 0.5, VH * 0.48);
+            ctx.fillStyle = '#ff7a2f';
+            ctx.font = '700 13px JetBrains Mono, monospace';
+            ctx.fillText('ШТАБ ПРИСТУПАЕТ К РАБОТЕ', VW * 0.5, VH * 0.54);
+            ctx.restore();
+
+            if (endHoldElapsedMs >= holdMs) {
+              finish();
+              ctx.restore();
+              return;
+            }
+          } else {
+            const scene = PROLOGUE_SCENES[sceneIdx];
+            sceneElapsedMs += dt;
+            totalElapsedMs = PROLOGUE_SCENES.slice(0, sceneIdx).reduce((s, sc) => s + sc.durationMs, 0) + sceneElapsedMs;
+
+            const progress = clamp(sceneElapsedMs / scene.durationMs, 0, 1);
+            const segFill = document.querySelector(`#prologue-timeline .cinema-segment[data-scene="${sceneIdx}"] .cinema-segment-fill`);
+            if (segFill) segFill.style.width = `${(progress * 100).toFixed(1)}%`;
+
+            const timeEl = $('cinema-time');
+            if (timeEl) timeEl.textContent = `${formatMMSS(totalElapsedMs)} / ${formatMMSS(TOTAL_PROLOGUE_MS)}`;
+
+            switch (sceneIdx) {
+              case 0: drawScene1_FridayReal(ctx, progress, globalTime); break;
+              case 1: drawScene2_PhoneEvidence(ctx, progress, globalTime); break;
+              case 2: drawScene3_ViralStorm(ctx, progress, globalTime); break;
+              case 3: drawScene4_HallwaySteadicam(ctx, progress, globalTime); break;
+              case 4: drawScene5_ProtocolDesk(ctx, progress, globalTime); break;
+              case 5: drawScene6_CrisisRoom(ctx, progress, globalTime); break;
+            }
+
+            drawCinemaPostFX(ctx, progress, scene.durationMs);
+
+            if (sceneElapsedMs >= scene.durationMs) {
+              enterScene(sceneIdx + 1);
+            }
           }
+
           ctx.restore();
-
-          if (fadeCover > 0) {
-            ctx.fillStyle = `rgba(3, 5, 11, ${(fadeCover * 0.92).toFixed(3)})`;
-            ctx.fillRect(0, 0, width, height);
-          }
-
-          if (sceneElapsedMs >= scene.durationMs) {
-            enterScene(sceneIdx + 1, false);
-          }
         }
 
         rafId = requestAnimationFrame(renderFrame);
@@ -2097,48 +2834,34 @@
         else { lastFrameTime = performance.now(); SoundFX.resumeVoice(); }
       }
 
-      function nextScene() {
-        if (!active) return;
-        paused = false;
-        syncPauseIcon();
-        enterScene(sceneIdx + 1, true);
-      }
-
-      function prevScene() {
-        if (!active) return;
-        paused = false;
-        syncPauseIcon();
-        enterScene(Math.max(0, sceneIdx - 1), true);
-      }
-
-      function jumpToScene(idx) {
-        if (!active) return;
-        paused = false;
-        syncPauseIcon();
-        enterScene(clamp(idx, 0, PROLOGUE_SCENES.length - 1), true);
-      }
-
       function start(onEndCb) {
         canvas = $('prologue-canvas');
         if (!canvas) return;
         ctx = canvas.getContext('2d');
+        if (!grainCanvas) grainCanvas = buildFilmGrain();
         onComplete = onEndCb;
         active = true;
         paused = false;
+        inEndHold = false;
+        endHoldElapsedMs = 0;
+        totalElapsedMs = 0;
         globalTime = 0;
         syncPauseIcon();
         resize();
         SoundFX.ensureCtx();
+        SoundFX.startCinemaBed();
         SoundFX.startVoice(0);
         lastFrameTime = performance.now();
-        enterScene(0, false);
+        enterScene(0);
         rafId = requestAnimationFrame(renderFrame);
       }
 
       function finish() {
         if (!active) return;
         active = false;
+        inEndHold = false;
         clearSceneTimers();
+        SoundFX.stopCinemaBed();
         SoundFX.stopVoice();
         if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
         const cb = onComplete;
@@ -2149,18 +2872,44 @@
       window.addEventListener('resize', () => { if (active) resize(); });
 
       return {
-        start, finish, togglePause, nextScene, prevScene, jumpToScene,
+        start, finish, togglePause,
         isActive: () => active,
-        getCurrentOffsetSec: () => (sceneStartSec[sceneIdx] || 0) + sceneElapsedMs / 1000
+        getCurrentOffsetSec: () => totalElapsedMs / 1000
       };
     })();
 
     /* =========================================================================
-       КОНТРОЛЛЕР: НАЧАТЬ → ПРОЛОГ → СНОВА К НАЧАЛУ
+       КОНТРОЛЛЕР ПРИЛОЖЕНИЯ + АВТОСКРЫТИЕ ПАНЕЛИ ДЛЯ ЧИСТОЙ ЗАПИСИ ВИДЕО
        ========================================================================= */
     const App = (() => {
+      let uiHideTimer = null;
+      let uiForceHidden = false;
+
+      function scheduleUiHide() {
+        clearTimeout(uiHideTimer);
+        if (!RealisticCinema.isActive()) return;
+        uiHideTimer = setTimeout(() => {
+          if (RealisticCinema.isActive()) $('screen-prologue').classList.add('ui-hidden');
+        }, 2000);
+      }
+
+      function revealUiTemporarily() {
+        if (!RealisticCinema.isActive() || uiForceHidden) return;
+        $('screen-prologue').classList.remove('ui-hidden');
+        scheduleUiHide();
+      }
+
+      function toggleUiManual() {
+        if (!RealisticCinema.isActive()) return;
+        uiForceHidden = !uiForceHidden;
+        $('screen-prologue').classList.toggle('ui-hidden', uiForceHidden);
+        if (!uiForceHidden) scheduleUiHide();
+      }
+
       function showStartScreen() {
-        $('screen-prologue').classList.remove('active');
+        clearTimeout(uiHideTimer);
+        uiForceHidden = false;
+        $('screen-prologue').classList.remove('active', 'ui-hidden');
         $('screen-start').classList.add('active');
         StartAmbient.start();
       }
@@ -2169,11 +2918,12 @@
         SoundFX.ensureCtx();
         SoundFX.playClick();
         StartAmbient.stop();
+        uiForceHidden = false;
         $('screen-start').classList.remove('active');
         $('screen-prologue').classList.add('active');
-        NewPrologueCinema.start(() => {
-          showStartScreen();
-        });
+        $('screen-prologue').classList.remove('ui-hidden');
+        scheduleUiHide();
+        RealisticCinema.start(() => showStartScreen());
       }
 
       function toggleProjector() {
@@ -2197,21 +2947,22 @@
         SoundFX.syncIcons();
         StartAmbient.start();
 
+        const durPill = $('meta-duration-pill');
+        if (durPill) durPill.textContent = `Длительность: ${formatMMSS(TOTAL_PROLOGUE_MS)}`;
+
         $('btn-start-prologue')?.addEventListener('click', startPrologue);
-        $('btn-pause')?.addEventListener('click', () => NewPrologueCinema.togglePause());
-        $('btn-next')?.addEventListener('click', () => NewPrologueCinema.nextScene());
-        $('btn-prev')?.addEventListener('click', () => NewPrologueCinema.prevScene());
+        $('btn-pause')?.addEventListener('click', () => {
+          RealisticCinema.togglePause();
+          revealUiTemporarily();
+        });
         $('btn-back-start')?.addEventListener('click', () => {
           SoundFX.playClick();
-          NewPrologueCinema.finish();
+          RealisticCinema.finish();
         });
 
-        document.querySelectorAll('#prologue-timeline .cinema-segment').forEach(seg => {
-          seg.addEventListener('click', () => {
-            const idx = Number(seg.dataset.scene);
-            if (!Number.isNaN(idx)) NewPrologueCinema.jumpToScene(idx);
-          });
-        });
+        // Движение мыши ненадолго возвращает панель, затем она снова исчезает для чистой записи
+        $('screen-prologue')?.addEventListener('mousemove', revealUiTemporarily);
+        $('screen-prologue')?.addEventListener('touchstart', revealUiTemporarily, { passive: true });
 
         document.querySelectorAll('[data-action="toggle-sound"]').forEach(btn => {
           btn.addEventListener('click', () => SoundFX.toggle());
@@ -2237,15 +2988,15 @@
           const file = e.target.files?.[0];
           if (file) {
             SoundFX.loadVoiceFile(file);
-            if (NewPrologueCinema.isActive()) {
-              SoundFX.startVoice(NewPrologueCinema.getCurrentOffsetSec());
+            if (RealisticCinema.isActive()) {
+              SoundFX.startVoice(RealisticCinema.getCurrentOffsetSec());
             }
           }
           e.target.value = '';
         });
 
         window.addEventListener('keydown', e => {
-          if (!NewPrologueCinema.isActive()) {
+          if (!RealisticCinema.isActive()) {
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();
               startPrologue();
@@ -2254,16 +3005,12 @@
           }
           if (e.key === ' ') {
             e.preventDefault();
-            NewPrologueCinema.togglePause();
-          } else if (e.key === 'ArrowRight') {
-            e.preventDefault();
-            NewPrologueCinema.nextScene();
-          } else if (e.key === 'ArrowLeft') {
-            e.preventDefault();
-            NewPrologueCinema.prevScene();
+            RealisticCinema.togglePause();
+            revealUiTemporarily();
+          } else if (e.key === 'h' || e.key === 'H' || e.key === 'р' || e.key === 'Р') {
+            toggleUiManual();
           } else if (e.key === 'Escape') {
-            e.preventDefault();
-            NewPrologueCinema.finish();
+            RealisticCinema.finish();
           }
         });
       }
